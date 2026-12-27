@@ -41,11 +41,13 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "LakM\\Commenter\\Tests\\": "tests/"
+            "LakM\\Commenter\\Tests\\": "tests/",
+            "LakM\\Commenter\\Docs\\": "tools/docs/src/"
         }
     },
     "scripts": {
-        "analyze": "./vendor/bin/phpstan analyse"
+        "analyze": "./vendor/bin/phpstan analyse",
+        "docs:generate": "php tools/docs/generate.php"
     },
     "extra": {
         "laravel": {

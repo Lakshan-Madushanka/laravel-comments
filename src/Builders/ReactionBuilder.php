@@ -13,8 +13,8 @@ use LakM\Commenter\Models\Reaction;
  * @extends Builder<Reaction>
  * @method ReactionBuilder whereApproved(bool $value)
  * @method ReactionBuilder whereType(string $value)
- * @method ReactionBuilder query()
- * @method ReactionBuilder newQuery()()
+ * @method static ReactionBuilder query()
+ * @method static ReactionBuilder newQuery()
  */
 class ReactionBuilder extends Builder
 {
