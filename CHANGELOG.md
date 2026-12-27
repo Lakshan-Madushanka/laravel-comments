@@ -1,11 +1,26 @@
 # Documentation of the changes
 
+## 4.1.5 - 2026-12-27
+
+### What's Changed
+
+* fix: support Laravel 13 and PHP 8.6 by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/211
+* fix: require PHP releases with December 2026 security fixes by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/213
+* feat: add backend documentation generator and deploy workflow by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/214
+* chore(deps): bump source-map-js from 1.2.1 to 1.3.0 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/212
+* chore(deps): bump moment from 2.30.1 to 2.31.0 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/206
+* chore(deps-dev): bump vite from 8.3.0 to 8.4.4 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/210
+* chore(deps): bump tar and @tailwindcss/postcss by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/208
+* Apply fixes from StyleCI by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/215
+
+**Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/4.1.4...4.1.5
+
 ## 4.1.4 - 2026-09-16
 
 ### What's Changed
 
-* chore(deps-dev): bump postcss from 8.5.6 to 8.5.25 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/203
-* chore(deps-dev): bump tar from 7.5.11 to 7.5.22 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/202
+* chore(deps-dev): bump postcss from 8.5.6 to 8.5.25 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/203
+* chore(deps-dev): bump tar from 7.5.11 to 7.5.22 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/202
 
 **Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/4.1.3...4.1.4
 
@@ -18,10 +33,10 @@
 ### What's Changed
 
 * feat: laravel 13 support by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/198
-* chore(deps-dev): bump vite from 7.1.12 to 7.3.2 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/196
-* chore(deps): bump lodash-es from 4.17.23 to 4.18.1 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/195
-* chore(deps): bump picomatch by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/194
-* chore(deps-dev): bump tar from 7.5.9 to 7.5.11 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/192
+* chore(deps-dev): bump vite from 7.1.12 to 7.3.2 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/196
+* chore(deps): bump lodash-es from 4.17.23 to 4.18.1 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/195
+* chore(deps): bump picomatch by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/194
+* chore(deps-dev): bump tar from 7.5.9 to 7.5.11 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/192
 
 **Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/4.1.1...4.1.2
 
@@ -57,9 +72,9 @@
 * Fix: Share button drilling by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/187
 * Fix: Vite manifest generating absolute paths by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/188
 * Apply fixes from StyleCI by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/189
-* chore(deps-dev): bump tar from 7.5.6 to 7.5.9 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/180
-* chore(deps): bump rollup from 4.52.5 to 4.59.0 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/183
-* chore(deps): bump lodash-es from 4.17.21 to 4.17.23 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/177
+* chore(deps-dev): bump tar from 7.5.6 to 7.5.9 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/180
+* chore(deps): bump rollup from 4.52.5 to 4.59.0 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/183
+* chore(deps): bump lodash-es from 4.17.21 to 4.17.23 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/177
 
 **Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/4.0.2...4.1.0
 
@@ -69,8 +84,8 @@
 
 * Fix: Throwing missing attribute exceptions by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/174
 * Fix some style issues by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/175
-* chore(deps-dev): bump tar from 7.5.2 to 7.5.3 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/173
-* chore(deps-dev): bump tar from 7.5.3 to 7.5.6 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/176
+* chore(deps-dev): bump tar from 7.5.2 to 7.5.3 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/173
+* chore(deps-dev): bump tar from 7.5.3 to 7.5.6 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/176
 
 **Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/4.0.1...4.0.2
 
@@ -78,7 +93,7 @@
 
 ### What's Changed
 
-* chore(deps-dev): bump tar from 7.5.1 to 7.5.2 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/165
+* chore(deps-dev): bump tar from 7.5.1 to 7.5.2 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/165
 * fix: timeout issue in asset building phrase by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/170
 
 **Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/4.0.0...4.0.1
@@ -87,13 +102,13 @@
 
 ### What's Changed
 
-* chore(deps-dev): bump vite from 6.3.4 to 6.3.6 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/153
+* chore(deps-dev): bump vite from 6.3.4 to 6.3.6 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/153
 * Feat: Pin comments/replies by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/157
 * Upgrade: Tailwing css to v4 by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/158
 * Fix: fix & improve some design issues by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/159
 * design: improve design & fix some design related issues by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/160
 * Apply fixes from StyleCI by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/161
-* chore(deps-dev): bump vite from 6.3.4 to 6.4.1 by @dependabot[bot] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/162
+* chore(deps-dev): bump vite from 6.3.4 to 6.4.1 by @dependabot\[bot\] in https://github.com/Lakshan-Madushanka/laravel-comments/pull/162
 * dependencies(npm): upgrade vite & laravel-vite-plugin by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/163
 * dependencies(npm): quill to ^2.0.0 stable by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/164
 
@@ -295,7 +310,7 @@
 
 ### What's Changed
 
-* [Fix]: Error throws when uuid/ulid is used by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/58
+* \[Fix\]: Error throws when uuid/ulid is used by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/58
 
 **Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/2.0.8...2.0.9
 
@@ -303,7 +318,7 @@
 
 ### What's Changed
 
-* [Fix]: Cannot resolve comments table when custom model is used by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/57
+* \[Fix\]: Cannot resolve comments table when custom model is used by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/57
 
 **Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/2.0.7...2.0.8
 
@@ -311,7 +326,7 @@
 
 ### What's Changed
 
-* [Design]: Add missing class prefix by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/56
+* \[Design\]: Add missing class prefix by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/56
 
 **Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/2.0.6...2.0.7
 
@@ -319,7 +334,7 @@
 
 ### What's Changed
 
-* [Fix]: Comments' sort by top algorithm throws SQLSTATE(42703) error in pgsql by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/52
+* \[Fix\]: Comments' sort by top algorithm throws SQLSTATE(42703) error in pgsql by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/52
 * Apply fixes from StyleCI by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/54
 
 **Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/2.0.5...2.0.6
@@ -385,7 +400,7 @@
 
 What's Changed
 
-- [v1] Fix: Quill editor not working after disabling toolbar #26 from [#204d0e8](https://github.com/Lakshan-Madushanka/laravel-comments/commit/204d0e83284777498467c3546ce7a7b55a0ad62c)
+- \[v1\] Fix: Quill editor not working after disabling toolbar #26 from [#204d0e8](https://github.com/Lakshan-Madushanka/laravel-comments/commit/204d0e83284777498467c3546ce7a7b55a0ad62c)
 
 **Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/1.4.4...1.4.5
 
