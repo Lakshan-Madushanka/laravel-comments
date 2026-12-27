@@ -1,5 +1,10 @@
+@php use LakM\Commenter\Helpers; @endphp
+
 <div>
-    <div wire:ignore class="relative dark:text-white dark:bg-black">
+    <div wire:ignore @class([
+        'relative dark:text-white dark:bg-black' => !Helpers::isFancyTheme(),
+        'relative text-slate-900 dark:text-slate-50 [&_.ql-container.ql-snow]:border-slate-900/[0.08] dark:[&_.ql-container.ql-snow]:border-white/[0.08] [&_.ql-container.ql-snow]:rounded-t-[10px] [&_.ql-container.ql-snow]:border-b-0 [&_.ql-container.ql-snow]:bg-transparent [&_.ql-container.ql-snow]:text-[0.9375rem] [&_.ql-editor.ql-blank::before]:text-slate-400 dark:[&_.ql-editor.ql-blank::before]:text-slate-500 [&_.ql-editor.ql-blank::before]:not-italic [&_.ql-toolbar.ql-snow]:border-slate-900/[0.08] dark:[&_.ql-toolbar.ql-snow]:border-white/[0.08] [&_.ql-toolbar.ql-snow]:rounded-b-[10px] [&_.ql-toolbar.ql-snow]:rounded-t-none [&_.ql-toolbar.ql-snow]:bg-slate-900/[0.03] dark:[&_.ql-toolbar.ql-snow]:bg-white/[0.04] dark:[&_.ql-stroke]:stroke-slate-400 dark:[&_.ql-fill]:fill-slate-400 dark:[&_.ql-picker]:text-slate-400 dark:[&_.ql-picker-options]:bg-[#181f30] dark:[&_.ql-picker-options]:border-white/10' => Helpers::isFancyTheme(),
+    ])>
         <div @click.stop id="{{ $editorId }}" class="min-h-32 rounded-sm rounded-t-none pointer-events"></div>
         <div id="{{ $toolbarId }}" class="w-full"></div>
 

@@ -6,9 +6,10 @@
     <div class="flex w-full overflow-x-auto justify-between gap-x-4 dark:text-white!">
         <div
             @class([
-                "flex items-center gap-x-1 rounded-sm p-1 sm:gap-x-2",
+                "flex items-center gap-x-1 rounded-sm p-1 sm:gap-x-2" => !Helpers::isFancyTheme(),
                 "border border-gray-200 bg-white dark:bg-slate-800 dark:border-slate-700" => Helpers::isGithubTheme(),
-                "border-none bg-transparent dark:bg-slate-800 dark:border-slate-700 rounded-lg" =>  Helpers::isModernTheme()
+                "border-none bg-transparent dark:bg-slate-800 dark:border-slate-700 rounded-lg" =>  Helpers::isModernTheme(),
+                "flex flex-wrap items-center gap-1.5" => Helpers::isFancyTheme(),
             ])
         >
             @foreach ($lReactions as $key => $value)
@@ -41,12 +42,18 @@
                             }
                         "
                         @class([
-                           "cursor-pointer rounded-sm px-1",
-                           "hover:bg-["  . config('commenter.hover_color') . "]!",
+                           "cursor-pointer rounded-sm px-1" => !Helpers::isFancyTheme(),
+                           "hover:bg-["  . config('commenter.hover_color') . "]!" => !Helpers::isFancyTheme(),
                            "border dark:border-slate-700 dark:hover:bg-slate-900!" => Helpers::isDefaultTheme(),
                            "dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme(),
-                           "rounded-[1000px]! py-[2px]! px-[8px]! rounded-lg dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isModernTheme()
+                           "rounded-[1000px]! py-[2px]! px-[8px]! rounded-lg dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isModernTheme(),
+                           "inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs font-semibold border transition-all duration-200 hover:-translate-y-px cursor-pointer bg-slate-900/[0.04] border-slate-900/[0.08] text-slate-700 hover:border-slate-900/[0.16] dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:border-white/[0.16]" => Helpers::isFancyTheme(),
                        ])
+                        @if(Helpers::isFancyTheme())
+                            :class="isLiked
+                                ? '!bg-indigo-600/10 !border-indigo-600/35 !text-slate-900 dark:!bg-indigo-500/20 dark:!border-indigo-400/45 dark:!text-slate-50'
+                                : ''"
+                        @endif
                         @style([
                             'background: ' . config('commenter.bg_primary_color') => Helpers::isGithubTheme() || Helpers::isModernTheme(),
                         ])
@@ -116,12 +123,18 @@
                             }
                         "
                         @class([
-                            "cursor-pointer rounded-sm px-1",
-                            "hover:bg-["  . config('commenter.hover_color') . "]!",
+                            "cursor-pointer rounded-sm px-1" => !Helpers::isFancyTheme(),
+                            "hover:bg-["  . config('commenter.hover_color') . "]!" => !Helpers::isFancyTheme(),
                             "border dark:border-slate-700 dark:hover:bg-slate-900!" => Helpers::isDefaultTheme(),
                             "dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme(),
                             "rounded-[1000px]! py-[2px]! px-[8px]! rounded-lg dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isModernTheme(),
+                            "inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs font-semibold border transition-all duration-200 hover:-translate-y-px cursor-pointer bg-slate-900/[0.04] border-slate-900/[0.08] text-slate-700 hover:border-slate-900/[0.16] dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:border-white/[0.16]" => Helpers::isFancyTheme(),
                         ])
+                        @if(Helpers::isFancyTheme())
+                            :class="isDisliked
+                                ? '!bg-indigo-600/10 !border-indigo-600/35 !text-slate-900 dark:!bg-indigo-500/20 dark:!border-indigo-400/45 dark:!text-slate-50'
+                                : ''"
+                        @endif
                         @style([
                            'background: ' . config('commenter.bg_primary_color') => Helpers::isGithubTheme() || Helpers::isModernTheme(),
                        ])
@@ -213,9 +226,10 @@
                         }
                      "
                     @class([
-                        "px-1 rounded-sm dark:bg-slate-700! dark:border-slate-700",
+                        "px-1 rounded-sm dark:bg-slate-700! dark:border-slate-700" => !Helpers::isFancyTheme(),
                         "rounded-[1000px]! py-[7px]! px-[8px]! bg-transparent" =>  Helpers::isModernTheme(),
-                         "hover:bg-["  . config('commenter.hover_color') . "]! dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
+                        "hover:bg-["  . config('commenter.hover_color') . "]! dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
+                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-900/[0.05] dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-white/[0.06] cursor-pointer transition-colors" => Helpers::isFancyTheme(),
                     ])
                     @style([
                         'background: ' . config('commenter.bg_primary_color') => Helpers::isGithubTheme() || Helpers::isModernTheme(),
@@ -225,11 +239,11 @@
                         @class([
                             "align-text-bottom text-xs",
                             "hover:border-b!" => Helpers::isDefaultTheme(),
-                            "flex! gap-2 justify-center items-center" => Helpers::isModernTheme(),
+                            "flex! gap-1.5 justify-center items-center" => Helpers::isModernTheme() || Helpers::isFancyTheme(),
                         ])
                         type="popup"
                     >
-                        @if(Helpers::isModernTheme())
+                        @if(Helpers::isModernTheme() || Helpers::isFancyTheme())
                             <x-commenter::icons.reply/>
                         @endif
                         <span>{{__('Reply')}}</span>
@@ -247,9 +261,10 @@
                     "
                     @click.outside="showShareMenu = false"
                     @class([
-                        "px-1 rounded-sm dark:bg-slate-800! dark:border-slate-700 gap-2",
+                        "px-1 rounded-sm dark:bg-slate-800! dark:border-slate-700 gap-2" => !Helpers::isFancyTheme(),
                         "rounded-[1000px]! py-[7px]! px-[8px]! bg-transparent" =>  Helpers::isModernTheme(),
                         "hover:bg-["  . config('commenter.hover_color') . "]! dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
+                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-900/[0.05] dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-white/[0.06] cursor-pointer transition-colors" => Helpers::isFancyTheme(),
                     ])
                     @style([
                         'background: ' . config('commenter.bg_primary_color') => Helpers::isGithubTheme() || Helpers::isModernTheme(),
@@ -260,11 +275,11 @@
                             @class([
                                 "align-text-bottom text-xs",
                                 "hover:border-b!" => Helpers::isDefaultTheme(),
-                                "flex! gap-2 justify-center items-center" => Helpers::isModernTheme(),
+                                "flex! gap-1.5 justify-center items-center" => Helpers::isModernTheme() || Helpers::isFancyTheme(),
                             ])
                             type="popup"
                         >
-                            @if(Helpers::isModernTheme())
+                            @if(Helpers::isModernTheme() || Helpers::isFancyTheme())
                                 <x-commenter::icons.share/>
                             @endif
                             <span>{{__('Share')}}</span>
@@ -303,9 +318,10 @@
 
         <div
             @class([
-                  "flex items-center gap-x-1 rounded-sm p-1 sm:gap-x-2",
+                  "flex items-center gap-x-1 rounded-sm p-1 sm:gap-x-2" => !Helpers::isFancyTheme(),
                   "border border-gray-200 bg-white dark:bg-slate-800! dark:border-slate-700" => Helpers::isGithubTheme(),
-                  "rounded-lg bg-transparent dark:bg-slate-800! dark:border-slate-700" =>  Helpers::isModernTheme()
+                  "rounded-lg bg-transparent dark:bg-slate-800! dark:border-slate-700" =>  Helpers::isModernTheme(),
+                  "flex flex-wrap items-center gap-1.5" => Helpers::isFancyTheme(),
                 ])
         >
             @foreach ($rReactions as $key => $value)
