@@ -21,15 +21,18 @@
         "lakm/nopass": "^1.0.5",
         "laravel/framework": "^11.0|^12.0|^13.0",
         "livewire/livewire": "^4.0",
-        "mews/purifier": "^3.4",
-        "spatie/laravel-honeypot": "^4.5"
+        "spatie/laravel-honeypot": "^4.5",
+        "symfony/html-sanitizer": "^7.0|^8.0"
     },
     "require-dev": {
         "larastan/larastan": "^3.0",
-        "orchestra/testbench": "10.*",
-        "pestphp/pest": "^4.0",
-        "pestphp/pest-plugin-laravel": "^4.0",
-        "pestphp/pest-plugin-livewire": "^4.1"
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "pestphp/pest": "^4.0|^5.0",
+        "pestphp/pest-plugin-laravel": "^4.0|^5.0",
+        "pestphp/pest-plugin-livewire": "^4.1|^5.0"
+    },
+    "conflict": {
+        "php": ">=8.3.0 <8.3.38 || >=8.4.0 <8.4.29 || >=8.5.0 <8.5.14 || 8.6.0"
     },
     "autoload": {
         "psr-4": {
@@ -38,11 +41,13 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "LakM\\Commenter\\Tests\\": "tests/"
+            "LakM\\Commenter\\Tests\\": "tests/",
+            "LakM\\Commenter\\Docs\\": "tools/docs/src/"
         }
     },
     "scripts": {
-        "analyze": "./vendor/bin/phpstan analyse"
+        "analyze": "./vendor/bin/phpstan analyse",
+        "docs:generate": "php tools/docs/generate.php"
     },
     "extra": {
         "laravel": {

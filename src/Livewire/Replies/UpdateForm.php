@@ -10,11 +10,11 @@ use Illuminate\Support\Str;
 use LakM\Commenter\Actions\Reply\UpdateAction;
 use LakM\Commenter\Helpers;
 use LakM\Commenter\Models\Reply;
+use LakM\Commenter\Purifier;
 use LakM\Commenter\ValidationRules;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
-use Mews\Purifier\Facades\Purifier;
 
 class UpdateForm extends Component
 {
