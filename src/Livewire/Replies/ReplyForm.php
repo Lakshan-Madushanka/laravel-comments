@@ -17,12 +17,12 @@ use LakM\Commenter\Data\UserData;
 use LakM\Commenter\Exceptions\ReplyLimitExceededException;
 use LakM\Commenter\Helpers;
 use LakM\Commenter\Models\Message;
+use LakM\Commenter\Purifier;
 use LakM\Commenter\SecureGuestModeManager;
 use LakM\Commenter\ValidationRules;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
-use Mews\Purifier\Facades\Purifier;
 use Spatie\Honeypot\Http\Livewire\Concerns\HoneypotData;
 use Spatie\Honeypot\Http\Livewire\Concerns\UsesSpamProtection;
 

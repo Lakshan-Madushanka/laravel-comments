@@ -43,8 +43,9 @@ class MessageBuilder extends Builder
     public function withOwnerReactions(Model $relatedModel): self
     {
         return $this->with([
-            'ownerReactions' => fn (/** @var ReactionBuilder $query */ $query) =>
-                $query->checkMode(!$relatedModel->guestModeEnabled())
+            'ownerReactions' => function ($query) use ($relatedModel) {
+                $query->getQuery()->checkMode(!$relatedModel->guestModeEnabled());
+            },
         ]);
     }
 

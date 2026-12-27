@@ -86,7 +86,7 @@ function setPaginateForComments(?int $count = null): void
     config(['commenter.pagination.per_page' => $count]);
 }
 
-function setPaginateForReplies(int $count = null): void
+function setPaginateForReplies(?int $count = null): void
 {
     if (is_null($count)) {
         config(['commenter.reply.pagination.enabled' => false]);
@@ -115,7 +115,7 @@ function createCommentsForAuthUser(User $user, Model $relatedModel, int $count =
     return $count === 1 ? $user->comments()->orderByDesc('id')->first() : $user->comments;
 }
 
-function createCommentsForGuest(Model $relatedModel, int $count = 1, array $data = [], bool $forCurrentUser = false, Guest $guest = null): Comment|Collection
+function createCommentsForGuest(Model $relatedModel, int $count = 1, array $data = [], bool $forCurrentUser = false, ?Guest $guest = null): Comment|Collection
 {
     for ($i = 0; $i < $count; $i++) {
         $comment = $relatedModel->comments()->create([
