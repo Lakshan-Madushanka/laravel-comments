@@ -18,7 +18,7 @@
 
 ![Commenter for Laravel](./art/commenter_poster.svg)
 
-***Everything you need for your commenting system***
+**Everything you need for your commenting system***
 
 A Laravel package that brings powerful commenting functionality to your apps 😍
 
