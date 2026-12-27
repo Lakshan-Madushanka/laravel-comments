@@ -9,7 +9,7 @@
         "prettier:write": "npx prettier --write resources/"
     },
     "devDependencies": {
-        "@tailwindcss/postcss": "^4.1.14",
+        "@tailwindcss/postcss": "^4.3.5",
         "laravel-vite-plugin": "^3.1.0",
         "postcss": "^8.5.25",
         "postcss-prefix-selector": "^2.1.0",
