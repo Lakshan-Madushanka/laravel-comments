@@ -1,0 +1,92 @@
+name: Deploy Docs
+
+on:
+  workflow_dispatch:
+    inputs:
+      docs_branch:
+        description: Branch in the documentation repository to update
+        required: true
+        default: v4
+        type: string
+      docs_repo:
+        description: Documentation repository (owner/name)
+        required: true
+        default: Lakshan-Madushanka/laravel-comments-documentation
+        type: string
+      dry_run:
+        description: Generate docs and show the diff without committing or pushing
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-docs-${{ inputs.docs_repo }}-${{ inputs.docs_branch }}
+  cancel-in-progress: false
+
+jobs:
+  deploy-docs:
+    name: Generate and deploy backend docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DOCS_BRANCH: ${{ inputs.docs_branch }}
+      DOCS_REPO: ${{ inputs.docs_repo }}
+
+    steps:
+      - name: Checkout package repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-progress --prefer-dist --no-interaction --optimize-autoloader
+
+      - name: Checkout docs repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.docs_repo }}
+          ref: ${{ inputs.docs_branch }}
+          token: ${{ secrets.DOCS_REPO_TOKEN }}
+          path: docs-repo
+          fetch-depth: 0
+
+      - name: Configure git author
+        run: |
+          git -C docs-repo config user.name "github-actions[bot]"
+          git -C docs-repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Generate backend docs
+        run: php tools/docs/generate.php --output=docs-repo/backend --summary=docs-repo/SUMMARY.md
+
+      - name: Show docs changes
+        run: |
+          git -C docs-repo add -A
+          git -C docs-repo status --short
+          if git -C docs-repo diff --cached --quiet; then
+            echo "No documentation changes detected."
+          else
+            git -C docs-repo diff --cached --stat
+            if [ "${DRY_RUN}" = "true" ]; then
+              git -C docs-repo diff --cached --no-color
+            fi
+          fi
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+
+      - name: Commit and push docs
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git -C docs-repo add -A
+          if git -C docs-repo diff --cached --quiet; then
+            echo "No documentation changes to commit."
+            exit 0
+          fi
+          git -C docs-repo commit -m "docs: update backend API documentation"
+          git -C docs-repo push origin "HEAD:${DOCS_BRANCH}"

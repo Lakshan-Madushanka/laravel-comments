@@ -10,10 +10,10 @@ use LakM\Commenter\Actions\Comment\UpdateAction;
 use LakM\Commenter\Contracts\CommentableContract;
 use LakM\Commenter\Helpers;
 use LakM\Commenter\Models\Comment;
+use LakM\Commenter\Purifier;
 use LakM\Commenter\ValidationRules;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
-use Mews\Purifier\Facades\Purifier;
 
 class UpdateForm extends Component
 {

@@ -101,8 +101,12 @@ class Message extends Model
         return $this->hasMany($class, 'comment_id');
     }
 
+    /** @return HasMany<Reaction, $this> */
     public function ownerReactions(): HasMany
     {
-        return $this->hasMany(M::reactionClass(), 'comment_id');
+        /** @var class-string<Reaction> $class */
+        $class = M::reactionClass();
+
+        return $this->hasMany($class, 'comment_id');
     }
 }
