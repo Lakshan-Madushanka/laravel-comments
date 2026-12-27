@@ -10,7 +10,6 @@ use LakM\Commenter\Models\Comment;
 use LakM\Commenter\Tests\Fixtures\User;
 use Livewire\Livewire;
 use Livewire\LivewireServiceProvider;
-use Mews\Purifier\PurifierServiceProvider;
 use Spatie\Honeypot\HoneypotServiceProvider;
 
 abstract class TestCase extends \Orchestra\Testbench\TestCase
@@ -101,7 +100,6 @@ abstract class TestCase extends \Orchestra\Testbench\TestCase
             LivewireServiceProvider::class,
             CommenterServiceProvider::class,
             HoneypotServiceProvider::class,
-            PurifierServiceProvider::class,
         ];
     }
 
