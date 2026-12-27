@@ -1,60 +1,88 @@
 name: Bug Report
-labels: ["bug"]
+description: Report a bug. Adding screenshots or short videos is highly encouraged!
 title: "[Bug]: "
-description: "Report a bug. Adding screentshots or short videos are highly encouraged!"
+labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please search the existing issues first to avoid duplicates.
+        Security vulnerabilities should **not** be reported here — see the [security policy](https://github.com/Lakshan-Madushanka/laravel-comments/blob/main/SECURITY.md) instead.
   - type: dropdown
+    id: bug-type
     attributes:
       label: Bug type
-      description: Select the type of bugs you want to report.
+      description: Select the type of bug you want to report.
       multiple: true
-      options: 
+      options:
         - Installation
-        - Style 
+        - Style
         - Behaviour
     validations:
       required: true
   - type: input
+    id: version
     attributes:
-      label: Commenter Version
-      description: Provide the commenter version that you are using.
-      placeholder: Provide exact commenter version you use
+      label: Commenter version
+      description: Provide the exact Commenter version you are using.
+      placeholder: e.g. 4.1.5
     validations:
       required: true
   - type: dropdown
+    id: mode
     attributes:
       label: Mode
-      description: Select the commenter mode you are using.
+      description: Select the Commenter mode you are using.
       multiple: false
-      options: 
+      options:
         - Auth
-        - Guest 
+        - Guest
         - Secured Guest
     validations:
-      required: true    
+      required: true
   - type: input
+    id: database
     attributes:
       label: Database
-      description: What is the database system.
+      description: Which database system are you using?
       placeholder: mysql
+  - type: input
+    id: laravel-version
+    attributes:
+      label: Laravel and Livewire versions
+      description: Provide the Laravel and Livewire versions from your composer.lock.
+      placeholder: laravel/framework 13.x, livewire/livewire 4.x
   - type: textarea
+    id: description
     attributes:
       label: Description
       description: Provide a detailed description of the issue you are facing.
-      placeholder: Write down the issue description clearly
+      placeholder: Write down the issue description clearly.
     validations:
       required: true
   - type: textarea
+    id: steps
     attributes:
-      label: Steps To Reproduce
-      description: Provide detailed steps to reproduce your issue (Issues submitted at this step are given higher priority).
+      label: Steps to reproduce
+      description: Issues with a minimal reproduction are given higher priority.
       placeholder: |
-        1. Folk the https://github.com/Lakshan-Madushanka/commenter-issue-reproducer repo
-        2. Create a branch with issue no, eg: issue-20
+        1. Fork https://github.com/Lakshan-Madushanka/commenter-issue-reproducer
+        2. Create a branch named after the issue number, e.g. issue-20
         3. Reproduce the error
-        3. Update the issue with the reproduced branch url in the following input field
+        4. Paste the branch URL in the Reproduce URL field below
   - type: input
+    id: reproduce-url
     attributes:
       label: Reproduce URL
-      description: Please enter your GitHub URL to provide a reproduction of the issue (Issues submitted at this step are given higher priority).
-      placeholder: ex. https://github.com/Lakshan-Madushanka/commenter-issue-reproducer/tree/issue-100
+      description: Please provide a GitHub URL with a reproduction of the issue (issues with a reproduction are given higher priority).
+      placeholder: https://github.com/Lakshan-Madushanka/commenter-issue-reproducer/tree/issue-100
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What did you expect to happen?
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recordings
+      description: Drag and drop screenshots or short videos that help explain the problem.

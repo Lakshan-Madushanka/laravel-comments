@@ -3,9 +3,17 @@
     "description": "Integrate seamless commenting functionality into your Laravel project.",
     "keywords": [
         "laravel",
+        "laravel-package",
         "comments",
-        "Livewire",
-        "Alpine.js"
+        "comment-system",
+        "livewire",
+        "livewire4",
+        "alpinejs",
+        "moderation",
+        "spam-protection",
+        "guest-comments",
+        "reactions",
+        "self-hosted"
     ],
     "type": "library",
     "license": "MIT",

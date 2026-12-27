@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://lakm.gitbook.io/commenter
+    about: Installation, configuration, themes and usage guides.
+  - name: Demo project
+    url: https://github.com/Lakshan-Madushanka/laravel-comments-demo
+    about: Try Commenter locally with the official demo application.
+  - name: GitHub Discussions
+    url: https://github.com/Lakshan-Madushanka/laravel-comments/discussions
+    about: Ask questions, share ideas and show what you have built.

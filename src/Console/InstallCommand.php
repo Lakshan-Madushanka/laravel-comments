@@ -105,7 +105,7 @@ class InstallCommand extends Command
         );
 
         if ($wantsToSupport === true) {
-            $this->openLink("https://github.com/Lakshan-Madushanka/commenter");
+            $this->openLink("https://github.com/Lakshan-Madushanka/laravel-comments");
         }
     }
 

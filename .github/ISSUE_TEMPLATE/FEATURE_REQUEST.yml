@@ -1,0 +1,42 @@
+name: Feature Request
+description: Suggest an idea or improvement for Commenter.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Commenter! Please search existing issues and discussions before opening a new request.
+        For open-ended questions or early ideas, consider starting a [GitHub Discussion](https://github.com/Lakshan-Madushanka/laravel-comments/discussions) instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem are you trying to solve? Describe the context and why the current behaviour is not enough.
+      placeholder: I'm building... and I need...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the API, configuration option, UI or behaviour you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or alternative solutions you have tried.
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Mockups, screenshots, links or code samples that help explain the request.
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I'm willing to submit a pull request for this feature.
+          required: false
