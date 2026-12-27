@@ -28,7 +28,7 @@ trait BuildAssets
         } catch (Exception $e) {
             $this->error("❌  Failed to build assets");
             $this->newLine();
-            $this->info( $e->getMessage());
+            $this->info($e->getMessage());
 
             return false;
         } finally {
