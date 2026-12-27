@@ -15,9 +15,8 @@
 **[Security](#security)** |
 **[License](#license)** |
 **[Sponsor](#sponsor-this-project)**
-    
-#  <img src="https://github.com/user-attachments/assets/499c9fde-d566-4675-a0fa-afdb837e2faa" width="640">
-#  <img src="https://github.com/Lakshan-Madushanka/laravel-comments/assets/47297673/73ed97a6-9bdd-4b4e-8a87-fd5027d67149" width="359" height="50">
+
+![Commenter for Laravel](./art/commenter_poster.svg)
 
 ***Everything you need for your commenting system***
 
@@ -49,7 +48,7 @@ See the [documentation](https://lakm.gitbook.io/commenter/basics/installation) f
 ](https://medium.com/@epmadushanka/enable-commenting-in-seconds-with-laravel-6cb7cc7eb6f2)
 
 <p align="center">
-<img src="https://i.postimg.cc/0Q7FFkr3/Screenshot-2026-09-16-103635.png" alt="screenshot">
+<img src="./art/screenshot1.jpeg" alt="screenshot">
 </p>
 
 ## Key Features
