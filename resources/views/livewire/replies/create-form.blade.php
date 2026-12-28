@@ -1,8 +1,4 @@
-@php use LakM\Commenter\Helpers; @endphp
-
-<div @class([
-    'relative mt-2 rounded-2xl p-3.5 bg-slate-50 border border-slate-900/[0.08] focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-600/10 dark:bg-[#090c14]/70 dark:border-white/[0.08] dark:focus-within:border-indigo-400 dark:focus-within:ring-indigo-500/15 transition-all duration-200' => Helpers::isFancyTheme(),
-])>
+<div @class($theme->get('form.reply.create'))>
     <form wire:submit.prevent="create" class="w-full" method="POST">
         <x-honeypot wire:model="honeyPostData" />
 

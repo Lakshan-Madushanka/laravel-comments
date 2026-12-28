@@ -2,6 +2,7 @@
 export default {
     content: [
         "./resources/**/*.blade.php",
+        "./resources/themes/**/*.php",
     ],
     theme: {
         extend: {
