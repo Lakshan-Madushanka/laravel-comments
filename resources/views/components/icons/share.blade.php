@@ -1,6 +1,6 @@
 @php use LakM\Commenter\Helpers; @endphp
 
-@props(['fill' => config('commenter.primary_color')])
+@props(['fill' => 'var(--commenter-primary)'])
 
 @if(Helpers::isFancyTheme())
     <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

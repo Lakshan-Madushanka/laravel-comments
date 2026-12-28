@@ -43,7 +43,8 @@
                         "
                         @class([
                            "cursor-pointer rounded-sm px-1" => !Helpers::isFancyTheme(),
-                           "hover:bg-["  . config('commenter.hover_color') . "]!" => !Helpers::isFancyTheme(),
+                           "hover:bg-(--commenter-hover)!" => !Helpers::isFancyTheme(),
+                           "bg-(--commenter-bg-primary)" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
                            "border dark:border-slate-700 dark:hover:bg-slate-900!" => Helpers::isDefaultTheme(),
                            "dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme(),
                            "rounded-[1000px]! py-[2px]! px-[8px]! rounded-lg dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isModernTheme(),
@@ -54,9 +55,6 @@
                                 ? '!bg-indigo-600/10 !border-indigo-600/35 !text-slate-900 dark:!bg-indigo-500/20 dark:!border-indigo-400/45 dark:!text-slate-50'
                                 : ''"
                         @endif
-                        @style([
-                            'background: ' . config('commenter.bg_primary_color') => Helpers::isGithubTheme() || Helpers::isModernTheme(),
-                        ])
                     >
                         <div
                             @click="if($wire.loginRequired || !$wire.secureGuestModeAllowed){return}; isLiked = !isLiked; showUsers=false"
@@ -127,7 +125,8 @@
                         "
                         @class([
                             "cursor-pointer rounded-sm px-1" => !Helpers::isFancyTheme(),
-                            "hover:bg-["  . config('commenter.hover_color') . "]!" => !Helpers::isFancyTheme(),
+                            "hover:bg-(--commenter-hover)!" => !Helpers::isFancyTheme(),
+                            "bg-(--commenter-bg-primary)" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
                             "border dark:border-slate-700 dark:hover:bg-slate-900!" => Helpers::isDefaultTheme(),
                             "dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme(),
                             "rounded-[1000px]! py-[2px]! px-[8px]! rounded-lg dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isModernTheme(),
@@ -138,9 +137,6 @@
                                 ? '!bg-indigo-600/10 !border-indigo-600/35 !text-slate-900 dark:!bg-indigo-500/20 dark:!border-indigo-400/45 dark:!text-slate-50'
                                 : ''"
                         @endif
-                        @style([
-                           'background: ' . config('commenter.bg_primary_color') => Helpers::isGithubTheme() || Helpers::isModernTheme(),
-                       ])
                     >
                         <div
                             @click="if($wire.loginRequired || !$wire.secureGuestModeAllowed){return}; isDisliked = !isDisliked; showUsers=false"
@@ -233,13 +229,10 @@
                      "
                     @class([
                         "px-1 rounded-sm dark:bg-slate-700! dark:border-slate-700" => !Helpers::isFancyTheme(),
-                        "rounded-[1000px]! py-[7px]! px-[8px]! bg-transparent" =>  Helpers::isModernTheme(),
-                        "hover:bg-["  . config('commenter.hover_color') . "]! dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
+                        "rounded-[1000px]! py-[7px]! px-[8px]!" =>  Helpers::isModernTheme(),
+                        "bg-(--commenter-bg-primary) hover:bg-(--commenter-hover)! dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
                         "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-900/[0.05] dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-white/[0.06] cursor-pointer transition-colors" => Helpers::isFancyTheme(),
                     ])
-                    @style([
-                        'background: ' . config('commenter.bg_primary_color') => Helpers::isGithubTheme() || Helpers::isModernTheme(),
-                   ])
                 >
                     <x-commenter::link
                         @class([
@@ -268,13 +261,10 @@
                     @click.outside="showShareMenu = false"
                     @class([
                         "px-1 rounded-sm dark:bg-slate-800! dark:border-slate-700 gap-2" => !Helpers::isFancyTheme(),
-                        "rounded-[1000px]! py-[7px]! px-[8px]! bg-transparent" =>  Helpers::isModernTheme(),
-                        "hover:bg-["  . config('commenter.hover_color') . "]! dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
+                        "rounded-[1000px]! py-[7px]! px-[8px]!" =>  Helpers::isModernTheme(),
+                        "bg-(--commenter-bg-primary) hover:bg-(--commenter-hover)! dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
                         "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-900/[0.05] dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-white/[0.06] cursor-pointer transition-colors" => Helpers::isFancyTheme(),
                     ])
-                    @style([
-                        'background: ' . config('commenter.bg_primary_color') => Helpers::isGithubTheme() || Helpers::isModernTheme(),
-                   ])
                 >
                     <div>
                         <x-commenter::link
@@ -364,13 +354,7 @@
                 <div class="flex py-4 dark:bg-black ">
                     <div class="space-y-2 border-r-2 border-gray-200 dark:border-slate-900">
                         <div class="mb-4 border-b-2 border-gray-200 p-4 dark:border-slate-900">
-                            <span
-                                class="bg-gray-300 dark:bg-slate-600 px-4 py-2 font-bold"
-                                @style([
-                                    'background: ' . config('commenter.active_color') ,
-                                    'color: ' . config('commenter.primary_color'),
-                                ])
-                            >
+                            <span class="bg-(--commenter-active) text-(--commenter-primary) px-4 py-2 font-bold">
                                 {{ $total }}
                             </span>
                         </div>
@@ -381,14 +365,13 @@
                                 @click="type = '{{ $key }}'"
                                 @class([
                                     "cursor-pointer p-4 relative dark:hover:bg-slate-700!",
-                                    "hover:bg-["  . config('commenter.hover_color') . "]",
+                                    "hover:bg-(--commenter-hover)",
                                 ])
                                 @endif
                                 wire:loading.class="cursor-not-allowed"
                                 target="loadReactedUsers"
                                 class="relative p-4 hover:cursor-not-allowed"
-                                :class="type === '{{ $key }}' ? 'dark:bg-slate-800!' : ''"
-                                x-bind:style="type === '{{ $key }}' ? 'background: ' + @js(config('commenter.active_color')) : ''"
+                                :class="type === '{{ $key }}' ? 'bg-(--commenter-active) dark:bg-slate-800!' : ''"
                             >
                                 @if ($reactions[$key]["reacted"])
                                     <x-commenter::show-reaction-icon :type="$key" :isFilled="true"/>
@@ -396,13 +379,7 @@
                                     <x-commenter::show-reaction-icon :type="$key" :isFilled="false"/>
                                 @endif
 
-                                <span
-                                    class="absolute start-8 top-1 rounded-sm bg-gray-400 px-1 text-xs dark:bg-slate-900"
-                                    @style([
-                                        'background: ' . config('commenter.bg_primary_color'),
-                                        'color: ' . config('commenter.primary_color'),
-                                    ])
-                                >
+                                <span class="absolute start-8 top-1 rounded-sm bg-(--commenter-bg-primary) text-(--commenter-primary) px-1 text-xs">
                                 {{ $reactions[$key]["count"] }}
                             </span>
                             </div>

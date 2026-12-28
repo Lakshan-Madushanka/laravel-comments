@@ -17,7 +17,7 @@
     @mouseleave="showUsers=false"
     @class([
           "flex flex-row items-center justify-center rounded-md px-1 py-[2px]" => !Helpers::isFancyTheme(),
-          "hover:bg-["  . config('commenter.hover_color') . "]!" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
+          "bg-(--commenter-bg-primary) hover:bg-(--commenter-hover)!" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
           "border hover:bg-gray-200! dark:border-slate-700 dark:hover:bg-slate-900!" => Helpers::isDefaultTheme(),
           "dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme(),
           "rounded-[1000px]! py-[2px]! px-[8px]! dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isModernTheme(),
@@ -30,9 +30,6 @@
             ? '!bg-indigo-600/10 !border-indigo-600/35 !text-slate-900 dark:!bg-indigo-500/20 dark:!border-indigo-400/45 dark:!text-slate-50'
             : '!bg-slate-900/[0.04] !border-slate-900/[0.08] !text-slate-700 dark:!bg-white/[0.04] dark:!border-white/[0.08] dark:!text-slate-300'"
     @endif
-    @style([
-          'background: ' . config('commenter.bg_primary_color') => Helpers::isGithubTheme() || Helpers::isModernTheme(),
-   ])
 >
     <div
         @if ($authMode)

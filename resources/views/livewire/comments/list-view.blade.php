@@ -22,14 +22,9 @@
     ])>
         <div
             @class([
-                'text-lg font-bold dark:text-white!' => !Helpers::isFancyTheme(),
+                'text-lg font-bold text-(--commenter-primary) dark:text-white!' => !Helpers::isFancyTheme(),
                 'flex items-center gap-3' => Helpers::isFancyTheme(),
             ])
-            @if(!Helpers::isFancyTheme())
-                @style([
-                    'color: ' . config('commenter.primary_color'),
-                ])
-            @endif
         >
             @if(Helpers::isFancyTheme())
                 <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
@@ -119,10 +114,8 @@
                         <span
                             wire:click="showAll"
                             class="cursor-pointer"
-                            @style([
-                              'color: ' . config('commenter.primary_color') => !Helpers::isFancyTheme(),
-                            ])
                             @class([
+                                'text-(--commenter-primary)' => !Helpers::isFancyTheme(),
                                 'text-indigo-600 dark:text-indigo-400 font-semibold hover:underline' => Helpers::isFancyTheme(),
                             ])
                         >
@@ -132,13 +125,9 @@
                 @endif
                 <div
                     @class([
+                        'text-(--commenter-primary)' => !Helpers::isFancyTheme(),
                         'inline-flex items-center justify-center rounded-[10px] bg-linear-to-br from-indigo-600 to-purple-600 text-white shadow-[0_4px_14px_rgba(99,102,241,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] hover:brightness-110 hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(99,102,241,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] active:scale-[0.97] transition-all duration-200 dark:from-indigo-500 dark:to-purple-500' => Helpers::isFancyTheme(),
                     ])
-                    @if(!Helpers::isFancyTheme())
-                        @style([
-                            'color: ' . config('commenter.primary_color'),
-                        ])
-                    @endif
                 >
                     @if(Helpers::isFancyTheme())
                         <x-commenter::link type="a" route="#create-comment-form" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-white" title="{{ __('New comment') }}">

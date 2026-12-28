@@ -4,7 +4,19 @@
     'model',
 ])
 
-<div class="lakm_commenter">
+<div
+    class="lakm_commenter"
+    style="
+        --commenter-primary: {{ config('commenter.primary_color') }};
+        --commenter-secondary: {{ config('commenter.secondary_color') }};
+        --commenter-bg-primary: {{ config('commenter.bg_primary_color') }};
+        --commenter-bg-secondary: {{ config('commenter.bg_secondary_color') }};
+        --commenter-active: {{ config('commenter.active_color') }};
+        --commenter-hover: {{ config('commenter.hover_color') }};
+        --commenter-button: {{ config('commenter.button_color') }};
+        --commenter-button-hover: {{ config('commenter.button_hover_color') }};
+    "
+>
     @if(Helpers::isFancyTheme())
         <div class="relative isolate overflow-hidden rounded-[26px] bg-[#f3f5f9] dark:bg-[#07090e] p-2 sm:p-4 font-sans antialiased text-slate-900 dark:text-slate-50 transition-colors duration-300">
             <div aria-hidden="true" class="pointer-events-none absolute -top-36 left-[12%] -z-10 size-[440px] rounded-full bg-indigo-500/[0.12] dark:bg-indigo-500/[0.16] blur-[110px]"></div>
