@@ -1,3 +1,12 @@
+@php use LakM\Commenter\Helpers; @endphp
+
+@if(Helpers::isFancyTheme())
+    <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 17 4 12 9 7"></polyline>
+        <path d="M20 18v-2a4 4 0 0 0-4-4H4"></path>
+    </svg>
+@else
 <svg class="w-4" viewBox="-0.5 0 28 28" version="1.1" xmlns="http://www.w3.org/2000/svg"
      xmlns:sketch="http://www.bohemiancoding.com/sketch/ns" fill="#000000">
     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -14,3 +23,4 @@
         </g>
     </g>
 </svg>
+@endif

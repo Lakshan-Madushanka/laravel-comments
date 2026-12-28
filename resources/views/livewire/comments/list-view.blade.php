@@ -106,16 +106,24 @@
                 ])
             >
                 @if($this->shouldShowSingleThread())
-                    <div class="grow flex items-center space-x-4 me-8!">
+                    <div @class([
+                        'grow flex items-center space-x-4 me-8!',
+                        'text-xs font-medium text-slate-500 dark:text-slate-400' => Helpers::isFancyTheme(),
+                    ])>
                         <span>Single Comment Thread</span>
-                        <hr class="inline-block grow" />
+                        <hr @class([
+                            'inline-block grow',
+                            'border-slate-900/10 dark:border-white/10' => Helpers::isFancyTheme(),
+                        ]) />
                         <span
                             wire:click="showAll"
                             class="cursor-pointer"
                             @style([
                               'color: ' . config('commenter.primary_color') => !Helpers::isFancyTheme(),
                             ])
-                            @class(['text-indigo-600 dark:text-indigo-400 font-semibold' => Helpers::isFancyTheme()])
+                            @class([
+                                'text-indigo-600 dark:text-indigo-400 font-semibold hover:underline' => Helpers::isFancyTheme(),
+                            ])
                         >
                             Show Full Thread
                         </span>
@@ -123,7 +131,7 @@
                 @endif
                 <div
                     @class([
-                        'inline-flex items-center justify-center p-1.5 rounded-[10px] bg-slate-900/[0.04] border border-slate-900/[0.08] text-slate-600 hover:text-slate-900 hover:border-slate-900/[0.15] hover:-translate-y-px transition-all dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:text-slate-50 dark:hover:border-white/[0.15]' => Helpers::isFancyTheme(),
+                        'inline-flex items-center justify-center rounded-[10px] bg-linear-to-br from-indigo-600 to-purple-600 text-white shadow-[0_4px_14px_rgba(99,102,241,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] hover:brightness-110 hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(99,102,241,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] active:scale-[0.97] transition-all duration-200 dark:from-indigo-500 dark:to-purple-500' => Helpers::isFancyTheme(),
                     ])
                     @if(!Helpers::isFancyTheme())
                         @style([
@@ -131,9 +139,16 @@
                         ])
                     @endif
                 >
-                    <x-commenter::link type="a" route="#create-comment-form">
-                        <x-commenter::icons.create />
-                    </x-commenter::link>
+                    @if(Helpers::isFancyTheme())
+                        <x-commenter::link type="a" route="#create-comment-form" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-white" title="{{ __('New comment') }}">
+                            <x-commenter::icons.create />
+                            <span class="hidden sm:inline">{{ __('New') }}</span>
+                        </x-commenter::link>
+                    @else
+                        <x-commenter::link type="a" route="#create-comment-form">
+                            <x-commenter::icons.create />
+                        </x-commenter::link>
+                    @endif
                 </div>
                 @if($guestMode && SecureGuestMode::enabled() && SecureGuestMode::allowed())
                     <div class="w-px h-5 bg-slate-400/50"></div>
@@ -182,9 +197,15 @@
             />
         @endforeach
     @elseif ($filter === 'own')
-        <div class="text-lg">{{ __('You haven\'t made/approved any comments yet !') }}</div>
+        <div @class([
+            'text-lg' => !Helpers::isFancyTheme(),
+            'rounded-2xl border border-dashed border-slate-900/[0.12] bg-slate-900/[0.02] px-6 py-10 text-center text-sm font-medium text-slate-500 dark:border-white/[0.12] dark:bg-white/[0.02] dark:text-slate-400' => Helpers::isFancyTheme(),
+        ])>{{ __('You haven\'t made/approved any comments yet !') }}</div>
     @else
-        <div class="text-lg">{{ __('Be the first one to make a comment !') }}</div>
+        <div @class([
+            'text-lg' => !Helpers::isFancyTheme(),
+            'rounded-2xl border border-dashed border-slate-900/[0.12] bg-slate-900/[0.02] px-6 py-10 text-center text-sm font-medium text-slate-500 dark:border-white/[0.12] dark:bg-white/[0.02] dark:text-slate-400' => Helpers::isFancyTheme(),
+        ])>{{ __('Be the first one to make a comment !') }}</div>
     @endif
 
     @if ($comments->isNotEmpty() && $model->paginationEnabled() && $paginationRequired)
@@ -194,7 +215,10 @@
                     {{ __('Load More') }}
                 </x-commenter::button>
             @else
-                <div class="font-bold">{{ __('End of comments') }}</div>
+                <div @class([
+                    'font-bold' => !Helpers::isFancyTheme(),
+                    'text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400' => Helpers::isFancyTheme(),
+                ])>{{ __('End of comments') }}</div>
             @endif
         </div>
     @endif

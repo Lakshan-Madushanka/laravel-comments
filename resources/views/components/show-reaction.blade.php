@@ -73,7 +73,10 @@
             <x-commenter::show-reaction-icon :type="$key" :isFilled="false"/>
         @endif
 
-        <span class="text-sm">{{ Number::abbreviate($reactions[$key]["count"]) }}</span>
+        <span @class([
+            'text-sm' => !Helpers::isFancyTheme(),
+            'font-mono text-[0.72rem] font-semibold tabular-nums' => Helpers::isFancyTheme(),
+        ])>{{ Number::abbreviate($reactions[$key]["count"]) }}</span>
     </div>
 
     <x-commenter::show-reacted-users

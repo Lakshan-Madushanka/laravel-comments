@@ -79,7 +79,10 @@
                                 <x-commenter::show-reaction-icon :type="$key" :isFilled="true"/>
                             </div>
                             <div class="ps-1 sm:ps-2">
-                                <span class="text-sm">{{ Number::abbreviate($reactions["like"]["count"]) }}</span>
+                                <span @class([
+                                    'text-sm' => !Helpers::isFancyTheme(),
+                                    'font-mono text-[0.72rem] font-semibold tabular-nums' => Helpers::isFancyTheme(),
+                                ])>{{ Number::abbreviate($reactions["like"]["count"]) }}</span>
                             </div>
                         </div>
 
@@ -161,7 +164,10 @@
                             </div>
 
                             <div class="ps-1 sm:ps-2">
-                                <span class="text-sm">{{ Number::abbreviate($reactions["dislike"]["count"]) }}</span>
+                                <span @class([
+                                    'text-sm' => !Helpers::isFancyTheme(),
+                                    'font-mono text-[0.72rem] font-semibold tabular-nums' => Helpers::isFancyTheme(),
+                                ])>{{ Number::abbreviate($reactions["dislike"]["count"]) }}</span>
                             </div>
                         </div>
                         <x-commenter::show-reacted-users

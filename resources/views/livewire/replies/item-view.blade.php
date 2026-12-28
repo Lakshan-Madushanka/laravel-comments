@@ -1,6 +1,8 @@
 @php use LakM\Commenter\Helpers; @endphp
 <div
     x-ref="reply{{ $reply->getKey() }}"
+    x-data="{ replyCount: @js($replyCount), showReplyList: $wire.entangle('showReplyList'), isCollapsed: false }"
+    x-effect="if (replyCount <= 0) isCollapsed = false"
     @class([
        "flex flex-col gap-x-2 sm:gap-x-4 dark:text-white!" => !Helpers::isFancyTheme(),
        "border rounded-lg p-4" => Helpers::isModernTheme(),
@@ -17,7 +19,7 @@
         @class([
             "flex flex-col gap-x-2 sm:gap-x-4" => !Helpers::isFancyTheme(),
             "flex flex-row!" => !Helpers::isModernTheme() && !Helpers::isFancyTheme(),
-            "flex items-stretch gap-3 rounded-[14px] p-2 sm:p-2.5 hover:bg-slate-900/[0.025] dark:hover:bg-white/[0.03] transition-colors duration-200" => Helpers::isFancyTheme(),
+            "group/reply flex items-stretch gap-3 rounded-[14px] p-2 sm:p-2.5 hover:bg-slate-900/[0.025] dark:hover:bg-white/[0.03] transition-colors duration-200" => Helpers::isFancyTheme(),
         ])
     >
         @if(Helpers::isFancyTheme())
@@ -29,9 +31,11 @@
                         alt="{{ $reply->ownerName($authMode) }}"
                     />
                 </a>
-                @if($showReplyList && $replyCount > 0)
-                    <div class="w-0.5 flex-1 mt-1.5 -mb-2.5 rounded-full bg-slate-900/[0.12] dark:bg-slate-400/[0.18]"></div>
-                @endif
+                <div
+                    x-cloak
+                    x-show="showReplyList && !isCollapsed && replyCount > 0"
+                    class="w-0.5 flex-1 mt-1.5 -mb-2.5 rounded-full bg-slate-900/[0.12] dark:bg-slate-400/[0.18]"
+                ></div>
             </div>
         @else
             <div
@@ -147,7 +151,30 @@
                     </div>
 
 
-                    @if ($canManipulate)
+                    @if (Helpers::isFancyTheme() || $canManipulate)
+                        <div @class([
+                            'contents' => !Helpers::isFancyTheme(),
+                            'flex items-center gap-2' => Helpers::isFancyTheme(),
+                        ])>
+                            @if(Helpers::isFancyTheme())
+                                <button
+                                    type="button"
+                                    x-cloak
+                                    x-show="replyCount > 0"
+                                    @click="isCollapsed = !isCollapsed"
+                                    class="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-[0.72rem] font-semibold text-slate-500 transition-all duration-150 hover:bg-slate-900/[0.05] hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-slate-50 md:opacity-0 md:group-hover/reply:opacity-100 md:focus-visible:opacity-100"
+                                    :class="isCollapsed && 'md:opacity-100'"
+                                    :aria-expanded="(!isCollapsed).toString()"
+                                    :aria-label="isCollapsed ? @js(__('Expand thread')) : @js(__('Collapse thread'))"
+                                >
+                                    <span x-text="isCollapsed ? @js(__('Expand')) : @js(__('Collapse'))"></span>
+                                    <span class="inline-flex transition-transform duration-200" :class="{ 'rotate-180': isCollapsed }">
+                                        <x-commenter::icons.chevron-up class="size-3" />
+                                    </span>
+                                </button>
+                            @endif
+
+                            @if ($canManipulate)
                         <div class="relative flex items-center justify-center gap-x-2">
                             @if($reply->is_pinned && !Helpers::isFancyTheme())
                                 <span
@@ -193,8 +220,10 @@
                                             click="showEditMenu=false"
                                             @action-cancelled="showEditMenu = false"
                                             @class([
-                                                "hover:bg-[" . config('commenter.hover_color') . "]!" ,
-                                                "flex items-center gap-x-2 rounded dark:hover:bg-slate-900!"
+                                                "hover:bg-[" . config('commenter.hover_color') . "]!" => !Helpers::isFancyTheme(),
+                                                "dark:hover:bg-slate-900!" => !Helpers::isFancyTheme(),
+                                                "hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06]" => Helpers::isFancyTheme(),
+                                                "flex items-center gap-x-2 rounded"
                                             ])
                                         >
                                             <livewire:pin-message :commentable="$relatedModel" :msg="$reply" />
@@ -208,10 +237,14 @@
                                                  showEditMenu=false
                                                  $dispatch('show-reply-update-form-@js($reply->getKey())', {show: showUpdateForm})
                                                  "
-                                            class="flex items-center gap-x-2 rounded p-2 hover:bg-gray-200! dark:hover:bg-slate-900!"
+                                            @class([
+                                                "hover:bg-gray-200! dark:hover:bg-slate-900!" => !Helpers::isFancyTheme(),
+                                                "hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06]" => Helpers::isFancyTheme(),
+                                                "flex items-center gap-x-2 rounded p-2"
+                                            ])
                                         >
                                             <x-commenter::pencil height="13" width="13"
-                                                                 strokeColor="{{config('commenter.primary_color')}}" />
+                                                                 strokeColor="{{ Helpers::isFancyTheme() ? 'currentColor' : config('commenter.primary_color') }}" />
                                             <x-commenter::action class="text-sm hover:no-underline! sm:text-sm">
                                                 {{ __('Edit') }}
                                             </x-commenter::action>
@@ -223,13 +256,17 @@
                                             wire:click="delete({{ $reply }})"
                                             wire:confirm="{{ __('Are you sure you want to delete this reply?') }}"
                                             @click="showEditMenu=false"
-                                            class="flex items-center gap-x-2 rounded p-2 hover:bg-gray-200! dark:hover:bg-slate-900!"
+                                            @class([
+                                                "hover:bg-gray-200! dark:hover:bg-slate-900!" => !Helpers::isFancyTheme(),
+                                                "hover:bg-rose-500/[0.08] dark:hover:bg-rose-500/[0.12]" => Helpers::isFancyTheme(),
+                                                "flex items-center gap-x-2 rounded p-2"
+                                            ])
                                         >
                                             <x-commenter::trash height="13" width="13" strokeColor="red" />
                                             <x-commenter::action
                                                 wire:loading.remove
                                                 wire:target="delete({{$reply}})"
-                                                class="!text-red align-text-bottom text-xs hover:no-underline! sm:text-sm"
+                                                class="!text-red-500 align-text-bottom text-xs hover:no-underline! sm:text-sm dark:!text-red-400"
                                             >
                                                 {{ __('Delete') }}
                                             </x-commenter::action>
@@ -238,11 +275,27 @@
                                 </ul>
                             </div>
                         </div>
+                            @endif
+                        </div>
                     @endif
                 </div>
 
+                @if(Helpers::isFancyTheme())
+                    <button
+                        type="button"
+                        x-cloak
+                        x-show="isCollapsed"
+                        @click="isCollapsed = false; if (!showReplyList) { $dispatch('show-replies.' + @js($reply->getKey())); $wire.loadReplies(); }"
+                        class="mb-2 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-indigo-600/10 px-2.5 py-1.5 text-[0.76rem] font-semibold text-indigo-600 transition-colors hover:bg-indigo-600/15 dark:bg-indigo-500/15 dark:text-indigo-400 dark:hover:bg-indigo-500/25"
+                    >
+                        <x-commenter::icons.chevron-down class="size-3.5 -rotate-90" />
+                        <span x-text="@js(__('Expand thread')) + ' (' + replyCount + ' ' + (replyCount === 1 ? @js(__('reply')) : @js(__('replies'))) + ')'"></span>
+                    </button>
+                @endif
+
                 <div
                     x-ref="text"
+                    x-show="!isCollapsed"
                     @reply-updated.window="(e) => {
                     let key = @js($reply->getKey());
                     if(e.detail.replyId === key) {
@@ -273,7 +326,7 @@
                 @endif
 
                 <!--Reaction manager -->
-                <div x-show="!showUpdateForm" class="mt-2">
+                <div x-show="!showUpdateForm && !isCollapsed" class="mt-2">
                     <livewire:reaction-manager
                         :key="'reply-reaction-manager' . $reply->getKey()"
                         :message="$reply"
@@ -284,7 +337,7 @@
                 </div>
             </div>
 
-            <div x-show="showUpdateForm" x-transition class="basis-full">
+            <div x-show="showUpdateForm && !isCollapsed" x-transition class="basis-full">
                 @if ($this->canUpdateReply($reply))
                     <livewire:replies.update-form
                         :key="'reply-update-form' . $reply->getKey()"
@@ -297,7 +350,7 @@
             {{-- Replies count--}}
             @if (config('commenter.reply.enabled'))
                 <div
-                    x-data="{replyCount: @js($replyCount), showReplyList: $wire.entangle('showReplyList')}"
+                    x-show="!isCollapsed"
                     @reply-created-{{ $reply->getKey() }}.window="
                     if($event.detail.messageId === {{ $reply->getKey() }}) {
                         if(!event.detail.approvalRequired) {
@@ -321,7 +374,7 @@
                     <div
                         x-show="replyCount > 0"
                         x-transition
-                        @click="$dispatch('show-replies.' + @js($reply->getKey()));"
+                        @click="isCollapsed = false; $dispatch('show-replies.' + @js($reply->getKey()));"
                         wire:click="loadReplies"
                         class="inline-block"
                     >
@@ -332,7 +385,7 @@
                                 "mx-0! px-2 py-1" => Helpers::isDefaultTheme() || Helpers::isModernTheme(),
                                 "hover:bg-["  . config('commenter.hover_color') . "]!" =>  Helpers::isModernTheme(),
                                 "rounded-[1000px]! hover:rounded-[1000px] gap-x-2" => Helpers::isModernTheme(),
-                                "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600/10 text-indigo-600 hover:bg-indigo-600/15 dark:bg-indigo-500/15 dark:text-indigo-400 dark:hover:bg-indigo-500/25 text-xs font-semibold transition-colors" => Helpers::isFancyTheme(),
+                                "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/[0.04] border border-slate-900/[0.08] text-slate-600 hover:bg-slate-900/[0.07] hover:text-slate-900 dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:bg-white/[0.07] dark:hover:text-slate-50 text-xs font-semibold transition-colors" => Helpers::isFancyTheme(),
                             ])
                             @style([
                                 'background: ' . config('commenter.bg_primary_color') => Helpers::isModernTheme(),
@@ -340,10 +393,10 @@
                         >
                             @if(!Helpers::isModernTheme())
                                 <span x-show="!showReplyList">
-                                <x-commenter::icons.chevron-down />
+                                <x-commenter::icons.chevron-down class="{{ Helpers::isFancyTheme() ? 'size-3.5' : '' }}" />
                             </span>
                                 <span x-show="showReplyList">
-                                <x-commenter::icons.chevron-up />
+                                <x-commenter::icons.chevron-up class="{{ Helpers::isFancyTheme() ? 'size-3.5' : '' }}" />
                             </span>
                             @endif
 
@@ -374,7 +427,10 @@
 
 
     @if($showReplyList)
-        <div @class([
+        <div
+            x-cloak
+            x-show="!isCollapsed"
+            @class([
                 "ml-6" => !Helpers::isFancyTheme(),
                 "ml-2!" => Helpers::isModernTheme(),
         ])
@@ -390,6 +446,7 @@
                 :$relatedModel
                 :total="$replyCount"
                 :show="true"
+                :nested="true"
             />
         </div>
     @endif
