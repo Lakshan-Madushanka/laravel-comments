@@ -6,6 +6,7 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Str;
@@ -329,6 +330,131 @@ class Queries extends AbstractQueries
     public static function usersCount(): int
     {
         return config('commenter.user_model')::query()->count();
+    }
+
+    public static function participants(Model $relatedModel): \Illuminate\Support\Collection
+    {
+        $commentMorphClass = ModelResolver::commentModel()->getMorphClass();
+        $replyMorphClass = ModelResolver::replyModel()->getMorphClass();
+
+        $columns = ['id', 'commenter_type', 'commenter_id', 'created_at'];
+
+        /** @var MessageBuilder<Comment> $commentQuery */
+        $commentQuery = $relatedModel
+            ->comments()
+            ->getQuery();
+
+        $comments = $commentQuery
+            ->when($relatedModel->approvalRequired(), fn (MessageBuilder $query) => $query->approved())
+            ->get($columns);
+
+        $messages = $comments->all();
+        $visited = $comments->pluck('id')->mapWithKeys(fn ($id) => [$id => true])->all();
+        $parentIds = $comments->pluck('id')->all();
+
+        $replyApprovalRequired = (bool) config('commenter.reply.approval_required');
+        $parentType = $commentMorphClass;
+
+        while ($parentIds !== []) {
+            $replies = ModelResolver::replyQuery()
+                ->where('reply_type', $parentType)
+                ->whereIn('reply_id', $parentIds)
+                ->when($replyApprovalRequired, fn (Builder $query) => $query->approved())
+                ->get($columns)
+                ->reject(fn ($reply) => isset($visited[$reply->id]))
+                ->values();
+
+            if ($replies->isEmpty()) {
+                break;
+            }
+
+            foreach ($replies as $reply) {
+                $visited[$reply->id] = true;
+                $messages[] = $reply;
+            }
+
+            $parentIds = $replies->pluck('id')->all();
+            $parentType = $replyMorphClass;
+        }
+
+        $latestByOwner = [];
+
+        foreach ($messages as $message) {
+            if (empty($message->commenter_type) || empty($message->commenter_id)) {
+                continue;
+            }
+
+            $key = $message->commenter_type . ':' . $message->commenter_id;
+            $timestamp = $message->created_at->getTimestamp();
+            $messageId = (int) $message->getKey();
+
+            $existing = $latestByOwner[$key] ?? null;
+
+            if (
+                $existing === null
+                || $timestamp > $existing['timestamp']
+                || ($timestamp === $existing['timestamp'] && $messageId > $existing['message_id'])
+            ) {
+                $latestByOwner[$key] = [
+                    'type' => $message->commenter_type,
+                    'id' => $message->commenter_id,
+                    'timestamp' => $timestamp,
+                    'message_id' => $messageId,
+                ];
+            }
+        }
+
+        $ownersByType = [];
+        foreach ($latestByOwner as $meta) {
+            $ownersByType[$meta['type']][$meta['id']] = $meta;
+        }
+
+        $guestClass = ModelResolver::guestClass();
+        $participants = [];
+
+        foreach ($ownersByType as $type => $entries) {
+            $class = Relation::getMorphedModel($type) ?? $type;
+
+            if (!class_exists($class)) {
+                continue;
+            }
+
+            $instance = new $class();
+            $keyName = $instance->getKeyName();
+
+            $owners = $class::query()
+                ->whereIn($keyName, array_keys($entries))
+                ->get()
+                ->keyBy(fn ($owner) => (string) $owner->getKey());
+
+            foreach ($entries as $id => $meta) {
+                $owner = $owners->get((string) $id);
+
+                if (!$owner) {
+                    continue;
+                }
+
+                $nameColumn = is_a($owner, $guestClass) ? 'name' : config('commenter.user_name_column');
+                $name = $owner->getAttribute($nameColumn);
+
+                if (empty($name)) {
+                    $name = config('commenter.replace_null_name', '?');
+                }
+
+                $photo = method_exists($owner, 'photoUrl') ? $owner->photoUrl() : null;
+
+                $participants[] = [
+                    'timestamp' => $meta['timestamp'],
+                    'message_id' => $meta['message_id'],
+                    'data' => new UserData(name: $name, photo: $photo),
+                ];
+            }
+        }
+
+        return collect($participants)
+            ->sort(fn (array $a, array $b) => [$b['timestamp'], $b['message_id']] <=> [$a['timestamp'], $a['message_id']])
+            ->map(fn (array $participant) => $participant['data'])
+            ->values();
     }
 
     public static function guest(): UserData

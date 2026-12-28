@@ -89,6 +89,10 @@ class ItemView extends Component
 
         if ($this->canDeleteReply($reply) && DeleteAction::execute($reply)) {
             $this->dispatch('reply-deleted-' . $this->message->getKey(), replyId: $reply->getKey(), messageId: $this->message->getKey());
+
+            if (Helpers::isFancyTheme()) {
+                $this->dispatch('participants-updated');
+            }
         }
     }
 
