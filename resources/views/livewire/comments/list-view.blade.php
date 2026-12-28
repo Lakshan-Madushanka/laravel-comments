@@ -47,9 +47,9 @@
         ])>
             @if (($total > 1 || $filter === 'own') && config('commenter.show_filters'))
                 <div @class([
-                        "flex gap-x-4 overflow-auto" => !Helpers::isFancyTheme(),
+                        "commenter-scrollbar flex gap-x-4 overflow-auto" => !Helpers::isFancyTheme(),
                         "px-2 md:px-0" => Helpers::isModernTheme(),
-                        "inline-flex items-center gap-0.5 p-[3px] rounded-xl bg-slate-900/[0.04] border border-slate-900/[0.08] dark:bg-white/[0.04] dark:border-white/[0.08] overflow-x-auto max-w-full" => Helpers::isFancyTheme(),
+                        "commenter-scrollbar inline-flex items-center gap-0.5 p-[3px] rounded-xl bg-slate-900/[0.04] border border-slate-900/[0.08] dark:bg-white/[0.04] dark:border-white/[0.08] overflow-x-auto max-w-full" => Helpers::isFancyTheme(),
                     ])
                 >
                     <div @class([

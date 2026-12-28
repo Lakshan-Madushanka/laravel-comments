@@ -97,7 +97,7 @@
                 </span>
             </div>
 
-            <ul class="max-h-64 space-y-0.5 overflow-y-auto">
+            <ul class="commenter-scrollbar max-h-64 space-y-0.5 overflow-y-auto">
                 @foreach ($participants as $participant)
                     @php
                         $name = $nameOf($participant);

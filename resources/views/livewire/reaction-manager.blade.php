@@ -3,7 +3,7 @@
 @endphp
 
 <div x-data="{ showReplyForm: false, showShareMenu: false, shareButtonPosition: {x: 0, y: 0} }">
-    <div class="flex w-full overflow-x-auto justify-between gap-x-4 dark:text-white!">
+    <div class="commenter-scrollbar flex w-full overflow-x-auto justify-between gap-x-4 dark:text-white!">
         <div
             @class([
                 "flex items-center gap-x-1 rounded-sm p-1 sm:gap-x-2" => !Helpers::isFancyTheme(),

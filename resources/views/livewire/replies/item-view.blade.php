@@ -308,7 +308,7 @@
                     }"
                     @class([
                         "p-1" => !Helpers::isFancyTheme(),
-                        "text-[0.925rem] leading-relaxed text-slate-700 dark:text-slate-300 break-words py-1 mb-1.5 [&_code]:font-mono [&_code]:text-[0.82em] [&_code]:bg-slate-900/[0.04] [&_code]:border [&_code]:border-slate-900/[0.08] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-md dark:[&_code]:bg-white/[0.05] dark:[&_code]:border-white/[0.08] [&_code]:text-slate-900 dark:[&_code]:text-slate-100 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_pre]:my-2 [&_pre]:p-3 [&_pre]:bg-slate-900/[0.04] dark:[&_pre]:bg-white/[0.05] [&_pre]:border [&_pre]:border-slate-900/[0.08] dark:[&_pre]:border-white/[0.08]" => Helpers::isFancyTheme(),
+                        "commenter-prose commenter-prose--compact" => Helpers::isFancyTheme(),
                     ])
                 >
                     {!! $reply->text !!}
