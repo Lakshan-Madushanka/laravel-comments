@@ -28,7 +28,7 @@
     <div
         x-data="{ open: false }"
         @keydown.escape.window="if (open) { open = false; $refs.trigger?.focus(); }"
-        {{ $attributes->class('relative inline-flex') }}
+        {{ $attributes->class('relative inline-flex shrink-0') }}
     >
         <button
             type="button"
@@ -37,7 +37,7 @@
             :aria-expanded="open.toString()"
             aria-haspopup="dialog"
             aria-label="{{ __('View participants') }}"
-            class="group/stack inline-flex cursor-pointer items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0f131e]"
+            class="group/stack inline-flex shrink-0 cursor-pointer items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0f131e]"
         >
             <span class="flex items-center">
                 @foreach ($visible as $participant)
@@ -48,7 +48,7 @@
                     @endphp
                     <span
                         @class([
-                            'relative inline-flex transition-all duration-200 ease-out hover:z-20 hover:-translate-y-1 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100',
+                            'relative inline-flex shrink-0 transition-all duration-200 ease-out hover:z-20 hover:-translate-y-1 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100',
                             '-ms-2.5' => !$loop->first,
                         ])
                     >
@@ -57,21 +57,21 @@
                                 src="{{ $photo }}"
                                 alt="{{ $name }}"
                                 title="{{ $name }}"
-                                class="size-9 rounded-full object-cover ring-2 ring-white dark:ring-[#181f30] shadow-[0_2px_6px_rgba(15,23,42,0.16)]"
+                                class="size-9 shrink-0 rounded-full object-cover ring-2 ring-white dark:ring-[#181f30] shadow-[0_2px_6px_rgba(15,23,42,0.16)]"
                             />
                         @else
                             <span
                                 title="{{ $name }}"
                                 aria-label="{{ $name }}"
-                                class="inline-flex size-9 items-center justify-center rounded-full bg-slate-200 text-xs font-semibold text-slate-600 ring-2 ring-white dark:bg-white/10 dark:text-slate-200 dark:ring-[#181f30]"
+                                class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-semibold text-slate-600 ring-2 ring-white dark:bg-white/10 dark:text-slate-200 dark:ring-[#181f30]"
                             >{{ $initial }}</span>
                         @endif
                     </span>
                 @endforeach
 
                 @if ($remaining > 0)
-                    <span class="relative inline-flex -ms-2.5 transition-all duration-200 ease-out hover:z-20 hover:-translate-y-1 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100">
-                        <span class="inline-flex size-9 items-center justify-center rounded-full bg-slate-200/90 text-[0.8rem] font-medium tabular-nums text-slate-700 ring-2 ring-white dark:bg-white/10 dark:text-slate-200 dark:ring-[#181f30]">
+                    <span class="relative inline-flex shrink-0 -ms-2.5 transition-all duration-200 ease-out hover:z-20 hover:-translate-y-1 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100">
+                        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-slate-200/90 text-[0.8rem] font-medium tabular-nums text-slate-700 ring-2 ring-white dark:bg-white/10 dark:text-slate-200 dark:ring-[#181f30]">
                             +{{ $remaining }}
                         </span>
                     </span>

@@ -19,19 +19,20 @@
 >
     <div @class([
         'mb-2',
-        'flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between' => Helpers::isFancyTheme(),
+        'flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between' => Helpers::isFancyTheme(),
     ])>
         <div
             @class([
                 'flex items-center gap-3',
+                'flex-wrap' => Helpers::isFancyTheme(),
                 'text-lg font-bold gap-1! text-(--commenter-primary) mb-4 dark:text-white!' => !Helpers::isFancyTheme(),
             ])
         >
             @if(Helpers::isFancyTheme())
-                <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+                <h2 class="shrink-0 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
                     {{ __('Comments') }}
                 </h2>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-[3px] rounded-full bg-slate-900/[0.04] border border-slate-900/[0.08] text-xs font-semibold font-mono text-slate-700 dark:bg-white/[0.05] dark:border-white/[0.08] dark:text-slate-300">
+                <span class="inline-flex shrink-0 items-center gap-1.5 px-2.5 py-[3px] rounded-full bg-slate-900/[0.04] border border-slate-900/[0.08] text-xs font-semibold font-mono text-slate-700 dark:bg-white/[0.05] dark:border-white/[0.08] dark:text-slate-300">
                     <span class="size-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] animate-pulse"></span>
                     <span x-text="total"></span>
                 </span>
@@ -44,7 +45,7 @@
 
         <div @class([
             'flex flex-col gap-y-2 sm:flex-row sm:items-center sm:justify-between' => !Helpers::isFancyTheme(),
-            'flex flex-wrap items-center gap-2.5' => Helpers::isFancyTheme(),
+            'flex max-w-full flex-wrap items-center gap-2.5' => Helpers::isFancyTheme(),
         ])>
             @if (($total > 1 || $filter === 'own') && config('commenter.show_filters'))
                 <div @class([
@@ -98,7 +99,7 @@
 
             <div
                 @class([
-                    "flex gap-x-2 justify-end items-center",
+                    "ms-auto flex gap-x-2 justify-end items-center",
                     "justify-between! w-full" => $this->shouldShowSingleThread()
                 ])
             >
