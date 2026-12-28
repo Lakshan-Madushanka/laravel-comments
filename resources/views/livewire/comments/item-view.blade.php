@@ -5,16 +5,11 @@
     x-data="{ showReplyList: @js($showReplyList), replyCount: @js($comment->replies_count), isCollapsed: false }"
     x-effect="if (replyCount <= 0) isCollapsed = false"
     @class([
-        "flex gap-x-2 sm:gap-x-4 pb-2 dark:bg-black! dark:text-white!" => !Helpers::isFancyTheme(),
+        "flex gap-x-2 sm:gap-x-4 pb-2 text-(--commenter-secondary) bg-(--commenter-bg-secondary) dark:bg-black! dark:text-white!" => !Helpers::isFancyTheme(),
         "border rounded-lg p-4" => Helpers::isModernTheme(),
         "flex flex-col transition-all duration-200" => Helpers::isFancyTheme(),
         "rounded-2xl p-1 bg-linear-to-br from-indigo-500/[0.08] to-purple-500/[0.04] border border-indigo-500/25 dark:from-indigo-500/[0.12] dark:to-purple-500/[0.05] dark:border-indigo-400/30" => Helpers::isFancyTheme() && $comment->is_pinned,
     ])
-    @if(!Helpers::isFancyTheme())
-        @style([
-            'color: ' . config('commenter.secondary_color') . ';' . 'background: ' . config('commenter.bg_secondary_color')
-        ])
-    @endif
 >
     @if(Helpers::isFancyTheme())
         <div class="group/comment flex items-stretch gap-3 rounded-[14px] p-2.5 sm:p-3 hover:bg-slate-900/[0.025] dark:hover:bg-white/[0.03] transition-colors duration-200">
@@ -76,24 +71,14 @@
                 <div
                     class="h-full flex flex-col items-center justify-center dark:text-black"
                 >
-                    <div
-                        class="w-[2px] h-[30%] bg-black"
-                        @style([
-                            'background: ' . config('commenter.bg_primary_color')
-                        ])
-                    >
+                    <div class="w-[2px] h-[30%] bg-(--commenter-bg-primary)">
                     </div>
                     @if(isset($comment->score))
                         <div class="p-[6px_12px] rounded-full bg-gray-200 text-sm">
                             {{$comment->score}}
                         </div>
                     @endif
-                    <div
-                        class="w-[2px] h-[30%] bg-black"
-                        @style([
-                            'background: ' . config('commenter.bg_primary_color')
-                        ])
-                    >
+                    <div class="w-[2px] h-[30%] bg-(--commenter-bg-primary)">
                     </div>
                 </div>
             </div>
@@ -227,7 +212,7 @@
                                     <x-commenter::icons.pinned
                                         height="40"
                                         width="40"
-                                        fill="{{config('commenter.primary_color')}}"
+                                        fill="var(--commenter-primary)"
                                     />
                                 </span>
                             @endif
@@ -262,7 +247,7 @@
                                             click="showEditMenu=false"
                                             @action-cancelled="showEditMenu = false"
                                             @class([
-                                                "hover:bg-[" . config('commenter.hover_color') . "]!" => !Helpers::isFancyTheme(),
+                                                "hover:bg-(--commenter-hover)!" => !Helpers::isFancyTheme(),
                                                 "dark:hover:bg-slate-900!" => !Helpers::isFancyTheme(),
                                                 "hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06]" => Helpers::isFancyTheme(),
                                                 "flex items-center gap-x-2 rounded"
@@ -276,14 +261,14 @@
                                         <li
                                             @click="showUpdateForm = !showUpdateForm; showEditMenu=false"
                                             @class([
-                                                "hover:bg-[" . config('commenter.hover_color') . "]!" => !Helpers::isFancyTheme(),
+                                                "hover:bg-(--commenter-hover)!" => !Helpers::isFancyTheme(),
                                                 "dark:hover:bg-slate-900!" => !Helpers::isFancyTheme(),
                                                 "hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06]" => Helpers::isFancyTheme(),
                                                 "flex items-center gap-x-2 rounded p-2"
                                             ])
                                         >
                                             <x-commenter::pencil height="13" width="13"
-                                                                 strokeColor="{{ Helpers::isFancyTheme() ? 'currentColor' : config('commenter.primary_color') }}" />
+                                                                 strokeColor="{{ Helpers::isFancyTheme() ? 'currentColor' : 'var(--commenter-primary)' }}" />
 
                                             <x-commenter::action class="text-xs hover:no-underline! sm:text-sm">
                                                 {{ __('Edit') }}
@@ -297,7 +282,7 @@
                                             wire:confirm="{{ __('Are you sure you want to delete this comment?') }}"
                                             @click="showEditMenu=false"
                                             @class([
-                                                "hover:bg-[" . config('commenter.hover_color') . "]!" => !Helpers::isFancyTheme(),
+                                                "hover:bg-(--commenter-hover)!" => !Helpers::isFancyTheme(),
                                                 "dark:hover:bg-slate-900!" => !Helpers::isFancyTheme(),
                                                 "hover:bg-rose-500/[0.08] dark:hover:bg-rose-500/[0.12]" => Helpers::isFancyTheme(),
                                                 "flex items-center gap-x-2 rounded p-2"
@@ -409,12 +394,9 @@
                                 @class([
                                     "mx-2 dark:text-white! inline-flex text-xs items-center transition dark:bg-slate-900! dark:hover:bg-slate-800! *:pe-1" => !Helpers::isFancyTheme(),
                                     "mx-0! px-2 py-1" => Helpers::isDefaultTheme() || Helpers::isModernTheme(),
-                                    "hover:bg-["  . config('commenter.hover_color') . "]!" =>  Helpers::isModernTheme(),
+                                    "bg-(--commenter-bg-primary) hover:bg-(--commenter-hover)!" => Helpers::isModernTheme(),
                                     "rounded-[1000px]! hover:rounded-[1000px] gap-x-2" => Helpers::isModernTheme(),
                                     "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/[0.04] border border-slate-900/[0.08] text-slate-600 hover:bg-slate-900/[0.07] hover:text-slate-900 dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:bg-white/[0.07] dark:hover:text-slate-50 text-xs font-semibold transition-colors" => Helpers::isFancyTheme(),
-                                ])
-                                @style([
-                                    'background: ' . config('commenter.bg_primary_color') => Helpers::isModernTheme(),
                                 ])
                             >
                                 @if(!Helpers::isModernTheme())
