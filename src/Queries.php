@@ -442,11 +442,12 @@ class Queries extends AbstractQueries
                 }
 
                 $photo = method_exists($owner, 'photoUrl') ? $owner->photoUrl() : null;
+                $profileUrl = method_exists($owner, 'profileUrl') ? $owner->profileUrl() : null;
 
                 $participants[] = [
                     'timestamp' => $meta['timestamp'],
                     'message_id' => $meta['message_id'],
-                    'data' => new UserData(name: $name, photo: $photo),
+                    'data' => new UserData(name: $name, photo: $photo, profileUrl: $profileUrl),
                 ];
             }
         }

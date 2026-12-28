@@ -62,6 +62,20 @@ it('excludes unapproved comments and replies from participants when approval is 
         ->toBe([$approvedReplyAuthor->name, $approvedAuthor->name]);
 });
 
+it('resolves profile urls for participants when configured', function () {
+    config(['commenter.profile_url_column' => 'name']);
+    onGuestMode(false);
+    approvalRequired(comment: false, reply: false);
+
+    $video = video();
+    $author = user();
+    createCommentsForAuthUser($author, $video);
+
+    $participant = app(AbstractQueries::class)->participants($video)->first();
+
+    expect($participant->profileUrl)->toBe($author->name);
+});
+
 it('includes guest participants', function () {
     onGuestMode(true);
     approvalRequired(comment: false, reply: false);
@@ -133,6 +147,26 @@ it('renders initials fallback when a participant has no photo', function () {
         ->toContain('Alice')
         ->not->toContain('<img')
         ->toContain('A');
+});
+
+it('links participant list items only when a profile url is set', function () {
+    config(['commenter.theme' => 'fancy']);
+
+    $users = collect([
+        new UserData(name: 'Alice', photo: 'https://example.com/alice.jpg', profileUrl: 'https://example.com/alice'),
+        new UserData(name: 'Bob', photo: 'https://example.com/bob.jpg'),
+    ]);
+
+    $html = Blade::render('<x-commenter::participants :users="$users" :max="5" />', ['users' => $users]);
+
+    expect($html)
+        ->toContain('href="https://example.com/alice"')
+        ->toContain('target="_blank"')
+        ->toContain('rel="noopener noreferrer"')
+        ->toContain('Alice')
+        ->toContain('Bob');
+
+    expect(preg_match_all('/<a\b/', $html))->toBe(1);
 });
 
 it('renders nothing when there are no participants', function () {

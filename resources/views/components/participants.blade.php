@@ -18,6 +18,10 @@
     $photoOf = static fn ($participant): ?string => is_array($participant)
         ? ($participant['photo'] ?? null)
         : ($participant->photo ?? null);
+
+    $profileUrlOf = static fn ($participant): ?string => is_array($participant)
+        ? ($participant['profileUrl'] ?? null)
+        : ($participant->profileUrl ?? null);
 @endphp
 
 @if (Helpers::isFancyTheme() && $participants->isNotEmpty())
@@ -98,21 +102,46 @@
                     @php
                         $name = $nameOf($participant);
                         $photo = $photoOf($participant);
+                        $profileUrl = $profileUrlOf($participant);
                         $initial = mb_strtoupper(mb_substr($name !== '' ? $name : '?', 0, 1));
                     @endphp
-                    <li class="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-slate-700 dark:text-slate-200">
-                        @if ($photo)
-                            <img
-                                src="{{ $photo }}"
-                                alt=""
-                                class="size-7 shrink-0 rounded-full object-cover ring-2 ring-white dark:ring-[#181f30]"
-                            />
+                    <li>
+                        @if ($profileUrl)
+                            <a
+                                href="{{ $profileUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-slate-700 transition-colors hover:bg-slate-900/[0.05] hover:text-slate-900 dark:text-slate-200 dark:hover:bg-white/[0.06] dark:hover:text-slate-50"
+                            >
+                                @if ($photo)
+                                    <img
+                                        src="{{ $photo }}"
+                                        alt=""
+                                        class="size-7 shrink-0 rounded-full object-cover ring-2 ring-white dark:ring-[#181f30]"
+                                    />
+                                @else
+                                    <span class="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[0.68rem] font-semibold text-slate-600 ring-2 ring-white dark:bg-white/10 dark:text-slate-200 dark:ring-[#181f30]">
+                                        {{ $initial }}
+                                    </span>
+                                @endif
+                                <span class="truncate">{{ $name }}</span>
+                            </a>
                         @else
-                            <span class="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[0.68rem] font-semibold text-slate-600 ring-2 ring-white dark:bg-white/10 dark:text-slate-200 dark:ring-[#181f30]">
-                                {{ $initial }}
-                            </span>
+                            <div class="flex items-center gap-2.5 px-2 py-1.5 text-sm text-slate-700 dark:text-slate-200">
+                                @if ($photo)
+                                    <img
+                                        src="{{ $photo }}"
+                                        alt=""
+                                        class="size-7 shrink-0 rounded-full object-cover ring-2 ring-white dark:ring-[#181f30]"
+                                    />
+                                @else
+                                    <span class="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[0.68rem] font-semibold text-slate-600 ring-2 ring-white dark:bg-white/10 dark:text-slate-200 dark:ring-[#181f30]">
+                                        {{ $initial }}
+                                    </span>
+                                @endif
+                                <span class="truncate">{{ $name }}</span>
+                            </div>
                         @endif
-                        <span class="truncate">{{ $name }}</span>
                     </li>
                 @endforeach
             </ul>
