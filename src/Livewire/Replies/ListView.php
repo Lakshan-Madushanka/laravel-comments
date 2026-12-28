@@ -30,6 +30,8 @@ class ListView extends Component
 
     public bool $show = false;
 
+    public bool $nested = false;
+
     #[Locked]
     public Message $message;
 
@@ -66,9 +68,10 @@ class ListView extends Component
      * @param bool $show
      * @return void
      */
-    public function mount(Message $message, Model $relatedModel, int $total, bool $show = false): void
+    public function mount(Message $message, Model $relatedModel, int $total, bool $show = false, bool $nested = false): void
     {
         $this->show = $show;
+        $this->nested = $nested;
 
         if (!$this->show) {
             $this->skipRender();

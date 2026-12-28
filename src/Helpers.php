@@ -51,6 +51,11 @@ class Helpers
         return config('commenter.theme') === 'modern';
     }
 
+    public static function isFancyTheme(): bool
+    {
+        return config('commenter.theme') === 'fancy';
+    }
+
     public static function getAuthGuard(): StatefulGuard
     {
         if (SecureGuestMode::enabled()) {

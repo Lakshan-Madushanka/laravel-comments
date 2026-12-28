@@ -101,6 +101,11 @@ abstract class AbstractQueries
 
     abstract public static function usersCount(): int;
 
+    /**
+     * @param Model&CommentableContract $relatedModel
+     * @return \Illuminate\Support\Collection<int, UserData>
+     */
+    abstract public static function participants(Model $relatedModel): \Illuminate\Support\Collection;
 
     abstract public static function guest(): UserData;
 }

@@ -1,7 +1,10 @@
-@php use LakM\Commenter\GuestModeRateLimiter; @endphp
+@php use LakM\Commenter\GuestModeRateLimiter; use LakM\Commenter\Helpers; @endphp
 
 <div @logout.window="$wire.$refresh()">
-    <div class="lakm_commenter w-full" method="POST">
+    <div @class([
+        'lakm_commenter w-full',
+        'relative rounded-2xl p-4 bg-slate-50 border border-slate-900/[0.08] focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-600/10 focus-within:shadow-[0_12px_30px_-10px_rgba(99,102,241,0.22)] dark:bg-[#090c14]/70 dark:border-white/[0.08] dark:focus-within:border-indigo-400 dark:focus-within:ring-indigo-500/15 transition-all duration-200' => Helpers::isFancyTheme(),
+    ]) method="POST">
         <x-honeypot wire:model="honeyPostData" />
 
         @if($guestEmailVerified)

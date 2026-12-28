@@ -4,7 +4,7 @@
 @php
     $class= "";
 
-    if (!Helpers::isModernTheme()) {
+    if (!Helpers::isModernTheme() && !Helpers::isFancyTheme()) {
         $class = "hover:border-b";
     }
 @endphp
