@@ -2,7 +2,7 @@
     @if ($show)
         <div
             @class([
-                "scrollbar max-h-96 min-h-96 w-full overflow-auto rounded-sm bg-(--commenter-bg-primary) shadow-lg dark:text-white! dark:bg-slate-900!",
+                "commenter-scrollbar max-h-96 min-h-96 w-full overflow-auto rounded-sm bg-(--commenter-bg-primary) shadow-lg dark:text-white! dark:bg-slate-900!",
             ])
         >
             <div

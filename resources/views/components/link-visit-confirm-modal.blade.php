@@ -36,7 +36,7 @@
                 <span x-show="!isURLValid">{{ __('Invalid URL') }}</span>
             </div>
             <div class="border p-4 rounded-sm">
-                <p class="overflow-auto break-all"><span x-text=protocol></span><strong x-text="domain"></strong><span x-text="path"></span></p>
+                <p class="commenter-scrollbar overflow-auto break-all"><span x-text=protocol></span><strong x-text="domain"></strong><span x-text="path"></span></p>
             </div>
             <div x-show="isURLValid" @click="window.open(fullUrl, '_blank')" class="flex justify-end">
                 <x-commenter::button size="md" type="button">

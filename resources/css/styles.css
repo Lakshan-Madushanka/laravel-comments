@@ -6,26 +6,100 @@
     @apply rounded-sm rounded-b-none;
 }
 
-::-webkit-scrollbar {
+/*
+ * Semantic skins for repeated UI treatments.
+ * These class names are part of the published commenter.css and can be
+ * overridden by applications without touching the package views.
+ */
+.commenter-editor {
+    @apply relative text-slate-900 dark:text-slate-50;
+}
+
+.commenter-editor .ql-container.ql-snow {
+    @apply rounded-t-[10px] border-b-0 border-slate-900/[0.08] bg-transparent text-[0.9375rem] dark:border-white/[0.08];
+}
+
+.commenter-editor .ql-editor.ql-blank::before {
+    @apply text-slate-400 not-italic;
+}
+
+.commenter-editor .ql-editor.ql-blank:where(.dark, .dark *)::before {
+    @apply text-slate-500;
+}
+
+.commenter-editor .ql-toolbar.ql-snow {
+    @apply rounded-t-none rounded-b-[10px] border-slate-900/[0.08] bg-slate-900/[0.03] dark:border-white/[0.08] dark:bg-white/[0.04];
+}
+
+.commenter-editor .ql-stroke {
+    @apply dark:stroke-slate-400;
+}
+
+.commenter-editor .ql-fill {
+    @apply dark:fill-slate-400;
+}
+
+.commenter-editor .ql-picker {
+    @apply dark:text-slate-400;
+}
+
+.commenter-editor .ql-picker-options {
+    @apply dark:border-white/10 dark:bg-[#181f30];
+}
+
+.commenter-prose {
+    @apply mb-1.5 break-words py-1.5 text-[0.925rem] leading-relaxed text-slate-700 dark:text-slate-300;
+}
+
+.commenter-prose--compact {
+    @apply py-1;
+}
+
+.commenter-prose code {
+    @apply rounded-md border border-slate-900/[0.08] bg-slate-900/[0.04] px-1.5 py-0.5 font-mono text-[0.82em] text-slate-900 dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-slate-100;
+}
+
+.commenter-prose pre {
+    @apply my-2 overflow-x-auto rounded-lg border border-slate-900/[0.08] bg-slate-900/[0.04] p-3 dark:border-white/[0.08] dark:bg-white/[0.05];
+}
+
+.commenter-scrollbar,
+.commenter-prose pre,
+.commenter-editor .ql-editor {
+    scrollbar-width: thin;
+    scrollbar-color: var(--commenter-scrollbar-thumb, #888) var(--commenter-scrollbar-track, #f1f1f1);
+}
+
+.commenter-scrollbar::-webkit-scrollbar,
+.commenter-prose pre::-webkit-scrollbar,
+.commenter-editor .ql-editor::-webkit-scrollbar {
     width: 2px;
     height: 2px;
 }
 
-::-webkit-scrollbar-track {
-    background: #f1f1f1;
+.commenter-scrollbar::-webkit-scrollbar-track,
+.commenter-prose pre::-webkit-scrollbar-track,
+.commenter-editor .ql-editor::-webkit-scrollbar-track {
+    background: var(--commenter-scrollbar-track, #f1f1f1);
     border-radius: 5px;
 }
 
-::-webkit-scrollbar-thumb {
-    background: #888;
+.commenter-scrollbar::-webkit-scrollbar-thumb,
+.commenter-prose pre::-webkit-scrollbar-thumb,
+.commenter-editor .ql-editor::-webkit-scrollbar-thumb {
+    background: var(--commenter-scrollbar-thumb, #888);
     border-radius: 5px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background: #555;
+.commenter-scrollbar::-webkit-scrollbar-thumb:hover,
+.commenter-prose pre::-webkit-scrollbar-thumb:hover,
+.commenter-editor .ql-editor::-webkit-scrollbar-thumb:hover {
+    background: var(--commenter-scrollbar-thumb-hover, #555);
 }
 
-::-webkit-scrollbar-button {
+.commenter-scrollbar::-webkit-scrollbar-button,
+.commenter-prose pre::-webkit-scrollbar-button,
+.commenter-editor .ql-editor::-webkit-scrollbar-button {
     display: none;
 }
 
