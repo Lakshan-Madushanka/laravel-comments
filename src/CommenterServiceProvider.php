@@ -5,14 +5,23 @@ namespace LakM\Commenter;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use LakM\Commenter\Abstracts\AbstractQueries;
 use LakM\Commenter\Console\InstallCommand;
+use LakM\Commenter\Events\Comment\CommentCreated;
+use LakM\Commenter\Events\Comment\CommentDeleted;
+use LakM\Commenter\Events\Comment\CommentUpdated;
+use LakM\Commenter\Events\Reply\ReplyCreated;
+use LakM\Commenter\Events\Reply\ReplyDeleted;
+use LakM\Commenter\Events\Reply\ReplyUpdated;
+use LakM\Commenter\Listeners\RefreshParticipants;
 use LakM\Commenter\Livewire\Comments\CreateForm;
 use LakM\Commenter\Livewire\Comments\ItemView;
 use LakM\Commenter\Livewire\Comments\ListView;
+use LakM\Commenter\Livewire\Comments\Participants;
 use LakM\Commenter\Livewire\Comments\UpdateForm;
 use LakM\Commenter\Livewire\Editor;
 use LakM\Commenter\Livewire\PinMessageHandler;
@@ -32,6 +41,7 @@ class CommenterServiceProvider extends ServiceProvider
         $this->setRoutes();
         $this->setViews();
         $this->setComponents();
+        $this->setListeners();
         $this->setBladeDirectives();
         $this->setGates();
         $this->registerGuards();
@@ -65,6 +75,7 @@ class CommenterServiceProvider extends ServiceProvider
         Livewire::component('comments.create-form', CreateForm::class);
         Livewire::component('comments.update-form', UpdateForm::class);
         Livewire::component('comments.list-view', ListView::class);
+        Livewire::component('comments.participants', Participants::class);
         Livewire::component('comments.item-view', ItemView::class);
 
         Livewire::component('replies.create-form', ReplyForm::class);
@@ -75,6 +86,22 @@ class CommenterServiceProvider extends ServiceProvider
         Livewire::component('user-list', UserList::class);
         Livewire::component('reaction-manager', ReactionManager::class);
         Livewire::component('pin-message', PinMessageHandler::class);
+    }
+
+    protected function setListeners(): void
+    {
+        $events = [
+            CommentCreated::class,
+            CommentUpdated::class,
+            CommentDeleted::class,
+            ReplyCreated::class,
+            ReplyUpdated::class,
+            ReplyDeleted::class,
+        ];
+
+        foreach ($events as $event) {
+            Event::listen($event, RefreshParticipants::class);
+        }
     }
 
     protected function setBladeDirectives(): void

@@ -2,6 +2,7 @@
 
 namespace LakM\Commenter;
 
+use Carbon\Carbon;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -332,87 +333,231 @@ class Queries extends AbstractQueries
         return config('commenter.user_model')::query()->count();
     }
 
+    /**
+     * @param  Model&CommentableContract  $relatedModel
+     * @return \Illuminate\Support\Collection<int, UserData>
+     */
     public static function participants(Model $relatedModel): \Illuminate\Support\Collection
     {
+        $activities = self::participantActivities($relatedModel);
+
+        if ($activities->isEmpty()) {
+            return collect();
+        }
+
+        return self::resolveParticipantOwners($activities);
+    }
+
+    /**
+     * @param  Model&CommentableContract  $relatedModel
+     * @return \Illuminate\Support\Collection<int, array{type: string, id: mixed, timestamp: int, message_id: int}>
+     */
+    private static function participantActivities(Model $relatedModel): \Illuminate\Support\Collection
+    {
+        $driver = ModelResolver::commentModel()->getConnection()->getDriverName();
+
+        if (in_array($driver, ['mysql', 'mariadb', 'pgsql', 'sqlite'], true)) {
+            return self::participantActivitiesUsingCte($relatedModel);
+        }
+
+        return self::participantActivitiesUsingTraversal($relatedModel);
+    }
+
+    /**
+     * @param  Model&CommentableContract  $relatedModel
+     * @return \Illuminate\Support\Collection<int, array{type: string, id: mixed, timestamp: int, message_id: int}>
+     */
+    private static function participantActivitiesUsingCte(Model $relatedModel): \Illuminate\Support\Collection
+    {
+        $connection = ModelResolver::commentModel()->getConnection();
+        $grammar = $connection->getQueryGrammar();
+
+        $table = $grammar->wrapTable(ModelResolver::commentModel()->getTable());
         $commentMorphClass = ModelResolver::commentModel()->getMorphClass();
         $replyMorphClass = ModelResolver::replyModel()->getMorphClass();
 
+        $commentApprovedClause = $relatedModel->approvalRequired() ? ' AND c.approved' : '';
+        $replyApprovedClause = config('commenter.reply.approval_required') ? ' AND r.approved' : '';
+
+        $sql = <<<SQL
+                WITH RECURSIVE comment_thread AS (
+                    SELECT c.id, c.commenter_type, c.commenter_id, c.created_at
+                    FROM {$table} AS c
+                    WHERE c.commentable_type = ? AND c.commentable_id = ?{$commentApprovedClause}
+                    UNION ALL
+                    SELECT r.id, r.commenter_type, r.commenter_id, r.created_at
+                    FROM {$table} AS r
+                    INNER JOIN comment_thread AS t ON r.reply_id = t.id
+                    WHERE r.reply_type IN (?, ?){$replyApprovedClause}
+                )
+                SELECT commenter_type, commenter_id, created_at, id
+                FROM (
+                    SELECT commenter_type, commenter_id, created_at, id,
+                           ROW_NUMBER() OVER (
+                               PARTITION BY commenter_type, commenter_id
+                               ORDER BY created_at DESC, id DESC
+                           ) AS row_num
+                    FROM comment_thread
+                    WHERE commenter_type IS NOT NULL AND commenter_type <> ''
+                      AND commenter_id IS NOT NULL
+                ) AS ranked
+                WHERE row_num = 1
+                ORDER BY created_at DESC, id DESC
+                SQL;
+
+        $rows = $connection->select($sql, [
+            $relatedModel->getMorphClass(),
+            $relatedModel->getKey(),
+            $commentMorphClass,
+            $replyMorphClass,
+        ]);
+
+        return collect($rows)
+            ->map(function ($row): array {
+                $row = (array) $row;
+
+                return [
+                    'type' => (string) $row['commenter_type'],
+                    'id' => $row['commenter_id'],
+                    'timestamp' => $row['created_at'] !== null
+                        ? Carbon::parse($row['created_at'])->getTimestamp()
+                        : 0,
+                    'message_id' => (int) $row['id'],
+                ];
+            })
+            ->values();
+    }
+
+    /**
+     * @param  Model&CommentableContract  $relatedModel
+     * @return \Illuminate\Support\Collection<int, array{type: string, id: mixed, timestamp: int, message_id: int}>
+     */
+    private static function participantActivitiesUsingTraversal(Model $relatedModel): \Illuminate\Support\Collection
+    {
+        $commentModel = ModelResolver::commentModel();
+        $connection = $commentModel->getConnection();
+        $commentMorphClass = $commentModel->getMorphClass();
+        $replyMorphClass = ModelResolver::replyModel()->getMorphClass();
+        $table = $commentModel->getTable();
         $columns = ['id', 'commenter_type', 'commenter_id', 'created_at'];
 
-        /** @var MessageBuilder<Comment> $commentQuery */
-        $commentQuery = $relatedModel
-            ->comments()
-            ->getQuery();
+        $latestByOwner = [];
+        $visited = [];
 
-        $comments = $commentQuery
-            ->when($relatedModel->approvalRequired(), fn (MessageBuilder $query) => $query->approved())
-            ->get($columns);
+        $commentQuery = $connection->table($table)
+            ->where('commentable_type', $relatedModel->getMorphClass())
+            ->where('commentable_id', $relatedModel->getKey());
 
-        $messages = $comments->all();
-        $visited = $comments->pluck('id')->mapWithKeys(fn ($id) => [$id => true])->all();
-        $parentIds = $comments->pluck('id')->all();
+        if ($relatedModel->approvalRequired()) {
+            $commentQuery->where('approved', true);
+        }
+
+        $comments = $commentQuery->get($columns);
+
+        foreach ($comments as $comment) {
+            $comment = (array) $comment;
+            $visited[$comment['id']] = true;
+            self::recordParticipantActivity($latestByOwner, $comment);
+        }
 
         $replyApprovalRequired = (bool) config('commenter.reply.approval_required');
+        $parentIds = $comments->pluck('id')->all();
         $parentType = $commentMorphClass;
 
         while ($parentIds !== []) {
-            $replies = ModelResolver::replyQuery()
+            $replyQuery = $connection->table($table)
                 ->where('reply_type', $parentType)
-                ->whereIn('reply_id', $parentIds)
-                ->when($replyApprovalRequired, fn (Builder $query) => $query->approved())
-                ->get($columns)
-                ->reject(fn ($reply) => isset($visited[$reply->id]))
-                ->values();
+                ->whereIn('reply_id', $parentIds);
+
+            if ($replyApprovalRequired) {
+                $replyQuery->where('approved', true);
+            }
+
+            $replies = $replyQuery->get($columns);
 
             if ($replies->isEmpty()) {
                 break;
             }
 
+            $nextParentIds = [];
+
             foreach ($replies as $reply) {
-                $visited[$reply->id] = true;
-                $messages[] = $reply;
+                $reply = (array) $reply;
+
+                if (isset($visited[$reply['id']])) {
+                    continue;
+                }
+
+                $visited[$reply['id']] = true;
+                $nextParentIds[] = $reply['id'];
+                self::recordParticipantActivity($latestByOwner, $reply);
             }
 
-            $parentIds = $replies->pluck('id')->all();
+            $parentIds = $nextParentIds;
             $parentType = $replyMorphClass;
         }
 
-        $latestByOwner = [];
+        return collect($latestByOwner)
+            ->map(fn (array $meta): array => [
+                'type' => $meta['type'],
+                'id' => $meta['id'],
+                'timestamp' => $meta['timestamp'],
+                'message_id' => $meta['message_id'],
+            ])
+            ->sort(fn (array $a, array $b): int => [$b['timestamp'], $b['message_id']] <=> [$a['timestamp'], $a['message_id']])
+            ->values();
+    }
 
-        foreach ($messages as $message) {
-            if (empty($message->commenter_type) || empty($message->commenter_id)) {
-                continue;
-            }
-
-            $key = $message->commenter_type . ':' . $message->commenter_id;
-            $timestamp = $message->created_at->getTimestamp();
-            $messageId = (int) $message->getKey();
-
-            $existing = $latestByOwner[$key] ?? null;
-
-            if (
-                $existing === null
-                || $timestamp > $existing['timestamp']
-                || ($timestamp === $existing['timestamp'] && $messageId > $existing['message_id'])
-            ) {
-                $latestByOwner[$key] = [
-                    'type' => $message->commenter_type,
-                    'id' => $message->commenter_id,
-                    'timestamp' => $timestamp,
-                    'message_id' => $messageId,
-                ];
-            }
+    /**
+     * @param  array<string, array{type: string, id: mixed, timestamp: int, message_id: int}>  $latestByOwner
+     * @param  array<string, mixed>  $message
+     */
+    private static function recordParticipantActivity(array &$latestByOwner, array $message): void
+    {
+        if (empty($message['commenter_type']) || empty($message['commenter_id'])) {
+            return;
         }
 
-        $ownersByType = [];
-        foreach ($latestByOwner as $meta) {
-            $ownersByType[$meta['type']][$meta['id']] = $meta;
+        $type = (string) $message['commenter_type'];
+        $id = $message['commenter_id'];
+        $key = $type . ':' . $id;
+        $timestamp = $message['created_at'] !== null
+            ? Carbon::parse($message['created_at'])->getTimestamp()
+            : 0;
+        $messageId = (int) $message['id'];
+
+        $existing = $latestByOwner[$key] ?? null;
+
+        if (
+            $existing === null
+            || $timestamp > $existing['timestamp']
+            || ($timestamp === $existing['timestamp'] && $messageId > $existing['message_id'])
+        ) {
+            $latestByOwner[$key] = [
+                'type' => $type,
+                'id' => $id,
+                'timestamp' => $timestamp,
+                'message_id' => $messageId,
+            ];
+        }
+    }
+
+    /**
+     * @param  \Illuminate\Support\Collection<int, array{type: string, id: mixed, timestamp: int, message_id: int}>  $activities
+     * @return \Illuminate\Support\Collection<int, UserData>
+     */
+    private static function resolveParticipantOwners(\Illuminate\Support\Collection $activities): \Illuminate\Support\Collection
+    {
+        $activitiesByType = [];
+
+        foreach ($activities as $activity) {
+            $activitiesByType[$activity['type']][(string) $activity['id']] = $activity;
         }
 
         $guestClass = ModelResolver::guestClass();
         $participants = [];
 
-        foreach ($ownersByType as $type => $entries) {
+        foreach ($activitiesByType as $type => $entries) {
             $class = Relation::getMorphedModel($type) ?? $type;
 
             if (!class_exists($class)) {
@@ -427,7 +572,7 @@ class Queries extends AbstractQueries
                 ->get()
                 ->keyBy(fn ($owner) => (string) $owner->getKey());
 
-            foreach ($entries as $id => $meta) {
+            foreach ($entries as $id => $activity) {
                 $owner = $owners->get((string) $id);
 
                 if (!$owner) {
@@ -445,8 +590,8 @@ class Queries extends AbstractQueries
                 $profileUrl = method_exists($owner, 'profileUrl') ? $owner->profileUrl() : null;
 
                 $participants[] = [
-                    'timestamp' => $meta['timestamp'],
-                    'message_id' => $meta['message_id'],
+                    'timestamp' => $activity['timestamp'],
+                    'message_id' => $activity['message_id'],
                     'data' => new UserData(name: $name, photo: $photo, profileUrl: $profileUrl),
                 ];
             }

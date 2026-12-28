@@ -10,7 +10,6 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use LakM\Commenter\Abstracts\AbstractQueries;
 use LakM\Commenter\Contracts\CommentableContract;
-use LakM\Commenter\Data\UserData;
 use LakM\Commenter\Enums\Sort;
 use LakM\Commenter\Facades\SecureGuestMode;
 use LakM\Commenter\Helpers;
@@ -137,11 +136,6 @@ class ListView extends Component
         $this->total -= 1;
     }
 
-    #[On('participants-updated')]
-    public function refreshParticipants(): void
-    {
-    }
-
     private function setPaginationRequired(): void
     {
         $this->paginationRequired = $this->limit < $this->total;
@@ -156,15 +150,6 @@ class ListView extends Component
     public function pinnedMsg(): ?Message
     {
         return Queries::pinnedMsg($this->model);
-    }
-
-    /**
-     * @return \Illuminate\Support\Collection<int, UserData>
-     */
-    #[Computed]
-    public function participants(): Collection
-    {
-        return app(AbstractQueries::class)->participants($this->model);
     }
 
     #[Computed]

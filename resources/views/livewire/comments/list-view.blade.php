@@ -39,7 +39,7 @@
                     <span class="size-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] animate-pulse"></span>
                     <span x-text="total"></span>
                 </span>
-                <x-commenter::participants :users="$this->participants" :max="5" />
+                <livewire:comments.participants :model="$model" :max="5" />
             @else
                 {{ __('Comments') }}
                 <span x-text="getTotal()"></span>

@@ -151,10 +151,6 @@ class ReplyForm extends Component
             approvalRequired: $this->approvalRequired
         );
 
-        if (Helpers::isFancyTheme()) {
-            $this->dispatch('participants-updated');
-        }
-
         $this->dispatch('reset-editor-' . $this->editorId, value: "");
 
         if (!$this->guest->name ||

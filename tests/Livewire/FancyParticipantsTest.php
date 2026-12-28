@@ -1,9 +1,19 @@
 <?php
 
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use LakM\Commenter\Abstracts\AbstractQueries;
 use LakM\Commenter\Data\UserData;
+use LakM\Commenter\Events\Comment\CommentDeleted;
+use LakM\Commenter\Livewire\Comments\CreateForm;
+use LakM\Commenter\Livewire\Comments\ItemView as CommentItemView;
 use LakM\Commenter\Livewire\Comments\ListView;
+use LakM\Commenter\Livewire\Comments\Participants;
+use LakM\Commenter\Livewire\Comments\UpdateForm;
+use LakM\Commenter\Livewire\Replies\ItemView as ReplyItemView;
+use LakM\Commenter\Livewire\Replies\ReplyForm;
+use LakM\Commenter\Livewire\Replies\UpdateForm as ReplyUpdateForm;
 
 use function Pest\Laravel\travel;
 use function Pest\Livewire\livewire;
@@ -220,17 +230,16 @@ it('does not show participants in non fancy themes', function () {
         ->assertOk();
 });
 
-it('refreshes participants when a participants-updated event is received', function () {
+it('refreshes participants through its own component when a participants-updated event is received', function () {
     config(['commenter.theme' => 'fancy']);
     onGuestMode(false);
     approvalRequired(comment: false, reply: false);
-    setPaginateForComments();
 
     $video = video();
     $author = user();
     createCommentsForAuthUser($author, $video);
 
-    $component = livewire(ListView::class, ['model' => $video])
+    $component = livewire(Participants::class, ['model' => $video, 'max' => 5])
         ->assertSeeText($author->name);
 
     $newParticipant = user();
@@ -240,4 +249,156 @@ it('refreshes participants when a participants-updated event is received', funct
         ->dispatch('participants-updated')
         ->assertSeeText($newParticipant->name)
         ->assertOk();
+});
+
+it('refreshes participants when a comment is created through a livewire action', function () {
+    config(['commenter.theme' => 'fancy']);
+    onGuestMode(false);
+    approvalRequired(comment: false, reply: false);
+
+    actAsAuth();
+    $video = video();
+
+    livewire(CreateForm::class, ['model' => $video])
+        ->set('text', 'New comment')
+        ->call('create')
+        ->assertHasNoErrors()
+        ->assertDispatched('participants-updated');
+});
+
+it('refreshes participants when a comment is updated through a livewire action', function () {
+    config(['commenter.theme' => 'fancy']);
+    onGuestMode(false);
+    approvalRequired(comment: true, reply: false);
+
+    $user = actAsAuth();
+    $video = video();
+    $comment = createCommentsForAuthUser($user, $video, data: ['approved' => true]);
+
+    livewire(UpdateForm::class, ['comment' => $comment, 'model' => $video])
+        ->set('text', 'Updated comment')
+        ->call('save')
+        ->assertHasNoErrors()
+        ->assertDispatched('participants-updated');
+});
+
+it('refreshes participants when a comment is deleted through a livewire action', function () {
+    config(['commenter.theme' => 'fancy']);
+    onGuestMode(false);
+    approvalRequired(comment: false, reply: false);
+
+    $user = actAsAuth();
+    $video = video();
+    $comment = createCommentsForAuthUser($user, $video);
+    $comment->replies_count = 0;
+
+    livewire(CommentItemView::class, ['comment' => $comment, 'guestMode' => false, 'model' => $video, 'showReplyList' => false])
+        ->call('delete', comment: $comment)
+        ->assertDispatched('participants-updated');
+});
+
+it('refreshes participants when a reply is created through a livewire action', function () {
+    config(['commenter.theme' => 'fancy']);
+    onGuestMode(false);
+    approvalRequired(comment: false, reply: false);
+
+    $user = actAsAuth();
+    $video = video();
+    $comment = createCommentsForAuthUser($user, $video);
+
+    livewire(ReplyForm::class, ['message' => $comment, 'relatedModel' => $video, 'guestMode' => false])
+        ->call('showForm')
+        ->set('text', 'New reply')
+        ->call('create')
+        ->assertHasNoErrors()
+        ->assertDispatched('participants-updated');
+});
+
+it('refreshes participants when a reply is updated through a livewire action', function () {
+    config(['commenter.theme' => 'fancy']);
+    onGuestMode(false);
+    approvalRequired(comment: true, reply: true);
+
+    $user = actAsAuth();
+    $video = video();
+    $comment = createCommentsForAuthUser($user, $video, data: ['approved' => true]);
+    $reply = createCommentRepliesForAuthMode($comment, $user, data: ['approved' => true]);
+
+    livewire(ReplyUpdateForm::class, ['reply' => $reply, 'guestModeEnabled' => false])
+        ->set('text', 'Updated reply')
+        ->call('save')
+        ->assertHasNoErrors()
+        ->assertDispatched('participants-updated');
+});
+
+it('refreshes participants when a reply is deleted through a livewire action', function () {
+    config(['commenter.theme' => 'fancy']);
+    onGuestMode(false);
+    approvalRequired(comment: false, reply: false);
+
+    $user = actAsAuth();
+    $video = video();
+    $comment = createCommentsForAuthUser($user, $video);
+    $reply = createCommentRepliesForAuthMode($comment, $user);
+
+    livewire(ReplyItemView::class, ['message' => $comment, 'reply' => $reply, 'relatedModel' => $video, 'guestMode' => false])
+        ->call('delete', reply: $reply)
+        ->assertDispatched('participants-updated');
+});
+
+it('does not dispatch participant refreshes outside the fancy theme', function () {
+    config(['commenter.theme' => 'modern']);
+    onGuestMode(false);
+    approvalRequired(comment: false, reply: false);
+
+    actAsAuth();
+    $video = video();
+
+    livewire(CreateForm::class, ['model' => $video])
+        ->set('text', 'New comment')
+        ->call('create')
+        ->assertHasNoErrors()
+        ->assertNotDispatched('participants-updated');
+});
+
+it('ignores participant refresh events dispatched outside livewire requests', function () {
+    config(['commenter.theme' => 'fancy']);
+
+    $video = video();
+    $comment = createCommentsForAuthUser(user(), $video);
+
+    expect(fn () => Event::dispatch(new CommentDeleted($comment)))->not->toThrow(Throwable::class);
+});
+
+it('aggregates participants in the database instead of loading every message', function () {
+    config(['commenter.theme' => 'fancy']);
+    onGuestMode(false);
+    approvalRequired(comment: false, reply: false);
+
+    $video = video();
+    $author = user();
+
+    foreach (range(1, 10) as $index) {
+        $comment = createCommentsForAuthUser($author, $video);
+        $reply = createCommentRepliesForAuthMode($comment, $author);
+        $nested = $reply->replies()->create(['text' => 'nested']);
+        $author->comments()->save($nested);
+    }
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+
+    $participants = app(AbstractQueries::class)->participants($video);
+
+    $queries = DB::getQueryLog();
+    DB::disableQueryLog();
+
+    expect($participants)->toHaveCount(1)
+        ->and(count($queries))->toBeLessThanOrEqual(2);
+});
+
+it('renders a loading placeholder for lazy loading', function () {
+    $html = (new Participants())->placeholder()->render();
+
+    expect($html)->toContain('animate-pulse');
 });
