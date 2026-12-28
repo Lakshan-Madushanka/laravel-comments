@@ -18,12 +18,13 @@
     class="lakm_commenter space-y-6"
 >
     <div @class([
+        'mb-2',
         'flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between' => Helpers::isFancyTheme(),
     ])>
         <div
             @class([
-                'text-lg font-bold text-(--commenter-primary) dark:text-white!' => !Helpers::isFancyTheme(),
-                'flex items-center gap-3' => Helpers::isFancyTheme(),
+                'flex items-center gap-3',
+                'text-lg font-bold gap-1! text-(--commenter-primary) mb-4 dark:text-white!' => !Helpers::isFancyTheme(),
             ])
         >
             @if(Helpers::isFancyTheme())
@@ -36,7 +37,7 @@
                 </span>
                 <livewire:comments.participants :model="$model" :max="5" />
             @else
-                {{ __('Comments') }}
+                <h2>{{ __('Comments') }}</h2>
                 <span x-text="getTotal()"></span>
             @endif
         </div>
