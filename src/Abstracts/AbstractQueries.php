@@ -99,7 +99,7 @@ abstract class AbstractQueries
 
     abstract public static function usersStartWithName(string $name, bool $guestMode, int $limit): \Illuminate\Support\Collection;
 
-    abstract public static function usersCount(): int;
+    abstract public static function usersCount(bool $guestMode = false): int;
 
     /**
      * @param Model&CommentableContract $relatedModel

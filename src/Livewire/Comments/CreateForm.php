@@ -88,8 +88,6 @@ class CreateForm extends Component
         $this->authenticated = $this->model->authCheck();
         $this->guestModeEnabled = $this->model->guestModeEnabled();
 
-        $this->disableEditor = $this->guestModeEnabled && !$this->secureGuestMode->allowed();
-
         $this->showGuestEmailVerifiedMessage();
 
         $this->setLoginRequired();

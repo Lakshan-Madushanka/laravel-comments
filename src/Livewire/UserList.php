@@ -75,7 +75,7 @@ class UserList extends Component
         $this->show = true;
 
         if (!isset($this->total)) {
-            $this->total = $this->queries->usersCount();
+            $this->total = $this->queries->usersCount($this->guestMode);
         }
 
         $this->search = $content;

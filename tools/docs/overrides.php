@@ -55,8 +55,8 @@ $queriesDescriptions = [
     'lastReactedUser' => 'Get the most recent user who reacted to a message with a specific reaction type.',
     'userReplyCountForMessage' => 'Count replies created by the current user or guest for a message.',
     'commentReplies' => 'Fetch replies for a comment with filtering, sorting, reaction counts, and optional pagination.',
-    'usersStartWithName' => 'Find users or guests whose name starts with the given prefix.',
-    'usersCount' => 'Count all configured commenter user models.',
+    'usersStartWithName' => 'Find users (and guests, in guest mode) whose name starts with the given prefix.',
+    'usersCount' => 'Count configured commenter user models, including guests in guest mode.',
     'guest' => 'Resolve the current guest\'s name and email from cached guest data, the secure guest session, or the request IP.',
 ];
 

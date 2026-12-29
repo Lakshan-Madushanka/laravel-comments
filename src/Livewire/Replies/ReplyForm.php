@@ -52,9 +52,6 @@ class ReplyForm extends Component
     #[Locked]
     public bool $approvalRequired;
 
-    #[Locked]
-    public bool $disableEditor;
-
     public HoneypotData $honeyPostData;
 
     public ?UserData $guest = null;
@@ -102,8 +99,6 @@ class ReplyForm extends Component
         $this->relatedModel = $relatedModel;
 
         $this->guestMode = $guestMode;
-
-        $this->disableEditor = $this->guestMode && !$this->secureGuestMode->allowed();
 
         $this->authenticated = $this->relatedModel->authCheck();
 

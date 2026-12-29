@@ -93,15 +93,16 @@ $queries::guestCommentCount($post);
 $queries::userCommentCount($user, $post);
 $queries::userReplyCountForMessage($comment, guestMode: true, user: null);
 $queries::usersCount();
+$queries::usersCount(guestMode: true);
 
-// Users or guests whose name starts with a prefix (useful for mention suggestions).
+// Users whose name starts with a prefix (plus guests when in guest mode), useful for mention suggestions.
 $mentions = $queries::usersStartWithName('Ja', guestMode: false, limit: 10);
 
 // Resolve the current guest's name/email data.
 $guest = $queries::guest();
 ```
 
-`usersCount()` counts the configured `commenter.user_model` records. `guest()` returns cached `UserData` when available, otherwise looks up the guest for the current request IP and caches it in `AbstractQueries::$guest`.
+`usersCount()` counts the configured `commenter.user_model` records and adds guest records when `$guestMode` is `true`. `usersStartWithName()` returns matching registered users in auth mode, and matching registered users plus matching guests (deduplicated by name) in guest mode. `guest()` returns cached `UserData` when available, otherwise looks up the guest for the current request IP and caches it in `AbstractQueries::$guest`.
 
 ## Building custom queries
 

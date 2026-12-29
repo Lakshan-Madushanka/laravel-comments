@@ -300,45 +300,51 @@ class Queries extends AbstractQueries
 
     public static function usersStartWithName(string $name, bool $guestMode, int $limit): \Illuminate\Support\Collection
     {
-        if ($guestMode) {
-            return M::guestQuery()
-                ->where('name', 'like', "{$name}%")
-                ->limit($limit)
-                ->get()
-                // @phpstan-ignore-next-line
-                ->transform(function (Guest $guest) {
-                    return new UserData(
-                        name: $guest->name,
-                        photo: $guest->ownerPhotoUrl(),
-                        profileUrl: $guest->profileUrl(),
-                    );
-                });
+        $users = collect();
+
+        foreach (M::userQuery()->where('name', 'like', "{$name}%")->limit($limit)->get() as $user) {
+            if (!$user instanceof CommenterContract) {
+                continue;
+            }
+
+            $users->push(new UserData(
+                name: $user->name(),
+                photo: $user->photoUrl(),
+                profileUrl: $user->profileUrl(),
+            ));
         }
 
-        return M::userQuery()
-            ->where('name', 'like', "{$name}%")
-            ->limit($limit)
-            ->get()
-            ->transform(
-                /**
-                 * @param User&CommenterContract $user
-                 * @return UserData
-                 * @phpstan-ignore-next-line
-                 */
-                function (User $user) {
-                    // @phpstan-ignore-next-line
-                    return new UserData(
-                        name: $user->name(),
-                        photo: $user->photoUrl(),
-                        profileUrl: $user->profileUrl(),
-                    );
-                }
-            );
+        if (!$guestMode) {
+            return $users;
+        }
+
+        foreach (M::guestQuery()->where('name', 'like', "{$name}%")->limit($limit)->get() as $guest) {
+            if (!$guest instanceof Guest) {
+                continue;
+            }
+
+            $users->push(new UserData(
+                name: $guest->name,
+                photo: $guest->ownerPhotoUrl(),
+                profileUrl: $guest->profileUrl(),
+            ));
+        }
+
+        return $users
+            ->unique(fn (UserData $user) => (string) $user->name)
+            ->take($limit)
+            ->values();
     }
 
-    public static function usersCount(): int
+    public static function usersCount(bool $guestMode = false): int
     {
-        return config('commenter.user_model')::query()->count();
+        $count = config('commenter.user_model')::query()->count();
+
+        if ($guestMode) {
+            $count += M::guestQuery()->count();
+        }
+
+        return $count;
     }
 
     /**
