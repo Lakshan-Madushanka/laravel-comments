@@ -103,6 +103,18 @@
     display: none;
 }
 
+.commenter-scrollbar-indigo {
+    --commenter-scrollbar-thumb: rgb(99 102 241 / 0.35);
+    --commenter-scrollbar-track: rgb(99 102 241 / 0.1);
+    --commenter-scrollbar-thumb-hover: rgb(79 70 229 / 0.55);
+}
+
+.commenter-scrollbar-indigo:where(.dark, .dark *) {
+    --commenter-scrollbar-thumb: rgb(129 140 248 / 0.4);
+    --commenter-scrollbar-track: rgb(99 102 241 / 0.15);
+    --commenter-scrollbar-thumb-hover: rgb(165 180 252 / 0.6);
+}
+
 .link {
     @apply text-blue-500 hover:text-blue-800 cursor-pointer underline;
 }
