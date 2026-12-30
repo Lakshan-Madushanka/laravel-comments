@@ -29,3 +29,32 @@ it('cleans arrays recursively', function () {
             'name' => '<p>John Doe</p>',
         ]);
 });
+
+it('preserves quill code block markup', function () {
+    $html = '<div class="ql-code-block-container" spellcheck="false">'
+        . '<div class="ql-code-block" data-language="php">echo 1;</div>'
+        . '</div>';
+
+    expect(Purifier::clean($html))
+        ->toBe('<div class="ql-code-block-container">'
+            . '<div class="ql-code-block" data-language="php">echo 1;</div>'
+            . '</div>');
+});
+
+it('preserves safe quill classes and removes other classes', function () {
+    $html = '<p class="ql-align-center unsafe">Centered</p>'
+        . '<span class="link evil">Mention</span>'
+        . '<div class="evil">Text</div>';
+
+    expect(Purifier::clean($html))
+        ->toBe('<p class="ql-align-center">Centered</p>'
+            . '<span class="link">Mention</span>'
+            . '<div>Text</div>');
+});
+
+it('preserves allowed quill block elements', function () {
+    $html = '<h1 class="ql-align-center">Heading</h1><blockquote><p>Quote</p></blockquote>';
+
+    expect(Purifier::clean($html))
+        ->toBe('<h1 class="ql-align-center">Heading</h1><blockquote><p>Quote</p></blockquote>');
+});

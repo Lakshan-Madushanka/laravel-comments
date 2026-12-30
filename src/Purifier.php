@@ -2,6 +2,7 @@
 
 namespace LakM\Commenter;
 
+use LakM\Commenter\Sanitizers\QuillClassAttributeSanitizer;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 
@@ -48,24 +49,35 @@ class Purifier
         }
 
         $config = (new HtmlSanitizerConfig())
-            ->allowElement('div')
+            ->allowElement('div', ['class', 'data-language'])
             ->allowElement('b')
             ->allowElement('strong')
             ->allowElement('i')
             ->allowElement('em')
             ->allowElement('u')
-            ->allowElement('a', ['href', 'title', 'target'])
-            ->allowElement('ul')
-            ->allowElement('ol')
-            ->allowElement('li')
-            ->allowElement('p')
+            ->allowElement('s')
+            ->allowElement('code', ['class'])
+            ->allowElement('pre', ['class', 'data-language'])
+            ->allowElement('blockquote', ['class'])
+            ->allowElement('h1', ['class'])
+            ->allowElement('h2', ['class'])
+            ->allowElement('h3', ['class'])
+            ->allowElement('h4', ['class'])
+            ->allowElement('h5', ['class'])
+            ->allowElement('h6', ['class'])
+            ->allowElement('a', ['href', 'title', 'target', 'class'])
+            ->allowElement('ul', ['class'])
+            ->allowElement('ol', ['class'])
+            ->allowElement('li', ['class'])
+            ->allowElement('p', ['class'])
             ->allowElement('br')
-            ->allowElement('span')
-            ->allowElement('img', ['src', 'alt', 'width', 'height', 'title'])
+            ->allowElement('span', ['class'])
+            ->allowElement('img', ['src', 'alt', 'width', 'height', 'title', 'class'])
             ->allowLinkSchemes(['http', 'https', 'mailto', 'tel'])
             ->allowRelativeLinks()
             ->allowMediaSchemes(['http', 'https'])
             ->allowRelativeMedias()
+            ->withAttributeSanitizer(new QuillClassAttributeSanitizer())
             ->withMaxInputLength(-1);
 
         return self::$sanitizer = new HtmlSanitizer($config);
