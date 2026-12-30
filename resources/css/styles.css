@@ -13,10 +13,56 @@
  */
 .commenter-editor {
     @apply relative text-slate-900 dark:text-slate-50;
+    --commenter-editor-border-color: rgb(15 23 42 / 0.08);
+    --commenter-editor-curve: 12px;
+}
+
+.commenter-editor:where(.dark, .dark *) {
+    --commenter-editor-border-color: rgb(255 255 255 / 0.08);
 }
 
 .commenter-editor .ql-container.ql-snow {
-    @apply rounded-t-[10px] border-b-0 border-slate-900/[0.08] bg-transparent text-[0.9375rem] dark:border-white/[0.08];
+    @apply bg-transparent text-[0.9375rem];
+    border: 0;
+    border-radius: 10px 10px 0 0;
+    background-image:
+        linear-gradient(var(--commenter-editor-border-color), var(--commenter-editor-border-color)),
+        linear-gradient(var(--commenter-editor-border-color), var(--commenter-editor-border-color));
+    background-repeat: no-repeat;
+    background-position: left top, right top;
+    background-size: 1px calc(100% - var(--commenter-editor-curve)), 1px calc(100% - var(--commenter-editor-curve));
+}
+
+.commenter-editor .ql-container.ql-snow::before,
+.commenter-editor .ql-container.ql-snow::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: var(--commenter-editor-curve);
+    height: var(--commenter-editor-curve);
+    border-top: 1px solid var(--commenter-editor-border-color);
+    pointer-events: none;
+}
+
+.commenter-editor .ql-container.ql-snow::before {
+    left: calc(var(--commenter-editor-curve) * -1);
+    border-top-left-radius: 100%;
+}
+
+.commenter-editor .ql-container.ql-snow::after {
+    right: calc(var(--commenter-editor-curve) * -1);
+    border-top-right-radius: 100%;
+}
+
+.commenter-editor::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--commenter-editor-curve) * -1);
+    right: calc(var(--commenter-editor-curve) * -1);
+    height: 1px;
+    background-color: var(--commenter-editor-border-color);
+    pointer-events: none;
 }
 
 .commenter-editor .ql-editor.ql-blank::before {
