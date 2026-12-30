@@ -1,4 +1,7 @@
-@php use Illuminate\Support\Number; @endphp
+@php
+    use Illuminate\Support\Number;
+    use LakM\Commenter\Helpers;
+@endphp
 
 <div x-data="{ showReplyForm: false, showShareMenu: false, shareButtonPosition: {x: 0, y: 0} }">
     <div class="commenter-scrollbar flex w-full overflow-x-auto justify-between gap-x-4 dark:text-white!">
@@ -290,11 +293,23 @@
                 }
             "
         >
-            <x-commenter::modal loadingTarget="loadReactedUsers">
-                <div class="flex py-4 dark:bg-black ">
-                    <div class="space-y-2 border-r-2 border-gray-200 dark:border-slate-900">
-                        <div class="mb-4 border-b-2 border-gray-200 p-4 dark:border-slate-900">
-                            <span class="bg-(--commenter-active) text-(--commenter-primary) px-4 py-2 font-bold">
+            <x-commenter::modal loadingTarget="loadReactedUsers" class="commenter-scrollbar-indigo">
+                <div @class([
+                    'flex py-4 dark:bg-black' => !Helpers::isFancyTheme(),
+                    'flex flex-col sm:flex-row' => Helpers::isFancyTheme(),
+                ])>
+                    <div @class([
+                        'space-y-2 border-r-2 border-gray-200 dark:border-slate-900' => !Helpers::isFancyTheme(),
+                        'flex w-full shrink-0 gap-1 overflow-x-auto border-b border-slate-900/[0.08] p-2 dark:border-white/[0.08] sm:w-24 sm:flex-col sm:overflow-visible sm:border-b-0 sm:border-e' => Helpers::isFancyTheme(),
+                    ])>
+                        <div @class([
+                            'mb-4 border-b-2 border-gray-200 p-4 dark:border-slate-900' => !Helpers::isFancyTheme(),
+                            'flex shrink-0 items-center justify-center border-slate-900/[0.06] px-1 pb-2 dark:border-white/[0.06] sm:mb-1 sm:border-b' => Helpers::isFancyTheme(),
+                        ])>
+                            <span @class([
+                                'bg-(--commenter-active) text-(--commenter-primary) px-4 py-2 font-bold' => !Helpers::isFancyTheme(),
+                                'inline-flex min-w-10 items-center justify-center rounded-full bg-slate-900/[0.05] px-2.5 py-1 font-mono text-sm font-bold tabular-nums text-slate-800 dark:bg-white/[0.06] dark:text-slate-100' => Helpers::isFancyTheme(),
+                            ])>
                                 {{ $total }}
                             </span>
                         </div>
@@ -302,44 +317,80 @@
                             <div
                                 @if ($reactions[$key]["count"] > 0)
                                     wire:click="loadReactedUsers('{{ $key }}')"
-                                @click="type = '{{ $key }}'"
-                                @class([
-                                    "cursor-pointer p-4 relative dark:hover:bg-slate-700!",
-                                    "hover:bg-(--commenter-hover)",
-                                ])
+                                    @click="type = '{{ $key }}'"
                                 @endif
                                 wire:loading.class="cursor-not-allowed"
-                                target="loadReactedUsers"
-                                class="relative p-4 hover:cursor-not-allowed"
-                                :class="type === '{{ $key }}' ? 'bg-(--commenter-active) dark:bg-slate-800!' : ''"
-                            >
-                                @if ($reactions[$key]["reacted"])
-                                    <x-commenter::show-reaction-icon :type="$key" :isFilled="true"/>
+                                wire:target="loadReactedUsers"
+                                @class([
+                                    'relative p-4' => !Helpers::isFancyTheme(),
+                                    'cursor-pointer hover:bg-(--commenter-hover) dark:hover:bg-slate-700!' => !Helpers::isFancyTheme() && $reactions[$key]["count"] > 0,
+                                    'cursor-not-allowed' => !Helpers::isFancyTheme() && $reactions[$key]["count"] <= 0,
+                                    'flex w-full shrink-0 select-none flex-col items-center justify-center gap-1 rounded-xl px-3 py-2.5 transition-colors duration-150' => Helpers::isFancyTheme(),
+                                    'cursor-pointer' => Helpers::isFancyTheme() && $reactions[$key]["count"] > 0,
+                                    'pointer-events-none opacity-55' => Helpers::isFancyTheme() && $reactions[$key]["count"] <= 0,
+                                ])
+                                @if (Helpers::isFancyTheme())
+                                    :class="type === '{{ $key }}'
+                                        ? 'bg-indigo-600/10 text-indigo-700 ring-1 ring-inset ring-indigo-600/20 hover:bg-indigo-600/15 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-400/30 dark:hover:bg-indigo-500/20'
+                                        : 'text-slate-500 hover:bg-slate-900/[0.05] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-slate-50'"
                                 @else
-                                    <x-commenter::show-reaction-icon :type="$key" :isFilled="false"/>
+                                    :class="type === '{{ $key }}' ? 'bg-(--commenter-active) dark:bg-slate-800!' : ''"
                                 @endif
+                            >
+                                <span class="flex size-8 items-center justify-center text-base leading-none">
+                                    @if ($reactions[$key]["reacted"])
+                                        <x-commenter::show-reaction-icon :type="$key" :isFilled="true"/>
+                                    @else
+                                        <x-commenter::show-reaction-icon :type="$key" :isFilled="false"/>
+                                    @endif
+                                </span>
 
-                                <span class="absolute start-8 top-1 rounded-sm bg-(--commenter-bg-primary) text-(--commenter-primary) px-1 text-xs">
-                                {{ $reactions[$key]["count"] }}
-                            </span>
+                                @if (Helpers::isFancyTheme())
+                                    <span
+                                        class="inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[0.68rem] font-semibold leading-none tabular-nums transition-colors"
+                                        :class="type === '{{ $key }}'
+                                            ? 'bg-indigo-600/15 text-indigo-700 dark:bg-indigo-500/25 dark:text-indigo-200'
+                                            : 'bg-slate-900/[0.06] text-slate-600 dark:bg-white/[0.08] dark:text-slate-300'"
+                                    >
+                                        {{ $reactions[$key]["count"] }}
+                                    </span>
+                                @else
+                                    <span class="absolute start-8 top-1 rounded-full bg-(--commenter-bg-primary) text-(--commenter-primary) px-1.5 py-0.5 text-xs leading-none">
+                                        {{ $reactions[$key]["count"] }}
+                                    </span>
+                                @endif
                             </div>
                         @endforeach
                     </div>
 
                     @if ($selectedReactionType)
-                        <div class="mt-4 flex w-full flex-col items-start px-4">
-                            @foreach ($this->getReactedUsers($selectedReactionType) as $user)
-                                <div class="flex w-full items-center gap-x-4 border-b border-gray-200 p-2">
-                                    <div>
+                        <div @class([
+                            'mt-4 flex w-full flex-col items-start px-4' => !Helpers::isFancyTheme(),
+                            'flex min-h-0 w-full flex-1 flex-col p-4' => Helpers::isFancyTheme(),
+                        ])>
+                            <div @class([
+                                'w-full' => !Helpers::isFancyTheme(),
+                                'w-full space-y-1' => Helpers::isFancyTheme(),
+                            ])>
+                                @foreach ($this->getReactedUsers($selectedReactionType) as $user)
+                                    <div @class([
+                                        'flex w-full items-center gap-x-4 border-b border-gray-200 p-2' => !Helpers::isFancyTheme(),
+                                        'flex w-full items-center gap-3 rounded-lg px-2 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-900/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.05]' => Helpers::isFancyTheme(),
+                                    ])>
                                         <img
-                                            class="h-[1.8rem] w-[1.8rem] rounded-full border border-gray-200 text-xs"
+                                            @class([
+                                                'h-[1.8rem] w-[1.8rem] rounded-full border border-gray-200 text-xs' => !Helpers::isFancyTheme(),
+                                                'size-8 shrink-0 rounded-full object-cover shadow-[0_2px_6px_rgba(15,23,42,0.16)] ring-2 ring-white dark:ring-[#181f30]' => Helpers::isFancyTheme(),
+                                            ])
                                             src="{{ $user->photo }}"
                                             alt="{{ $user->name }}"
                                         />
+                                        <span @class([
+                                            'font-medium truncate' => Helpers::isFancyTheme(),
+                                        ])>{{ $user->name }}</span>
                                     </div>
-                                    <div>{{ $user->name }}</div>
-                                </div>
-                            @endforeach
+                                @endforeach
+                            </div>
 
                             @if ($this->getReactedUsersLimit($selectedReactionType) < $reactions[$selectedReactionType]["count"])
                                 <div class="mt-4! flex w-full justify-center">

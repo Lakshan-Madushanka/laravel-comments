@@ -5,6 +5,7 @@ namespace LakM\Commenter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Auth\User;
 use LakM\Commenter\Builders\MessageBuilder;
+use LakM\Commenter\Contracts\CommenterContract;
 use LakM\Commenter\Models\Comment;
 use LakM\Commenter\Models\Guest;
 use LakM\Commenter\Models\Reaction;
@@ -88,11 +89,14 @@ final class ModelResolver
         return  config('commenter.user_model');
     }
 
-    public static function userModel(): User
+    public static function userModel(): User&CommenterContract
     {
-        return  app(self::userClass());
+        return app(self::userClass());
     }
 
+    /**
+     * @return Builder<User&CommenterContract>
+     */
     public static function userQuery(): Builder
     {
         return self::userModel()->newQuery();

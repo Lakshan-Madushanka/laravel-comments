@@ -307,7 +307,11 @@ class Queries extends AbstractQueries
                 ->get()
                 // @phpstan-ignore-next-line
                 ->transform(function (Guest $guest) {
-                    return new UserData(name: $guest->name, photo: $guest->ownerPhotoUrl());
+                    return new UserData(
+                        name: $guest->name,
+                        photo: $guest->ownerPhotoUrl(),
+                        profileUrl: $guest->profileUrl(),
+                    );
                 });
         }
 
@@ -319,11 +323,13 @@ class Queries extends AbstractQueries
                 /**
                  * @param User&CommenterContract $user
                  * @return UserData
-                 * @phpstan-ignore-next-line
                  */
-                function (User $user) {
-                    // @phpstan-ignore-next-line
-                    return new UserData(name: $user->name(), photo: $user->photoUrl());
+                function (User&CommenterContract $user) {
+                    return new UserData(
+                        name: $user->name(),
+                        photo: $user->photoUrl(),
+                        profileUrl: $user->profileUrl(),
+                    );
                 }
             );
     }
