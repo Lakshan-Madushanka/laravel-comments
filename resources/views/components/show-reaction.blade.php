@@ -1,4 +1,4 @@
-@php use Illuminate\Support\Number;use LakM\Commenter\Helpers; @endphp
+@php use Illuminate\Support\Number; @endphp
 @props([
     "key",
     "reactions",
@@ -15,20 +15,15 @@
         showUsers: false,
     }"
     @mouseleave="showUsers=false"
-    @class([
-          "flex flex-row items-center justify-center rounded-md px-1 py-[2px]" => !Helpers::isFancyTheme(),
-          "bg-(--commenter-bg-primary) hover:bg-(--commenter-hover)!" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
-          "border hover:bg-gray-200! dark:border-slate-700 dark:hover:bg-slate-900!" => Helpers::isDefaultTheme(),
-          "dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme(),
-          "rounded-[1000px]! py-[2px]! px-[8px]! dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isModernTheme(),
-          "inline-flex flex-row items-center justify-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs font-semibold border transition-all duration-200 hover:-translate-y-px cursor-pointer" => Helpers::isFancyTheme(),
-          "bg-indigo-600/10 border-indigo-600/35 text-slate-900 dark:bg-indigo-500/20 dark:border-indigo-400/45 dark:text-slate-50" => Helpers::isFancyTheme() && $reactions[$key]["reacted"],
-          "bg-slate-900/[0.04] border-slate-900/[0.08] text-slate-700 hover:border-slate-900/[0.16] dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:border-white/[0.16]" => Helpers::isFancyTheme() && !$reactions[$key]["reacted"],
-    ])
-    @if(Helpers::isFancyTheme())
+    @class(
+        $theme->has('reaction.show.active')
+            ? ($reactions[$key]["reacted"] ? $theme->get('reaction.show.active') : $theme->get('reaction.show.inactive'))
+            : $theme->get('reaction.show')
+    )
+    @if($theme->has('reactions.active') || $theme->has('reactions.inactive'))
         :class="isReacted
-            ? '!bg-indigo-600/10 !border-indigo-600/35 !text-slate-900 dark:!bg-indigo-500/20 dark:!border-indigo-400/45 dark:!text-slate-50'
-            : '!bg-slate-900/[0.04] !border-slate-900/[0.08] !text-slate-700 dark:!bg-white/[0.04] dark:!border-white/[0.08] dark:!text-slate-300'"
+            ? @js($theme->get('reactions.active'))
+            : @js($theme->get('reactions.inactive'))"
     @endif
 >
     <div
@@ -70,10 +65,7 @@
             <x-commenter::show-reaction-icon :type="$key" :isFilled="false"/>
         @endif
 
-        <span @class([
-            'text-sm' => !Helpers::isFancyTheme(),
-            'font-mono text-[0.72rem] font-semibold tabular-nums' => Helpers::isFancyTheme(),
-        ])>{{ Number::abbreviate($reactions[$key]["count"]) }}</span>
+        <span @class($theme->get('reactions.count'))>{{ Number::abbreviate($reactions[$key]["count"]) }}</span>
     </div>
 
     <x-commenter::show-reacted-users
