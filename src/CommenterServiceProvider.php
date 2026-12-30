@@ -7,6 +7,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use LakM\Commenter\Abstracts\AbstractQueries;
@@ -32,6 +33,7 @@ use LakM\Commenter\Livewire\Replies\ReplyForm;
 use LakM\Commenter\Livewire\Replies\UpdateForm as ReplyUpdateForm;
 use LakM\Commenter\Livewire\UserList;
 use LakM\Commenter\Models\Guest;
+use LakM\Commenter\Themes\Theme;
 use Livewire\Livewire;
 
 class CommenterServiceProvider extends ServiceProvider
@@ -40,6 +42,7 @@ class CommenterServiceProvider extends ServiceProvider
     {
         $this->setRoutes();
         $this->setViews();
+        $this->setThemeComposer();
         $this->setComponents();
         $this->setListeners();
         $this->setBladeDirectives();
@@ -64,6 +67,13 @@ class CommenterServiceProvider extends ServiceProvider
     protected function setViews(): void
     {
         $this->loadViewsFrom(__DIR__ . '/../resources/views', 'commenter');
+    }
+
+    protected function setThemeComposer(): void
+    {
+        View::composer(['commenter::*', 'components.*'], function ($view) {
+            $view->with('theme', Theme::current());
+        });
     }
 
     protected function setComponents(): void
