@@ -78,7 +78,7 @@
 
             <div
                 @class([
-                    "flex gap-x-2 justify-end items-center",
+                    "ms-auto flex gap-x-2 justify-end items-center",
                     "justify-between! w-full" => $this->shouldShowSingleThread()
                 ])
             >
