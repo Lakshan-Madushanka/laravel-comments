@@ -1,4 +1,4 @@
-@php use LakM\Commenter\Helpers; @endphp
+@php use LakM\Commenter\Helpers; $canPin = Helpers::canPinMsg($relatedModel, $reply); @endphp
 <div
     x-ref="reply{{ $reply->getKey() }}"
     x-data="{ replyCount: @js($replyCount), showReplyList: $wire.entangle('showReplyList'), isCollapsed: false }"
@@ -92,7 +92,7 @@
                         </div>
                     </div>
 
-                    @if ($theme->has('reply.item.collapse.button') || $canManipulate)
+                    @if ($theme->has('reply.item.collapse.button') || $canManipulate || $canPin)
                         <div @class($theme->get('reply.item.actions'))>
                             @if($theme->has('reply.item.collapse.button'))
                                 <button
@@ -112,7 +112,7 @@
                                 </button>
                             @endif
 
-                            @if ($canManipulate)
+                            @if ($canManipulate || $canPin)
                                 <div class="relative flex items-center justify-center gap-x-2">
                                     @if($reply->is_pinned && $theme->has('reply.item.pinned.corner'))
                                         <span
@@ -127,9 +127,11 @@
                                         </span>
                                     @endif
 
-                                    <div title="{{__('My Reply')}}">
-                                        <x-commenter::user-check height="14" width="14" />
-                                    </div>
+                                    @if ($canManipulate)
+                                        <div title="{{__('My Reply')}}">
+                                            <x-commenter::user-check height="14" width="14" />
+                                        </div>
+                                    @endif
 
                                     <x-commenter::spin wire:loading wire:target="delete({{$reply}})" class="text-blue-500!" />
 
@@ -149,7 +151,7 @@
                                             x-transition
                                             @class($theme->get('reply.item.menu'))
                                         >
-                                            @if(Helpers::canPinMsg($relatedModel, $reply))
+                                            @if($canPin)
                                                 <li
                                                     click="showEditMenu=false"
                                                     @action-cancelled="showEditMenu = false"
