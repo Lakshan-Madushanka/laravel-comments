@@ -1,4 +1,4 @@
-@php use LakM\Commenter\Helpers; @endphp
+@php use LakM\Commenter\Helpers; $canPin = Helpers::canPinMsg($model, $comment); @endphp
 <div
     x-ref="comment{{ $comment->getKey() }}"
     x-data="{ showReplyList: @js($showReplyList), replyCount: @js($comment->replies_count), isCollapsed: false }"
@@ -152,7 +152,7 @@
                             </span>
                         @endif
 
-                    @if ($canManipulate)
+                    @if ($canManipulate || $canPin)
                         <div class="relative flex items-center justify-center gap-x-2">
                             @if($comment->is_pinned && $theme->has('item.pinned.corner'))
                                 <span @class($theme->get('item.pinned.corner'))
@@ -165,9 +165,11 @@
                                 </span>
                             @endif
 
-                            <div title="{{ __('My Comment') }}">
-                                <x-commenter::user-check height="14" width="14" />
-                            </div>
+                            @if ($canManipulate)
+                                <div title="{{ __('My Comment') }}">
+                                    <x-commenter::user-check height="14" width="14" />
+                                </div>
+                            @endif
 
                             <x-commenter::spin wire:loading wire:target="delete({{$comment}})" class="text-blue-500!" />
 
@@ -186,7 +188,7 @@
                                     x-transition
                                     @class($theme->get('item.menu'))
                                 >
-                                    @if(Helpers::canPinMsg($model, $comment))
+                                    @if($canPin)
                                         <li
                                             click="showEditMenu=false"
                                             @action-cancelled="showEditMenu = false"
