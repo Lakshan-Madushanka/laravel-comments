@@ -63,13 +63,40 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('copyToClipboard', () => ({
         isCopied: false,
 
+        markCopied() {
+            this.isCopied = true;
+            setTimeout(() => {
+                this.isCopied = false;
+            }, 3000);
+        },
+
+        fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                if (document.execCommand('copy')) {
+                    this.markCopied();
+                }
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        },
+
         copy(text) {
-            navigator.clipboard.writeText(text).then(() => {
-                this.isCopied = true;
-                setTimeout(() => {
-                    this.isCopied = false;
-                }, 3000);
-            });
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => this.markCopied())
+                    .catch(() => this.fallbackCopy(text));
+                return;
+            }
+
+            this.fallbackCopy(text);
         },
     }));
 

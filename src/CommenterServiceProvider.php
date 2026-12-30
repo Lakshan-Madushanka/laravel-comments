@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use LakM\Commenter\Abstracts\AbstractQueries;
 use LakM\Commenter\Console\InstallCommand;
+use LakM\Commenter\Console\PublishThemeCommand;
 use LakM\Commenter\Events\Comment\CommentCreated;
 use LakM\Commenter\Events\Comment\CommentDeleted;
 use LakM\Commenter\Events\Comment\CommentUpdated;
@@ -183,6 +184,10 @@ class CommenterServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__ . '/../resources/views' => resource_path('views/vendor/commenter'),
         ], 'commenter-views');
+
+        $this->publishes([
+            __DIR__ . '/../resources/themes' => resource_path('themes/commenter'),
+        ], 'commenter-themes');
     }
 
     public function configBindings(): void
@@ -208,6 +213,7 @@ class CommenterServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([
                 InstallCommand::class,
+                PublishThemeCommand::class,
             ]);
         }
     }
