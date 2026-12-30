@@ -172,31 +172,4 @@
         </div>
     @endif
 
-    @script
-    <script>
-        const highlight = () => {
-            setTimeout(() => {
-                highlightSyntax();
-            }, 1500);
-        };
-
-        highlight();
-
-        $wire.on('filter-applied', () => {
-            highlight();
-        });
-
-        $wire.on('comment-updated', () => {
-            highlight();
-        });
-
-        Livewire.on('comment-created', () => {
-            highlight();
-        });
-
-        $wire.on('more-comments-loaded', () => {
-            highlight();
-        });
-    </script>
-    @endscript
 </div>

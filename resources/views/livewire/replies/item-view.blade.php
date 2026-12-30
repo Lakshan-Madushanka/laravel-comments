@@ -218,6 +218,7 @@
 
                 <div
                     x-ref="text"
+                    x-highlight
                     x-show="!isCollapsed"
                     @reply-updated.window="(e) => {
                     let key = @js($reply->getKey());

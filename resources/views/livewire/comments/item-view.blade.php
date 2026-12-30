@@ -251,6 +251,7 @@
 
                 <div
                     x-ref="text"
+                    x-highlight
                     x-show="!isCollapsed"
                     @comment-updated.window="(e) => {
                     let key = @js($comment->getKey());
