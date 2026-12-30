@@ -84,38 +84,10 @@
 
     @script
     <script>
-        const highlight = () => {
-            setTimeout(() => {
-                highlightSyntax();
-            }, 1500);
-        };
-
-        highlight();
-
-        $wire.on('show-reply', () => {
-            highlight();
-        });
-
-        $wire.on('filter-applied', () => {
-            highlight();
-        });
-
-        $wire.on('reply-updated', () => {
-            highlight();
-        });
-
         $wire.on('unauthorized-reply-updated', (event) => {
             if (event.messageId === @js($message->getKey())) {
                 $wire.$set('total', --$wire.total);
             }
-        });
-
-        Livewire.on("reply-created-@js($message->getKey())", () => {
-            highlight();
-        });
-
-        $wire.on('more-replies-loaded', () => {
-            highlight();
         });
     </script>
     @endscript

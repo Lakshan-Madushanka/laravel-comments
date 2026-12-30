@@ -72,16 +72,50 @@ document.addEventListener('alpine:init', () => {
             });
         },
     }));
+
+    Alpine.directive('highlight', (el, { expression }, { cleanup }) => {
+        const selector = expression?.trim() || 'div.ql-code-block';
+
+        let observer;
+
+        const run = () => {
+            highlightSyntax(selector, el);
+            observer?.takeRecords();
+        };
+
+        observer = new MutationObserver(() => {
+            if (el.querySelector(`${selector}:not([data-highlighted])`)) {
+                run();
+            }
+        });
+
+        run();
+
+        observer.observe(el, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['data-highlighted'],
+        });
+
+        cleanup(() => {
+            observer.disconnect();
+        });
+    });
 });
 
-const highlightSyntax = (selector = 'div.ql-code-block') => {
-    document.querySelectorAll(selector).forEach(
-        (el) => {
-            el.removeAttribute('data-highlighted');
-            window.hljs.highlightElement(el);
-        },
-        { once: true }
-    );
+const highlightSyntax = (selector = 'div.ql-code-block', root = document) => {
+    if (!window.hljs) {
+        return;
+    }
+
+    root.querySelectorAll(selector).forEach((el) => {
+        if (el.dataset.highlighted) {
+            return;
+        }
+
+        window.hljs.highlightElement(el);
+    });
 };
 
 window.highlightSyntax = highlightSyntax;
