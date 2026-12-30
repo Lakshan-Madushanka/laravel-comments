@@ -129,10 +129,18 @@
     box-shadow: 0 10px 28px -16px rgb(15 23 42 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.95);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    overflow: visible;
     transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Allow the reaction toolbar to scroll on narrow screens without clipping
+   the reacted-users popover on hover-capable layouts. */
+@media (max-width: 640px) {
+    .commenter-fancy-reaction-bar {
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
 }
 
 .commenter-fancy-reaction-bar::-webkit-scrollbar {
