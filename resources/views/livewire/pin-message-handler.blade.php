@@ -28,12 +28,30 @@
         @endif
     </div>
 
-    <x-commenter::confirm-modal>
+    <x-commenter::confirm-modal
+        :confirmText="$msg->is_pinned ? __('Unpin') : __('Pin')"
+    >
+        <x-slot:icon>
+            @if ($msg->is_pinned)
+                <x-commenter::icons.unpin height="22" width="22" fill="var(--commenter-primary)" />
+            @else
+                <x-commenter::icons.pin height="22" width="22" fill="var(--commenter-primary)" />
+            @endif
+        </x-slot:icon>
+
+        <x-slot:header>
+            @if ($msg->is_pinned)
+                {{ __('Unpin message?') }}
+            @else
+                {{ __('Pin message?') }}
+            @endif
+        </x-slot:header>
+
         <x-slot:body>
             @if (!$msg->is_pinned)
-                {{ __('This will appear at the top of your profile and replace any previously pinned post.') }}
+                {{ __('This will appear at the top of the conversation and replace any previously pinned message.') }}
             @else
-                {{ __('This will remove the pinned post from the top of your profile.') }}
+                {{ __('This will remove the pinned message from the top of the conversation.') }}
             @endif
         </x-slot:body>
     </x-commenter::confirm-modal>
