@@ -62,7 +62,108 @@
 }
 
 .commenter-prose pre {
-    @apply my-2 overflow-x-auto rounded-lg border border-slate-900/[0.08] bg-slate-900/[0.04] p-3 dark:border-white/[0.08] dark:bg-white/[0.05];
+    @apply my-2 overflow-x-auto rounded-lg border border-slate-900/[0.08] bg-[#f6f8fa] p-3 text-[#24292e] dark:border-white/[0.1] dark:bg-[#0d1117] dark:text-[#e6edf3];
+}
+
+.hljs {
+    background: #f6f8fa;
+    color: #24292e;
+    border-radius: 0.375rem;
+    padding: 0.15rem 0.5rem;
+}
+
+.commenter-prose pre .hljs {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+}
+
+.hljs:where(.dark, .dark *) {
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+.commenter-prose pre .hljs:where(.dark, .dark *) {
+    background: transparent;
+}
+
+.hljs:where(.dark, .dark *) .hljs-doctag,
+.hljs:where(.dark, .dark *) .hljs-keyword,
+.hljs:where(.dark, .dark *) .hljs-meta .hljs-keyword,
+.hljs:where(.dark, .dark *) .hljs-template-tag,
+.hljs:where(.dark, .dark *) .hljs-template-variable,
+.hljs:where(.dark, .dark *) .hljs-type,
+.hljs:where(.dark, .dark *) .hljs-variable.language_ {
+    color: #ff7b72;
+}
+
+.hljs:where(.dark, .dark *) .hljs-title,
+.hljs:where(.dark, .dark *) .hljs-title.class_,
+.hljs:where(.dark, .dark *) .hljs-title.class_.inherited__,
+.hljs:where(.dark, .dark *) .hljs-title.function_ {
+    color: #d2a8ff;
+}
+
+.hljs:where(.dark, .dark *) .hljs-attr,
+.hljs:where(.dark, .dark *) .hljs-attribute,
+.hljs:where(.dark, .dark *) .hljs-literal,
+.hljs:where(.dark, .dark *) .hljs-meta,
+.hljs:where(.dark, .dark *) .hljs-number,
+.hljs:where(.dark, .dark *) .hljs-operator,
+.hljs:where(.dark, .dark *) .hljs-variable,
+.hljs:where(.dark, .dark *) .hljs-selector-attr,
+.hljs:where(.dark, .dark *) .hljs-selector-class,
+.hljs:where(.dark, .dark *) .hljs-selector-id {
+    color: #79c0ff;
+}
+
+.hljs:where(.dark, .dark *) .hljs-regexp,
+.hljs:where(.dark, .dark *) .hljs-string,
+.hljs:where(.dark, .dark *) .hljs-meta .hljs-string {
+    color: #a5d6ff;
+}
+
+.hljs:where(.dark, .dark *) .hljs-built_in,
+.hljs:where(.dark, .dark *) .hljs-symbol {
+    color: #ffa657;
+}
+
+.hljs:where(.dark, .dark *) .hljs-comment,
+.hljs:where(.dark, .dark *) .hljs-code,
+.hljs:where(.dark, .dark *) .hljs-formula {
+    color: #8b949e;
+}
+
+.hljs:where(.dark, .dark *) .hljs-name,
+.hljs:where(.dark, .dark *) .hljs-quote,
+.hljs:where(.dark, .dark *) .hljs-selector-tag,
+.hljs:where(.dark, .dark *) .hljs-selector-pseudo {
+    color: #7ee787;
+}
+
+.hljs:where(.dark, .dark *) .hljs-subst,
+.hljs:where(.dark, .dark *) .hljs-emphasis,
+.hljs:where(.dark, .dark *) .hljs-strong {
+    color: #e6edf3;
+}
+
+.hljs:where(.dark, .dark *) .hljs-section {
+    color: #1f6feb;
+    font-weight: bold;
+}
+
+.hljs:where(.dark, .dark *) .hljs-bullet {
+    color: #f2cc60;
+}
+
+.hljs:where(.dark, .dark *) .hljs-addition {
+    color: #aff5b4;
+    background-color: #033a16;
+}
+
+.hljs:where(.dark, .dark *) .hljs-deletion {
+    color: #ffdcd7;
+    background-color: #67060c;
 }
 
 .commenter-scrollbar,
