@@ -1,4 +1,7 @@
-@php use Illuminate\Support\Number; @endphp
+@php
+    use Illuminate\Support\Number;
+    use LakM\Commenter\Helpers;
+@endphp
 
 <div x-data="{ showReplyForm: false, showShareMenu: false, shareButtonPosition: {x: 0, y: 0} }">
     <div class="commenter-scrollbar flex w-full overflow-x-auto justify-between gap-x-4 dark:text-white!">
