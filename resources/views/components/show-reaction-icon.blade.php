@@ -5,7 +5,7 @@
     'isFilled'
 ])
 
-<span>
+<span @class(['commenter-fancy-reaction__icon' => Helpers::isFancyTheme()])>
     @if($isFilled)
         @if(Helpers::getReactionEmoji($type, true))
             {{Helpers::getReactionEmoji($type, true)}}
