@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
-use Illuminate\Foundation\Auth\User;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Str;
 use LakM\Commenter\Abstracts\AbstractQueries;
@@ -303,10 +302,6 @@ class Queries extends AbstractQueries
         $users = collect();
 
         foreach (M::userQuery()->where('name', 'like', "{$name}%")->limit($limit)->get() as $user) {
-            if (!$user instanceof CommenterContract) {
-                continue;
-            }
-
             $users->push(new UserData(
                 name: $user->name(),
                 photo: $user->photoUrl(),
