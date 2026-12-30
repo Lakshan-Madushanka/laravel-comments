@@ -72,16 +72,49 @@ document.addEventListener('alpine:init', () => {
             });
         },
     }));
+
+    Alpine.directive('highlight', (el, { expression }, { cleanup }) => {
+        const selector = expression?.trim() || 'div.ql-code-block';
+
+        const run = () => highlightSyntax(selector, el);
+
+        run();
+
+        const observer = new MutationObserver((mutations) => {
+            const hasUnhighlightedCode = mutations.some((mutation) =>
+                Array.from(mutation.addedNodes).some(
+                    (node) =>
+                        node.nodeType === Node.ELEMENT_NODE &&
+                        ((node.matches(selector) && !node.dataset.highlighted) ||
+                            node.querySelector(`${selector}:not([data-highlighted])`))
+                )
+            );
+
+            if (hasUnhighlightedCode) {
+                run();
+            }
+        });
+
+        observer.observe(el, { childList: true, subtree: true });
+
+        cleanup(() => {
+            observer.disconnect();
+        });
+    });
 });
 
-const highlightSyntax = (selector = 'div.ql-code-block') => {
-    document.querySelectorAll(selector).forEach(
-        (el) => {
-            el.removeAttribute('data-highlighted');
-            window.hljs.highlightElement(el);
-        },
-        { once: true }
-    );
+const highlightSyntax = (selector = 'div.ql-code-block', root = document) => {
+    if (!window.hljs) {
+        return;
+    }
+
+    root.querySelectorAll(selector).forEach((el) => {
+        if (el.dataset.highlighted) {
+            return;
+        }
+
+        window.hljs.highlightElement(el);
+    });
 };
 
 window.highlightSyntax = highlightSyntax;
