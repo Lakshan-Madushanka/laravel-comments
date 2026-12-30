@@ -1,48 +1,33 @@
 @php use LakM\Commenter\Helpers; @endphp
-
 <div
     x-ref="comment{{ $comment->getKey() }}"
     x-data="{ showReplyList: @js($showReplyList), replyCount: @js($comment->replies_count), isCollapsed: false }"
     x-effect="if (replyCount <= 0) isCollapsed = false"
     @class([
-        "flex gap-x-2 sm:gap-x-4 pb-2 text-(--commenter-secondary) bg-(--commenter-bg-secondary) dark:bg-black! dark:text-white!" => !Helpers::isFancyTheme(),
-        "border rounded-lg p-4" => Helpers::isModernTheme(),
-        "flex flex-col transition-all duration-200" => Helpers::isFancyTheme(),
-        "rounded-2xl p-1 bg-linear-to-br from-indigo-500/[0.08] to-purple-500/[0.04] border border-indigo-500/25 dark:from-indigo-500/[0.12] dark:to-purple-500/[0.05] dark:border-indigo-400/30" => Helpers::isFancyTheme() && $comment->is_pinned,
+        $theme->get('item.frame'),
+        $theme->get('item.frame.pinned') => $comment->is_pinned,
     ])
 >
-    @if(Helpers::isFancyTheme())
-        <div class="group/comment flex items-stretch gap-3 rounded-[14px] p-2.5 sm:p-3 hover:bg-slate-900/[0.025] dark:hover:bg-white/[0.03] transition-colors duration-200">
-            <div class="relative flex flex-col items-center shrink-0 w-[38px]">
-                <a href="{{ $profileUrl ?? $comment->ownerPhotoUrl($authMode) }}" target="_blank" class="block">
-                    <img
-                        class="rounded-full h-[38px] w-[38px] object-cover border-2 border-white dark:border-[#181f30] shadow-[0_3px_10px_rgba(0,0,0,0.18)]"
-                        src="{{ $comment->ownerPhotoUrl() }}"
-                        alt="{{ $comment->ownerName($authMode) }}"
-                    />
-                </a>
-                <div
-                    x-cloak
-                    x-show="showReplyList && !isCollapsed && replyCount > 0"
-                    class="w-0.5 flex-1 mt-1.5 -mb-3 rounded-full bg-slate-900/[0.12] dark:bg-slate-400/[0.18]"
-                ></div>
-            </div>
-    @else
-        <div
-            @class([
-                "basis-14",
-                'hidden' => Helpers::isModernTheme()
-            ])
-        >
-            <a href="{{ $profileUrl ?? $comment->ownerPhotoUrl($authMode) }}" target="_blank">
-                <img
-                    class="h-10 w-10 sm:h-12 sm:w-12 rounded-full border border-gray-200"
-                    src="{{ $comment->ownerPhotoUrl() }}"
-                    alt="{{ $comment->ownerName($authMode) }}"
-                />
-            </a>
-        </div>
+    @if($theme->has('item.thread.root'))
+        <div @class($theme->get('item.thread.root'))>
     @endif
+
+    <div @class([$theme->get('item.avatar.column'), $theme->get('item.avatar.column.legacy')])>
+        <a href="{{ $profileUrl ?? $comment->ownerPhotoUrl($authMode) }}" target="_blank" @class(['block' => $theme->has('item.avatar.column')])>
+            <img
+                @class($theme->get('item.avatar.image'))
+                src="{{ $comment->ownerPhotoUrl() }}"
+                alt="{{ $comment->ownerName($authMode) }}"
+            />
+        </a>
+        @if($theme->has('item.avatar.thread.line'))
+            <div
+                x-cloak
+                x-show="showReplyList && !isCollapsed && replyCount > 0"
+                @class($theme->get('item.avatar.thread.line'))
+            ></div>
+        @endif
+    </div>
 
     <div
         x-data="{ showUpdateForm: false }"
@@ -56,18 +41,9 @@
         <div
             x-show="!showUpdateForm"
             x-transition
-            @class([
-                "rounded border border-gray-200 dark:border-slate-700" => Helpers::isGithubTheme(),
-                "flex w-full gap-x-4" => Helpers::isModernTheme(),
-            ])
+            @class($theme->get('item.body.frame'))
         >
-            <div
-                @class([
-                    "hidden md:block md:w-[5%] lg:w-[4%] rounded-xl -ms-2",
-                    'hidden!' => !Helpers::isModernTheme(),
-                ])
-
-            >
+            <div @class($theme->get('item.score.column'))>
                 <div
                     class="h-full flex flex-col items-center justify-center dark:text-black"
                 >
@@ -83,26 +59,13 @@
                 </div>
             </div>
 
-            <div @class(["w-full md:w-[96%]" => Helpers::isModernTheme()])>
-                <div
-                    @class([
-                        "flex items-center justify-between p-1",
-                        "mb-2 border-b border-gray-100 bg-gray-100 dark:bg-slate-800 dark:border-slate-900" => Helpers::isGithubTheme()
-                    ])
-                >
-                    <div
-                        @class([
-                            "flex items-center gap-4" => Helpers::isModernTheme()
-                        ])
-                    >
-                        <div
-                            @class([
-                                "hidden" => !Helpers::isModernTheme()
-                            ])
-                        >
+            <div @class($theme->get('item.body.inner'))>
+                <div @class($theme->get('item.header'))>
+                    <div @class($theme->get('item.header.left'))>
+                        <div @class($theme->get('item.header.avatar'))>
                             <a href="{{ $profileUrl ?? $comment->ownerPhotoUrl($authMode) }}" target="_blank">
                                 <img
-                                    class="h-8 w-8 sm:h-10 sm:w-10 rounded-full border border-gray-200"
+                                    @class($theme->get('item.header.avatar.image'))
                                     src="{{ $comment->ownerPhotoUrl() }}"
                                     alt="{{ $comment->ownerName($authMode) }}"
                                 />
@@ -118,17 +81,11 @@
                                 {{ Str::limit($comment->ownerName($authMode), 25) }}
                             </span>
 
-                            <span @class([
-                                "inline-block h-2 w-px bg-black me-px" => !Helpers::isFancyTheme(),
-                                "hidden" => Helpers::isFancyTheme(),
-                            ])></span>
+                            <span @class($theme->get('item.meta.separator'))></span>
 
                             @if (config('commenter.date_format') === 'diff')
                                 <span
-                                    @class([
-                                        "text-xs" => !Helpers::isFancyTheme(),
-                                        "font-mono text-[0.72rem] text-slate-500 dark:text-slate-400 ms-1" => Helpers::isFancyTheme(),
-                                    ])
+                                    @class($theme->get('item.meta.time'))
                                     :title="moment(@js($comment->created_at)).format('YYYY/M/D H:mm')"
                                 >
                                     {{ $comment->created_at->diffForHumans() }}
@@ -136,41 +93,32 @@
                             @else
                                 <span
                                     x-text="moment(@js($comment->created_at)).format('YYYY/M/D H:mm')"
-                                    @class([
-                                        "text-xs" => !Helpers::isFancyTheme(),
-                                        "font-mono text-[0.72rem] text-slate-500 dark:text-slate-400 ms-1" => Helpers::isFancyTheme(),
-                                    ])
+                                    @class($theme->get('item.meta.time'))
                                 ></span>
                             @endif
 
-                            @if(Helpers::isFancyTheme() && $comment->is_pinned)
-                                <span class="inline-flex items-center gap-1 text-[0.68rem] font-semibold text-indigo-600 bg-indigo-600/10 dark:text-indigo-400 dark:bg-indigo-500/15 px-2 py-0.5 rounded-full ms-1.5" title="{{__('Pinned')}}">
+                            @if($theme->has('item.pinned.badge') && $comment->is_pinned)
+                                <span @class($theme->get('item.pinned.badge')) title="{{__('Pinned')}}">
                                     <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3H8a1 1 0 0 0-1 1v3.586l-2.707 2.707A1 1 0 0 0 5 12h6v8l1 2 1-2v-8h6a1 1 0 0 0 .707-1.707L17 7.586V4a1 1 0 0 0-1-1z"/></svg>
                                     {{ __('Pinned') }}
                                 </span>
                             @endif
 
                             @if ($comment->isEdited())
-                                <span @class([
-                                    "inline-block h-2 w-px bg-black mx-px" => !Helpers::isFancyTheme(),
-                                    "hidden" => Helpers::isFancyTheme(),
-                                ])></span>
-                                <span @class([
-                                    "text-xs" => !Helpers::isFancyTheme(),
-                                    "font-mono text-[0.72rem] text-slate-500 dark:text-slate-400 ms-1 italic" => Helpers::isFancyTheme(),
-                                ])>{{ __('Edited') }}</span>
+                                <span @class($theme->get('item.meta.edited.separator'))></span>
+                                <span @class($theme->get('item.meta.edited'))>{{ __('Edited') }}</span>
                             @endif
                         </div>
                     </div>
 
                     <div class="relative flex items-center justify-center gap-x-2">
-                        @if(Helpers::isFancyTheme())
+                        @if($theme->has('item.collapse.button'))
                             <button
                                 type="button"
                                 x-cloak
                                 x-show="replyCount > 0"
                                 @click="isCollapsed = !isCollapsed"
-                                class="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-[0.72rem] font-semibold text-slate-500 transition-all duration-150 hover:bg-slate-900/[0.05] hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-slate-50 md:opacity-0 md:group-hover/comment:opacity-100 md:focus-visible:opacity-100"
+                                @class($theme->get('item.collapse.button'))
                                 :class="isCollapsed && 'md:opacity-100'"
                                 :aria-expanded="(!isCollapsed).toString()"
                                 :aria-label="isCollapsed ? @js(__('Expand thread')) : @js(__('Collapse thread'))"
@@ -182,14 +130,14 @@
                             </button>
                         @endif
 
-                        @if(Helpers::isFancyTheme() && isset($comment->score))
+                        @if($theme->has('item.score.badge') && isset($comment->score))
                             <span
                                 title="{{ __('Score') }}"
                                 @class([
-                                    'inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[0.72rem] font-semibold tabular-nums border',
-                                    'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-400/30 dark:text-emerald-300' => $comment->score > 0,
-                                    'bg-rose-500/10 border-rose-500/25 text-rose-700 dark:bg-rose-500/15 dark:border-rose-400/30 dark:text-rose-300' => $comment->score < 0,
-                                    'bg-slate-900/[0.04] border-slate-900/[0.08] text-slate-600 dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-400' => $comment->score == 0,
+                                    $theme->get('item.score.badge'),
+                                    $theme->get('item.score.badge.positive') => $comment->score > 0,
+                                    $theme->get('item.score.badge.negative') => $comment->score < 0,
+                                    $theme->get('item.score.badge.neutral') => $comment->score == 0,
                                 ])
                             >
                                 @if($comment->score > 0)
@@ -206,8 +154,8 @@
 
                     @if ($canManipulate)
                         <div class="relative flex items-center justify-center gap-x-2">
-                            @if($comment->is_pinned && !Helpers::isFancyTheme())
-                                <span class="absolute top-[-45px] right-[-35px] font-bold text-sm"
+                            @if($comment->is_pinned && $theme->has('item.pinned.corner'))
+                                <span @class($theme->get('item.pinned.corner'))
                                       title="{{__('Pinned')}}">
                                     <x-commenter::icons.pinned
                                         height="40"
@@ -236,22 +184,13 @@
                                     x-show="showEditMenu"
                                     @click.outside="showEditMenu=false"
                                     x-transition
-                                    @class([
-                                        "absolute bottom-4 end-[0.8rem] z-10 min-w-32 space-y-1 p-1",
-                                        "rounded border bg-white dark:border-slate-900 dark:bg-slate-800 shadow-lg" => !Helpers::isFancyTheme(),
-                                        "rounded-xl bg-white border border-slate-900/[0.08] shadow-[0_14px_32px_-6px_rgba(15,23,42,0.15)] dark:bg-[#181f30] dark:border-white/[0.1] dark:shadow-[0_14px_32px_-6px_rgba(0,0,0,0.75)]" => Helpers::isFancyTheme(),
-                                    ])
+                                    @class($theme->get('item.menu'))
                                 >
                                     @if(Helpers::canPinMsg($model, $comment))
                                         <li
                                             click="showEditMenu=false"
                                             @action-cancelled="showEditMenu = false"
-                                            @class([
-                                                "hover:bg-(--commenter-hover)!" => !Helpers::isFancyTheme(),
-                                                "dark:hover:bg-slate-900!" => !Helpers::isFancyTheme(),
-                                                "hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06]" => Helpers::isFancyTheme(),
-                                                "flex items-center gap-x-2 rounded"
-                                            ])
+                                            @class($theme->get('item.menu.pin'))
                                         >
                                             <livewire:pin-message :commentable="$model" :msg="$comment" />
                                         </li>
@@ -260,15 +199,10 @@
                                     @if ($model->canEditComment($comment))
                                         <li
                                             @click="showUpdateForm = !showUpdateForm; showEditMenu=false"
-                                            @class([
-                                                "hover:bg-(--commenter-hover)!" => !Helpers::isFancyTheme(),
-                                                "dark:hover:bg-slate-900!" => !Helpers::isFancyTheme(),
-                                                "hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06]" => Helpers::isFancyTheme(),
-                                                "flex items-center gap-x-2 rounded p-2"
-                                            ])
+                                            @class($theme->get('item.menu.action'))
                                         >
                                             <x-commenter::pencil height="13" width="13"
-                                                                 strokeColor="{{ Helpers::isFancyTheme() ? 'currentColor' : 'var(--commenter-primary)' }}" />
+                                                                 strokeColor="{{ $theme->get('pencil.stroke') }}" />
 
                                             <x-commenter::action class="text-xs hover:no-underline! sm:text-sm">
                                                 {{ __('Edit') }}
@@ -281,12 +215,7 @@
                                             wire:click="delete({{ $comment }})"
                                             wire:confirm="{{ __('Are you sure you want to delete this comment?') }}"
                                             @click="showEditMenu=false"
-                                            @class([
-                                                "hover:bg-(--commenter-hover)!" => !Helpers::isFancyTheme(),
-                                                "dark:hover:bg-slate-900!" => !Helpers::isFancyTheme(),
-                                                "hover:bg-rose-500/[0.08] dark:hover:bg-rose-500/[0.12]" => Helpers::isFancyTheme(),
-                                                "flex items-center gap-x-2 rounded p-2"
-                                            ])
+                                            @class($theme->get('item.menu.delete'))
                                         >
                                             <x-commenter::trash height="13" width="13" strokeColor="red" />
                                             <x-commenter::action
@@ -305,13 +234,13 @@
                     </div>
                 </div>
 
-                @if(Helpers::isFancyTheme())
+                @if($theme->has('item.collapse.expand.button'))
                     <button
                         type="button"
                         x-cloak
                         x-show="isCollapsed"
                         @click="isCollapsed = false; if (!showReplyList) { showReplyList = true; $dispatch('show-replies.' + @js($comment->getKey())); }"
-                        class="mb-2 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-indigo-600/10 px-2.5 py-1.5 text-[0.76rem] font-semibold text-indigo-600 transition-colors hover:bg-indigo-600/15 dark:bg-indigo-500/15 dark:text-indigo-400 dark:hover:bg-indigo-500/25"
+                        @class($theme->get('item.collapse.expand.button'))
                     >
                         <x-commenter::icons.chevron-down class="size-3.5 -rotate-90" />
                         <span x-text="@js(__('Expand thread')) + ' (' + replyCount + ' ' + (replyCount === 1 ? @js(__('reply')) : @js(__('replies'))) + ')'"></span>
@@ -335,22 +264,18 @@
                          }, 2000);
                     }
                 }"
-                    @class([
-                        "p-1" => !Helpers::isFancyTheme(),
-                        "commenter-prose" => Helpers::isFancyTheme(),
-                    ])
+                    @class($theme->get('item.text'))
                 >
                     {!! $comment->text !!}
                 </div>
 
-                @if(!Helpers::isFancyTheme())
-                    <div
-                        class="flex bg-gray-200 my-4 justify-center items-center h-px max-w-[10%] mx-auto bg-linear-to-r from-transparent via-gray-100 to-transparent">
+                @if($theme->has('item.divider'))
+                    <div @class($theme->get('item.divider'))>
                     </div>
                 @endif
 
                 <!--Reaction manager -->
-                <div x-show="!showUpdateForm && !isCollapsed" @class(['px-2' => Helpers::isGithubTheme()])>
+                <div x-show="!showUpdateForm && !isCollapsed" @class($theme->get('item.reactions.wrapper'))>
                     <livewire:reaction-manager
                         :key="'reaction-manager-' . $comment->id"
                         :message="$comment"
@@ -391,39 +316,30 @@
                         >
                             <x-commenter::link
                                 type="popup"
-                                @class([
-                                    "mx-2 dark:text-white! inline-flex text-xs items-center transition dark:bg-slate-900! dark:hover:bg-slate-800! *:pe-1" => !Helpers::isFancyTheme(),
-                                    "mx-0! px-2 py-1" => Helpers::isDefaultTheme() || Helpers::isModernTheme(),
-                                    "bg-(--commenter-bg-primary) hover:bg-(--commenter-hover)!" => Helpers::isModernTheme(),
-                                    "rounded-[1000px]! hover:rounded-[1000px] gap-x-2" => Helpers::isModernTheme(),
-                                    "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/[0.04] border border-slate-900/[0.08] text-slate-600 hover:bg-slate-900/[0.07] hover:text-slate-900 dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:bg-white/[0.07] dark:hover:text-slate-50 text-xs font-semibold transition-colors" => Helpers::isFancyTheme(),
-                                ])
+                                @class($theme->get('item.replies.link'))
                             >
-                                @if(!Helpers::isModernTheme())
-                                    <span x-show="!showReplyList">
-                                        <x-commenter::icons.chevron-down class="{{ Helpers::isFancyTheme() ? 'size-3.5' : '' }}" />
+                                @if($theme->has('item.replies.chevrons'))
+                                    <span x-show="!showReplyList" @class($theme->get('item.replies.chevrons'))>
+                                        <x-commenter::icons.chevron-down @class($theme->get('item.replies.chevron')) />
                                     </span>
-                                    <span x-show="showReplyList">
-                                        <x-commenter::icons.chevron-up class="{{ Helpers::isFancyTheme() ? 'size-3.5' : '' }}" />
+                                    <span x-show="showReplyList" @class($theme->get('item.replies.chevrons'))>
+                                        <x-commenter::icons.chevron-up @class($theme->get('item.replies.chevron')) />
                                     </span>
                                 @endif
 
                                 <span
                                     x-text="replyCount"
-                                    @class([
-                                        "inline-block text-center",
-                                        "border text-xs py-1! px-2! rounded-full bg-white dark:bg-slate-800" => Helpers::isModernTheme(),
-                                    ])
+                                    @class($theme->get('item.replies.count'))
                                 >
 
                                 </span>
                                 <span>{{ __('Replies') }}</span>
 
-                                @if(Helpers::isModernTheme())
-                                    <span x-show="!showReplyList">
+                                @if($theme->has('item.replies.list.icons'))
+                                    <span x-show="!showReplyList" @class($theme->get('item.replies.list.icons'))>
                                         <x-commenter::icons.list-down />
                                     </span>
-                                    <span x-show="showReplyList">
+                                    <span x-show="showReplyList" @class($theme->get('item.replies.list.icons'))>
                                         <x-commenter::icons.list-up />
                                     </span>
                                 @endif
@@ -441,20 +357,17 @@
             </div>
         @endif
 
-        @if(!Helpers::isFancyTheme())
+        @if($theme->has('item.replyList.wrapper'))
             <!-- Reply List -->
             <div
                 x-show="showReplyList"
                 x-transtion
-                @class([
-                    "mt-4",
-                    "-ms-10" => !Helpers::isModernTheme(),
-                    "ms-2 md:ms-8" => Helpers::isModernTheme()
-                ])
+                @class($theme->get('item.replyList.wrapper'))
             >
-                <div
-                    class="flex bg-gray-200 mb-6 justify-center items-center h-px max-w-full mx-auto bg-linear-to-r from-transparent via-gray-100 to-transparent">
-                </div>
+                @if($theme->has('item.replyList.divider'))
+                    <div @class($theme->get('item.replyList.divider'))>
+                    </div>
+                @endif
 
                 <livewire:replies.list-view
                     :key="'reply-list-'. $comment->id"
@@ -466,7 +379,7 @@
         @endif
     </div>
 
-    @if(Helpers::isFancyTheme())
+    @if($theme->has('item.thread.root'))
         </div>
 
         <!-- Curved Nested Reply Tree -->

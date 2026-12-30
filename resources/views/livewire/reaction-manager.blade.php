@@ -1,17 +1,11 @@
-@php use Illuminate\Support\Number;
-     use LakM\Commenter\Helpers;
+@php
+    use Illuminate\Support\Number;
+    use LakM\Commenter\Helpers;
 @endphp
 
 <div x-data="{ showReplyForm: false, showShareMenu: false, shareButtonPosition: {x: 0, y: 0} }">
     <div class="commenter-scrollbar flex w-full overflow-x-auto justify-between gap-x-4 dark:text-white!">
-        <div
-            @class([
-                "flex items-center gap-x-1 rounded-sm p-1 sm:gap-x-2" => !Helpers::isFancyTheme(),
-                "border border-gray-200 bg-white dark:bg-slate-800 dark:border-slate-700" => Helpers::isGithubTheme(),
-                "border-none bg-transparent dark:bg-slate-800 dark:border-slate-700 rounded-lg" =>  Helpers::isModernTheme(),
-                "flex flex-wrap items-center gap-1.5" => Helpers::isFancyTheme(),
-            ])
-        >
+        <div @class($theme->get('reactions.group.left'))>
             @foreach ($lReactions as $key => $value)
                 @if ($key === "like")
                     <div
@@ -41,19 +35,9 @@
                                 $dispatch('message-liked', {id: @js($message->getKey())});
                             }
                         "
-                        @class([
-                           "cursor-pointer rounded-sm px-1" => !Helpers::isFancyTheme(),
-                           "hover:bg-(--commenter-hover)!" => !Helpers::isFancyTheme(),
-                           "bg-(--commenter-bg-primary)" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
-                           "border dark:border-slate-700 dark:hover:bg-slate-900!" => Helpers::isDefaultTheme(),
-                           "dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme(),
-                           "rounded-[1000px]! py-[2px]! px-[8px]! rounded-lg dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isModernTheme(),
-                           "inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs font-semibold border transition-all duration-200 hover:-translate-y-px cursor-pointer bg-slate-900/[0.04] border-slate-900/[0.08] text-slate-700 hover:border-slate-900/[0.16] dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:border-white/[0.16]" => Helpers::isFancyTheme(),
-                       ])
-                        @if(Helpers::isFancyTheme())
-                            :class="isLiked
-                                ? '!bg-indigo-600/10 !border-indigo-600/35 !text-slate-900 dark:!bg-indigo-500/20 dark:!border-indigo-400/45 dark:!text-slate-50'
-                                : ''"
+                        @class($theme->get('reactions.reaction'))
+                        @if($theme->has('reactions.active'))
+                            :class="isLiked ? @js($theme->get('reactions.active')) : ''"
                         @endif
                     >
                         <div
@@ -77,10 +61,7 @@
                                 <x-commenter::show-reaction-icon :type="$key" :isFilled="true"/>
                             </div>
                             <div class="ps-1 sm:ps-2">
-                                <span @class([
-                                    'text-sm' => !Helpers::isFancyTheme(),
-                                    'font-mono text-[0.72rem] font-semibold tabular-nums' => Helpers::isFancyTheme(),
-                                ])>{{ Number::abbreviate($reactions["like"]["count"]) }}</span>
+                                <span @class($theme->get('reactions.count'))>{{ Number::abbreviate($reactions["like"]["count"]) }}</span>
                             </div>
                         </div>
 
@@ -123,19 +104,9 @@
                                 $dispatch('message-disliked', {id: @js($message->getKey())});
                             }
                         "
-                        @class([
-                            "cursor-pointer rounded-sm px-1" => !Helpers::isFancyTheme(),
-                            "hover:bg-(--commenter-hover)!" => !Helpers::isFancyTheme(),
-                            "bg-(--commenter-bg-primary)" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
-                            "border dark:border-slate-700 dark:hover:bg-slate-900!" => Helpers::isDefaultTheme(),
-                            "dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme(),
-                            "rounded-[1000px]! py-[2px]! px-[8px]! rounded-lg dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isModernTheme(),
-                            "inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs font-semibold border transition-all duration-200 hover:-translate-y-px cursor-pointer bg-slate-900/[0.04] border-slate-900/[0.08] text-slate-700 hover:border-slate-900/[0.16] dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:border-white/[0.16]" => Helpers::isFancyTheme(),
-                        ])
-                        @if(Helpers::isFancyTheme())
-                            :class="isDisliked
-                                ? '!bg-indigo-600/10 !border-indigo-600/35 !text-slate-900 dark:!bg-indigo-500/20 dark:!border-indigo-400/45 dark:!text-slate-50'
-                                : ''"
+                        @class($theme->get('reactions.reaction'))
+                        @if($theme->has('reactions.active'))
+                            :class="isDisliked ? @js($theme->get('reactions.active')) : ''"
                         @endif
                     >
                         <div
@@ -160,10 +131,7 @@
                             </div>
 
                             <div class="ps-1 sm:ps-2">
-                                <span @class([
-                                    'text-sm' => !Helpers::isFancyTheme(),
-                                    'font-mono text-[0.72rem] font-semibold tabular-nums' => Helpers::isFancyTheme(),
-                                ])>{{ Number::abbreviate($reactions["dislike"]["count"]) }}</span>
+                                <span @class($theme->get('reactions.count'))>{{ Number::abbreviate($reactions["dislike"]["count"]) }}</span>
                             </div>
                         </div>
                         <x-commenter::show-reacted-users
@@ -227,22 +195,13 @@
                             setTimeout(() => {showReplyForm = !showReplyForm}, 2000)
                         }
                      "
-                    @class([
-                        "px-1 rounded-sm dark:bg-slate-700! dark:border-slate-700" => !Helpers::isFancyTheme(),
-                        "rounded-[1000px]! py-[7px]! px-[8px]!" =>  Helpers::isModernTheme(),
-                        "bg-(--commenter-bg-primary) hover:bg-(--commenter-hover)! dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
-                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-900/[0.05] dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-white/[0.06] cursor-pointer transition-colors" => Helpers::isFancyTheme(),
-                    ])
+                    @class($theme->get('reactions.reply.button'))
                 >
                     <x-commenter::link
-                        @class([
-                            "align-text-bottom text-xs",
-                            "hover:border-b!" => Helpers::isDefaultTheme(),
-                            "flex! gap-1.5 justify-center items-center" => Helpers::isModernTheme() || Helpers::isFancyTheme(),
-                        ])
+                        @class($theme->get('reactions.reply.link'))
                         type="popup"
                     >
-                        @if(Helpers::isModernTheme() || Helpers::isFancyTheme())
+                        @if($theme->has('reactions.reply.icon'))
                             <x-commenter::icons.reply/>
                         @endif
                         <span>{{__('Reply')}}</span>
@@ -259,23 +218,14 @@
                         showShareMenu = !showShareMenu;
                     "
                     @click.outside="showShareMenu = false"
-                    @class([
-                        "px-1 rounded-sm dark:bg-slate-800! dark:border-slate-700 gap-2" => !Helpers::isFancyTheme(),
-                        "rounded-[1000px]! py-[7px]! px-[8px]!" =>  Helpers::isModernTheme(),
-                        "bg-(--commenter-bg-primary) hover:bg-(--commenter-hover)! dark:bg-slate-900! dark:hover:bg-slate-600!" => Helpers::isGithubTheme() || Helpers::isModernTheme(),
-                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-900/[0.05] dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-white/[0.06] cursor-pointer transition-colors" => Helpers::isFancyTheme(),
-                    ])
+                    @class($theme->get('reactions.share.button'))
                 >
                     <div>
                         <x-commenter::link
-                            @class([
-                                "align-text-bottom text-xs",
-                                "hover:border-b!" => Helpers::isDefaultTheme(),
-                                "flex! gap-1.5 justify-center items-center" => Helpers::isModernTheme() || Helpers::isFancyTheme(),
-                            ])
+                            @class($theme->get('reactions.share.link'))
                             type="popup"
                         >
-                            @if(Helpers::isModernTheme() || Helpers::isFancyTheme())
+                            @if($theme->has('reactions.share.icon'))
                                 <x-commenter::icons.share/>
                             @endif
                             <span>{{__('Share')}}</span>
@@ -312,14 +262,7 @@
             @endif
         </div>
 
-        <div
-            @class([
-                  "flex items-center gap-x-1 rounded-sm p-1 sm:gap-x-2" => !Helpers::isFancyTheme(),
-                  "border border-gray-200 bg-white dark:bg-slate-800! dark:border-slate-700" => Helpers::isGithubTheme(),
-                  "rounded-lg bg-transparent dark:bg-slate-800! dark:border-slate-700" =>  Helpers::isModernTheme(),
-                  "flex flex-wrap items-center gap-1.5" => Helpers::isFancyTheme(),
-                ])
-        >
+        <div @class($theme->get('reactions.group.right'))>
             @foreach ($rReactions as $key => $value)
                 <x-commenter::show-reaction
                     :$message
