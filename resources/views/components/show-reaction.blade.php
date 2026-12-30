@@ -1,4 +1,7 @@
-@php use Illuminate\Support\Number; @endphp
+@php
+    use Illuminate\Support\Number;
+    use LakM\Commenter\Helpers;
+@endphp
 @props([
     "key",
     "reactions",
@@ -15,11 +18,13 @@
         showUsers: false,
     }"
     @mouseleave="showUsers=false"
-    @class(
+    data-reaction="{{ $key }}"
+    @class([
         $theme->has('reaction.show.active')
             ? ($reactions[$key]["reacted"] ? $theme->get('reaction.show.active') : $theme->get('reaction.show.inactive'))
-            : $theme->get('reaction.show')
-    )
+            : $theme->get('reaction.show'),
+        'is-zero' => Helpers::isFancyTheme() && $reactions[$key]["count"] <= 0,
+    ])
     @if($theme->has('reactions.active') || $theme->has('reactions.inactive'))
         :class="isReacted
             ? @js($theme->get('reactions.active'))
@@ -54,7 +59,11 @@
                 @endif
                 showUsers=false
                 "
-        class="min-w-[2.2rem] flex cursor-pointer justify-between items-center gap-x-1"
+        @class([
+            'flex cursor-pointer items-center',
+            'min-w-[2.2rem] justify-between gap-x-1' => ! Helpers::isFancyTheme(),
+            'gap-1.5' => Helpers::isFancyTheme(),
+        ])
         wire:loading.class="cursor-not-allowed"
         wire:target="lastReactedUser"
         title="{{ $key }}"

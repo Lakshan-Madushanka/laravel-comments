@@ -4,7 +4,7 @@
 @endphp
 
 <div x-data="{ showReplyForm: false, showShareMenu: false, shareButtonPosition: {x: 0, y: 0} }">
-    <div class="commenter-scrollbar flex w-full overflow-x-auto justify-between gap-x-4 dark:text-white!">
+    <div @class($theme->has('reactions.bar') ? $theme->get('reactions.bar') : 'commenter-scrollbar flex w-full overflow-x-auto justify-between gap-x-4 dark:text-white!')>
         <div @class($theme->get('reactions.group.left'))>
             @foreach ($lReactions as $key => $value)
                 @if ($key === "like")
@@ -35,7 +35,11 @@
                                 $dispatch('message-liked', {id: @js($message->getKey())});
                             }
                         "
-                        @class($theme->get('reactions.reaction'))
+                        data-reaction="{{ $key }}"
+                        @class([
+                            $theme->get('reactions.reaction'),
+                            'is-zero' => Helpers::isFancyTheme() && $reactions[$key]['count'] <= 0,
+                        ])
                         @if($theme->has('reactions.active'))
                             :class="isLiked ? @js($theme->get('reactions.active')) : ''"
                         @endif
@@ -51,7 +55,11 @@
                                         }
                                     "
                             @endif
-                            class="min-w-[2.2rem] flex cursor-pointer items-center justify-between"
+                            @class([
+                                'flex cursor-pointer items-center',
+                                'min-w-[2.2rem] justify-between' => ! Helpers::isFancyTheme(),
+                                'gap-1.5' => Helpers::isFancyTheme(),
+                            ])
                             title="like"
                         >
                             <div x-show="!isLiked">
@@ -60,7 +68,7 @@
                             <div x-show="isLiked">
                                 <x-commenter::show-reaction-icon :type="$key" :isFilled="true"/>
                             </div>
-                            <div class="ps-1 sm:ps-2">
+                            <div @class(['ps-1 sm:ps-2' => ! Helpers::isFancyTheme()])>
                                 <span @class($theme->get('reactions.count'))>{{ Number::abbreviate($reactions["like"]["count"]) }}</span>
                             </div>
                         </div>
@@ -104,7 +112,11 @@
                                 $dispatch('message-disliked', {id: @js($message->getKey())});
                             }
                         "
-                        @class($theme->get('reactions.reaction'))
+                        data-reaction="{{ $key }}"
+                        @class([
+                            $theme->get('reactions.reaction'),
+                            'is-zero' => Helpers::isFancyTheme() && $reactions[$key]['count'] <= 0,
+                        ])
                         @if($theme->has('reactions.active'))
                             :class="isDisliked ? @js($theme->get('reactions.active')) : ''"
                         @endif
@@ -120,7 +132,11 @@
                                      }
                                      "
                             @endif
-                            class="min-w-[2.2rem] flex cursor-pointer justify-between items-center"
+                            @class([
+                                'flex cursor-pointer items-center',
+                                'min-w-[2.2rem] justify-between' => ! Helpers::isFancyTheme(),
+                                'gap-1.5' => Helpers::isFancyTheme(),
+                            ])
                             title="dislike"
                         >
                             <div x-show="!isDisliked">
@@ -130,7 +146,7 @@
                                 <x-commenter::show-reaction-icon :type="$key" :isFilled="true"/>
                             </div>
 
-                            <div class="ps-1 sm:ps-2">
+                            <div @class(['ps-1 sm:ps-2' => ! Helpers::isFancyTheme()])>
                                 <span @class($theme->get('reactions.count'))>{{ Number::abbreviate($reactions["dislike"]["count"]) }}</span>
                             </div>
                         </div>
@@ -167,6 +183,14 @@
                     />
                 @endif
             @endforeach
+
+            @if ($theme->has('reactions.divider') && ($enableReply || $shouldEnableShareButton))
+                <span aria-hidden="true" @class($theme->get('reactions.divider'))></span>
+            @endif
+
+            @if ($theme->has('reactions.actions'))
+                <div @class($theme->get('reactions.actions'))>
+            @endif
 
             @if ($enableReply)
                 <div
@@ -258,6 +282,10 @@
                     >
                             Link Copied!
                         </span>
+                </div>
+            @endif
+
+            @if ($theme->has('reactions.actions'))
                 </div>
             @endif
         </div>
