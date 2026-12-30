@@ -4,7 +4,7 @@
 @endphp
 
 <div x-data="{ showReplyForm: false, showShareMenu: false, shareButtonPosition: {x: 0, y: 0} }">
-    <div @class($theme->has('reactions.bar') ? $theme->get('reactions.bar') : 'commenter-scrollbar flex w-full overflow-x-auto justify-between gap-x-4 dark:text-white!')>
+    <div @class($theme->has('reactions.bar') ? $theme->get('reactions.bar') : 'commenter-scrollbar flex w-full overflow-x-auto sm:overflow-visible justify-between gap-x-4 dark:text-white!')>
         <div @class($theme->get('reactions.group.left'))>
             @foreach ($lReactions as $key => $value)
                 @if ($key === "like")
@@ -37,6 +37,7 @@
                         "
                         data-reaction="{{ $key }}"
                         @class([
+                            'relative',
                             $theme->get('reactions.reaction'),
                             'is-zero' => Helpers::isFancyTheme() && $reactions[$key]['count'] <= 0,
                         ])
@@ -80,8 +81,6 @@
                             :$key
                             :$message
                             :$authMode
-                            class="bottom-[-3.4rem] -start-8"
-                            wrapperClass="start-1 bottom-[-2.2rem]"
                         />
                     </div>
                 @elseif ($key === "dislike")
@@ -114,6 +113,7 @@
                         "
                         data-reaction="{{ $key }}"
                         @class([
+                            'relative',
                             $theme->get('reactions.reaction'),
                             'is-zero' => Helpers::isFancyTheme() && $reactions[$key]['count'] <= 0,
                         ])
@@ -157,8 +157,6 @@
                             :$key
                             :$message
                             :$authMode
-                            class="bottom-[-3.4rem] -start-8"
-                            wrapperClass="start-1 bottom-[-2.2rem]"
                         />
                     </div>
                 @else
@@ -170,16 +168,6 @@
                         :$authMode
                         :$loginRequired
                         :$secureGuestModeAllowed
-                    />
-                    <x-commenter::show-reacted-users
-                        @mouseleave="showUsers=false"
-                        :$lastReactedUserName
-                        :$reactions
-                        :$key
-                        :$message
-                        :$authMode
-                        class="bottom-[-3.4rem] -start-8"
-                        wrapperClass="start-1 bottom-[-2.2rem]"
                     />
                 @endif
             @endforeach
@@ -300,6 +288,7 @@
                     :$authMode
                     :$loginRequired
                     :$secureGuestModeAllowed
+                    align="end"
                 />
             @endforeach
         </div>

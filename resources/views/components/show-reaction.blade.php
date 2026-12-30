@@ -10,6 +10,7 @@
     "authMode",
     "loginRequired",
     "secureGuestModeAllowed",
+    "align" => "start",
 ])
 
 <div
@@ -20,6 +21,7 @@
     @mouseleave="showUsers=false"
     data-reaction="{{ $key }}"
     @class([
+        'relative',
         $theme->has('reaction.show.active')
             ? ($reactions[$key]["reacted"] ? $theme->get('reaction.show.active') : $theme->get('reaction.show.inactive'))
             : $theme->get('reaction.show'),
@@ -83,7 +85,6 @@
         :$key
         :$message
         :$authMode
-        class="bottom-[-4.8rem]! -start-8"
-        wrapperClass="start-[-0.8rem] -bottom-12"
+        :$align
     />
 </div>
