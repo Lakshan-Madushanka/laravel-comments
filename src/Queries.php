@@ -74,7 +74,7 @@ class Queries extends AbstractQueries
             ->repliesCount()
             ->checkApproval($relatedModel)
             ->when(
-                Helpers::isModernTheme() && $query->getModel() instanceof $commentClass,
+                $query->getModel() instanceof $commentClass,
                 // @phpstan-ignore-next-line
                 fn (Builder $query) => $query->addScore()
             )

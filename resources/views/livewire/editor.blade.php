@@ -1,10 +1,5 @@
-@php use LakM\Commenter\Helpers; @endphp
-
 <div>
-    <div wire:ignore @class([
-        'relative dark:text-white dark:bg-black' => !Helpers::isFancyTheme(),
-        'commenter-editor' => Helpers::isFancyTheme(),
-    ])>
+    <div wire:ignore @class($theme->get('editor.frame'))>
         <div @click.stop id="{{ $editorId }}" class="min-h-32 rounded-sm rounded-t-none pointer-events"></div>
         <div id="{{ $toolbarId }}" class="w-full"></div>
 
