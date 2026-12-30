@@ -323,10 +323,8 @@ class Queries extends AbstractQueries
                 /**
                  * @param User&CommenterContract $user
                  * @return UserData
-                 * @phpstan-ignore-next-line
                  */
-                function (User $user) {
-                    // @phpstan-ignore-next-line
+                function (User&CommenterContract $user) {
                     return new UserData(
                         name: $user->name(),
                         photo: $user->photoUrl(),
