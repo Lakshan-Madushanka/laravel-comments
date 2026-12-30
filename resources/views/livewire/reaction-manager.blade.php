@@ -3,7 +3,7 @@
     use LakM\Commenter\Helpers;
 @endphp
 
-<div x-data="{ showReplyForm: false, showShareMenu: false, shareButtonPosition: {x: 0, y: 0} }">
+<div x-data="{ showReplyForm: false, showShareMenu: false }">
     <div @class($theme->has('reactions.bar') ? $theme->get('reactions.bar') : 'commenter-scrollbar flex w-full overflow-x-auto sm:overflow-visible justify-between gap-x-4 dark:text-white!')>
         <div @class($theme->get('reactions.group.left'))>
             @foreach ($lReactions as $key => $value)
@@ -223,53 +223,84 @@
 
             @if($shouldEnableShareButton)
                 <div
-                    @click="
-                        const rect = $el.getBoundingClientRect();
-                        shareButtonPosition.y = rect.top + window.scrollY
-                        shareButtonPosition.x = rect.left + window.scrollX
-                        showShareMenu = !showShareMenu;
-                    "
-                    @click.outside="showShareMenu = false"
-                    @class($theme->get('reactions.share.button'))
-                >
-                    <div>
-                        <x-commenter::link
-                            @class($theme->get('reactions.share.link'))
-                            type="popup"
-                        >
-                            @if($theme->has('reactions.share.icon'))
-                                <x-commenter::icons.share/>
-                            @endif
-                            <span>{{__('Share')}}</span>
-
-                        </x-commenter::link>
-                    </div>
-                </div>
-
-                <div
-                    x-cloak
+                    class="relative"
                     x-data="copyToClipboard"
-                    class="absolute z-[200]"
-                    :style="{left: shareButtonPosition.x + 20 + 'px', top: shareButtonPosition.y - 50 + 'px'}"
+                    @click.outside="showShareMenu = false"
                 >
-                    <div x-show="showShareMenu">
-                        <x-commenter::input.dropdown x-show="showShareMenu">
-                            <div @click="
-                                const url = new URL(window.location.href);
-                                url.searchParams.append('message_type', 'single');
-                                url.searchParams.append('message_id', '@js($message->getKey())');
-                                copy(url.href);
-                            ">
-                                <x-commenter::input.dropdown-item name="Copy Link" icon="link"/>
-                            </div>
-                        </x-commenter::input.dropdown>
-                    </div>
-                    <span
-                        x-show="isCopied"
-                        class="text-nowrap"
+                    <div
+                        @click="showShareMenu = !showShareMenu"
+                        @class($theme->get('reactions.share.button'))
                     >
-                            Link Copied!
+                        <div>
+                            <x-commenter::link
+                                @class($theme->get('reactions.share.link'))
+                                type="popup"
+                            >
+                                @if($theme->has('reactions.share.icon'))
+                                    <x-commenter::icons.share/>
+                                @endif
+                                <span>{{__('Share')}}</span>
+                            </x-commenter::link>
+                        </div>
+                    </div>
+
+                    <div
+                        x-cloak
+                        x-show="showShareMenu"
+                        x-transition:enter="transition ease-out duration-150"
+                        x-transition:enter-start="opacity-0 translate-y-1 scale-95"
+                        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                        x-transition:leave="transition ease-in duration-100"
+                        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                        x-transition:leave-end="opacity-0 translate-y-1 scale-95"
+                        role="menu"
+                        aria-orientation="vertical"
+                        class="absolute bottom-full start-0 z-[200] mb-2 origin-bottom-left"
+                    >
+                        <div class="relative min-w-[10.5rem] rounded-xl border border-slate-900/[0.08] bg-white p-1 shadow-[0_12px_28px_-6px_rgba(15,23,42,0.16)] dark:border-white/[0.1] dark:bg-[#181f30] dark:shadow-[0_14px_32px_-6px_rgba(0,0,0,0.75)]">
+                            <button
+                                type="button"
+                                role="menuitem"
+                                @click="
+                                    const url = new URL(window.location.href);
+                                    url.searchParams.set('message_type', 'single');
+                                    url.searchParams.set('message_id', @js($message->getKey()));
+                                    copy(url.href);
+                                    showShareMenu = false;
+                                "
+                                class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-900/[0.05] hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 dark:text-slate-200 dark:hover:bg-white/[0.07] dark:hover:text-white"
+                            >
+                                <x-commenter::icons.link class="size-3.5 shrink-0 text-slate-500 dark:text-slate-400"/>
+                                <span class="whitespace-nowrap">{{ __('Copy link') }}</span>
+                            </button>
+
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -bottom-[5px] start-4 size-2.5 rotate-45 border-b border-e border-slate-900/[0.08] bg-white dark:border-white/[0.1] dark:bg-[#181f30]"
+                            ></span>
+                        </div>
+                    </div>
+
+                    <div
+                        x-cloak
+                        x-show="isCopied"
+                        x-transition:enter="transition ease-out duration-150"
+                        x-transition:enter-start="opacity-0 translate-y-1 scale-95"
+                        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                        x-transition:leave="transition ease-in duration-150"
+                        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                        x-transition:leave-end="opacity-0 translate-y-1 scale-95"
+                        role="status"
+                        aria-live="polite"
+                        class="pointer-events-none absolute bottom-full start-0 z-[200] mb-2 origin-bottom-left"
+                    >
+                        <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-500/25 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 shadow-[0_8px_20px_-6px_rgba(16,185,129,0.28)] dark:border-emerald-400/25 dark:bg-emerald-950/90 dark:text-emerald-300 dark:shadow-[0_10px_24px_-6px_rgba(0,0,0,0.6)]">
+                            <svg class="size-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/>
+                            </svg>
+                            {{ __('Link copied') }}
                         </span>
+                    </div>
                 </div>
             @endif
 
