@@ -76,26 +76,27 @@ document.addEventListener('alpine:init', () => {
     Alpine.directive('highlight', (el, { expression }, { cleanup }) => {
         const selector = expression?.trim() || 'div.ql-code-block';
 
-        const run = () => highlightSyntax(selector, el);
+        let observer;
 
-        run();
+        const run = () => {
+            highlightSyntax(selector, el);
+            observer?.takeRecords();
+        };
 
-        const observer = new MutationObserver((mutations) => {
-            const hasUnhighlightedCode = mutations.some((mutation) =>
-                Array.from(mutation.addedNodes).some(
-                    (node) =>
-                        node.nodeType === Node.ELEMENT_NODE &&
-                        ((node.matches(selector) && !node.dataset.highlighted) ||
-                            node.querySelector(`${selector}:not([data-highlighted])`))
-                )
-            );
-
-            if (hasUnhighlightedCode) {
+        observer = new MutationObserver(() => {
+            if (el.querySelector(`${selector}:not([data-highlighted])`)) {
                 run();
             }
         });
 
-        observer.observe(el, { childList: true, subtree: true });
+        run();
+
+        observer.observe(el, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['data-highlighted'],
+        });
 
         cleanup(() => {
             observer.disconnect();
