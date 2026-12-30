@@ -1,12 +1,7 @@
-@php use LakM\Commenter\Helpers; @endphp
 @props(['route' => '#', 'type' => 'navigate'])
 
 @php
-    $class= "";
-
-    if (!Helpers::isModernTheme() && !Helpers::isFancyTheme()) {
-        $class = "hover:border-b";
-    }
+    $class = $theme->get('link.class');
 @endphp
 
 @if ($type === 'navigate')

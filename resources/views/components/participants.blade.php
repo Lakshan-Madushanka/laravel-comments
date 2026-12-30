@@ -4,8 +4,6 @@
 ])
 
 @php
-    use LakM\Commenter\Helpers;
-
     $participants = collect($users)->filter()->values();
     $max = max(1, (int) $max);
     $visible = $participants->take($max);
@@ -24,11 +22,11 @@
         : ($participant->profileUrl ?? null);
 @endphp
 
-@if (Helpers::isFancyTheme() && $participants->isNotEmpty())
+@if ($theme->get('participants.root') && $participants->isNotEmpty())
     <div
         x-data="{ open: false }"
         @keydown.escape.window="if (open) { open = false; $refs.trigger?.focus(); }"
-        {{ $attributes->class('relative inline-flex shrink-0') }}
+        {{ $attributes->class($theme->get('participants.root')) }}
     >
         <button
             type="button"

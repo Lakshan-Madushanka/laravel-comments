@@ -2,7 +2,7 @@
 
 namespace LakM\Commenter\Listeners;
 
-use LakM\Commenter\Helpers;
+use LakM\Commenter\Themes\Theme;
 use Livewire\Component;
 use Livewire\Livewire;
 
@@ -10,7 +10,7 @@ class RefreshParticipants
 {
     public function handle(): void
     {
-        if (!Helpers::isFancyTheme()) {
+        if (!Theme::current()->has('participants.root')) {
             return;
         }
 
