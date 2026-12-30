@@ -128,7 +128,7 @@ return [
     'reply.item.replyList.divider' => '',
     'reactions.group.left' => 'flex flex-wrap items-center gap-1.5',
     'reactions.group.right' => 'flex flex-wrap items-center gap-1.5',
-    'reactions.reaction' => 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs font-semibold border transition-all duration-200 hover:-translate-y-px cursor-pointer bg-slate-900/[0.04] border-slate-900/[0.08] text-slate-700 hover:border-slate-900/[0.16] dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:border-white/[0.16]',
+    'reactions.reaction' => 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs font-semibold border transition-all duration-200 cursor-pointer bg-slate-900/[0.04] border-slate-900/[0.08] text-slate-700 hover:border-slate-900/[0.16] dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:border-white/[0.16]',
     'reactions.active' => '!bg-indigo-600/10 !border-indigo-600/35 !text-slate-900 dark:!bg-indigo-500/20 dark:!border-indigo-400/45 dark:!text-slate-50',
     'reactions.inactive' => '!bg-slate-900/[0.04] !border-slate-900/[0.08] !text-slate-700 dark:!bg-white/[0.04] dark:!border-white/[0.08] dark:!text-slate-300',
     'reactions.count' => 'font-mono text-[0.72rem] font-semibold tabular-nums',
@@ -139,6 +139,6 @@ return [
     'reactions.share.link' => 'align-text-bottom text-xs flex! gap-1.5 justify-center items-center',
     'reactions.share.icon' => 'size-3.5',
     'reaction.show' => '',
-    'reaction.show.active' => 'inline-flex flex-row items-center justify-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs font-semibold border transition-all duration-200 hover:-translate-y-px cursor-pointer bg-indigo-600/10 border-indigo-600/35 text-slate-900 dark:bg-indigo-500/20 dark:border-indigo-400/45 dark:text-slate-50',
-    'reaction.show.inactive' => 'inline-flex flex-row items-center justify-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs font-semibold border transition-all duration-200 hover:-translate-y-px cursor-pointer bg-slate-900/[0.04] border-slate-900/[0.08] text-slate-700 hover:border-slate-900/[0.16] dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:border-white/[0.16]',
+    'reaction.show.active' => 'inline-flex flex-row items-center justify-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs font-semibold border transition-all duration-200 cursor-pointer bg-indigo-600/10 border-indigo-600/35 text-slate-900 dark:bg-indigo-500/20 dark:border-indigo-400/45 dark:text-slate-50',
+    'reaction.show.inactive' => 'inline-flex flex-row items-center justify-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs font-semibold border transition-all duration-200 cursor-pointer bg-slate-900/[0.04] border-slate-900/[0.08] text-slate-700 hover:border-slate-900/[0.16] dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-slate-300 dark:hover:border-white/[0.16]',
 ];
