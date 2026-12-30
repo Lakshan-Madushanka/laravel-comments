@@ -4,7 +4,6 @@
     "reactions",
     "lastReactedUserName",
     "message",
-    "authMode",
     "loginRequired",
     "secureGuestModeAllowed",
 ])
@@ -27,14 +26,12 @@
     @endif
 >
     <div
-        @if ($authMode)
-            @mouseover="
-                 if(@js($authMode && ! $loginRequired) && $wire.reactions['{{ $key }}']['count'] > 0 && !showUsers) {
-                     showUsers = true;
-                     $wire.lastReactedUser('{{ $key }}')
-                 }
-                 "
-        @endif
+        @mouseover="
+             if(@js(! $loginRequired) && $wire.reactions['{{ $key }}']['count'] > 0 && !showUsers) {
+                 showUsers = true;
+                 $wire.lastReactedUser('{{ $key }}')
+             }
+             "
         @click="
                 if(@js($loginRequired)) {
                     $wire.redirectToLogin('window.location.ref')
@@ -49,9 +46,7 @@
 
                 isReacted = !isReacted
                 $wire.handle('{{ $key }}')
-                @if($authMode)
-                 $wire.lastReactedUser('{{ $key }}')
-                @endif
+                $wire.lastReactedUser('{{ $key }}')
                 showUsers=false
                 "
         class="min-w-[2.2rem] flex cursor-pointer justify-between items-center gap-x-1"
@@ -73,7 +68,6 @@
         :$reactions
         :$key
         :$message
-        :$authMode
         class="bottom-[-4.8rem]! -start-8"
         wrapperClass="start-[-0.8rem] -bottom-12"
     />

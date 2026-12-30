@@ -3,7 +3,6 @@
     'reactions',
     'key',
     'message',
-    'authMode',
 ])
 
 <div class="absolute" x-show="showUsers" x-transition>
@@ -11,7 +10,7 @@
         <x-commenter::spin />
     </div>
 
-    @if ($authMode && $lastReactedUserName)
+    @if ($lastReactedUserName)
         <div
             {{ $attributes->merge(['class' => 'absolute z-10 flex items-center inset-0  bottom-[-3.8rem] -start-8 w-[max-content]']) }}
             wire:loading.remove

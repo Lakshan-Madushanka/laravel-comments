@@ -43,14 +43,12 @@
                         <div
                             @click="if($wire.loginRequired || !$wire.secureGuestModeAllowed){return}; isLiked = !isLiked; showUsers=false"
                             wire:click="handle('{{ $key }}')"
-                            @if ($authMode)
-                                @mouseover="
-                                    if(!$wire.loginRequired && $wire.reactions['{{ $key }}']['count'] > 0 && !showUsers) {
-                                            showUsers = true;
-                                            $wire.lastReactedUser('{{ $key }}')
-                                        }
-                                    "
-                            @endif
+                            @mouseover="
+                                if(!$wire.loginRequired && $wire.reactions['{{ $key }}']['count'] > 0 && !showUsers) {
+                                        showUsers = true;
+                                        $wire.lastReactedUser('{{ $key }}')
+                                    }
+                                "
                             class="min-w-[2.2rem] flex cursor-pointer items-center justify-between"
                             title="like"
                         >
@@ -71,7 +69,6 @@
                             :$reactions
                             :$key
                             :$message
-                            :$authMode
                             class="bottom-[-3.4rem] -start-8"
                             wrapperClass="start-1 bottom-[-2.2rem]"
                         />
@@ -112,14 +109,12 @@
                         <div
                             @click="if($wire.loginRequired || !$wire.secureGuestModeAllowed){return}; isDisliked = !isDisliked; showUsers=false"
                             wire:click="handle('{{ $key }}')"
-                            @if ($authMode)
-                                @mouseover="
-                                    if(!$wire.loginRequired && $wire.reactions['{{ $key }}']['count'] > 0 && !showUsers) {
-                                         showUsers = true;
-                                         $wire.lastReactedUser('{{ $key }}')
-                                     }
-                                     "
-                            @endif
+                            @mouseover="
+                                if(!$wire.loginRequired && $wire.reactions['{{ $key }}']['count'] > 0 && !showUsers) {
+                                     showUsers = true;
+                                     $wire.lastReactedUser('{{ $key }}')
+                                 }
+                                 "
                             class="min-w-[2.2rem] flex cursor-pointer justify-between items-center"
                             title="dislike"
                         >
@@ -140,7 +135,6 @@
                             :$reactions
                             :$key
                             :$message
-                            :$authMode
                             class="bottom-[-3.4rem] -start-8"
                             wrapperClass="start-1 bottom-[-2.2rem]"
                         />
@@ -151,19 +145,8 @@
                         :$lastReactedUserName
                         :$reactions
                         :$key
-                        :$authMode
                         :$loginRequired
                         :$secureGuestModeAllowed
-                    />
-                    <x-commenter::show-reacted-users
-                        @mouseleave="showUsers=false"
-                        :$lastReactedUserName
-                        :$reactions
-                        :$key
-                        :$message
-                        :$authMode
-                        class="bottom-[-3.4rem] -start-8"
-                        wrapperClass="start-1 bottom-[-2.2rem]"
                     />
                 @endif
             @endforeach
@@ -269,7 +252,6 @@
                     :$lastReactedUserName
                     :$reactions
                     :$key
-                    :$authMode
                     :$loginRequired
                     :$secureGuestModeAllowed
                 />
@@ -283,7 +265,6 @@
         </div>
     @endif
 
-    @if ($authMode)
         <div
             x-data="{show: false, type: ''}"
             @@show-user-list.window="
@@ -408,5 +389,4 @@
                 </div>
             </x-commenter::modal>
         </div>
-    @endif
 </div>
