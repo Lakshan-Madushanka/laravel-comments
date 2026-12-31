@@ -26,7 +26,9 @@
                     <span @class($theme->get('comments.count.dot'))></span>
                     <span x-text="total"></span>
                 </span>
-                <livewire:comments.participants :model="$model" :max="5" />
+                @if ($theme->has('participants.root'))
+                    <livewire:comments.participants :model="$model" :max="5" />
+                @endif
             @else
                 <h2>{{ __('Comments') }}</h2>
                 <span x-text="getTotal()"></span>
