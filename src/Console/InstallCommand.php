@@ -7,6 +7,7 @@ use LakM\Commenter\Console\Concerns\BuildAssets;
 use Symfony\Component\Console\Helper\SymfonyQuestionHelper;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Question\ConfirmationQuestion;
+use Symfony\Component\Process\Process;
 
 class InstallCommand extends Command
 {
@@ -15,6 +16,10 @@ class InstallCommand extends Command
     protected $signature = 'commenter:install';
 
     protected $description = 'This will install the package';
+
+    private const ADMIN_PANEL_PACKAGE = 'lakm/laravel-comments-admin-panel';
+    private const ADMIN_PANEL_REPO = 'https://github.com/Lakshan-Madushanka/laravel-comments-admin-panel';
+    private const COMMENTER_REPO = 'https://github.com/Lakshan-Madushanka/laravel-comments';
 
     public function handle(): void
     {
@@ -29,8 +34,10 @@ class InstallCommand extends Command
 
         $this->showStatus($migrated, $built);
 
+        $adminPanelInstalled = $this->installAdminPanel();
+
         $this->suggestTrueReviewer();
-        $this->askSupport();
+        $this->askSupport($adminPanelInstalled);
     }
 
     private function publishConfigs(): void
@@ -91,7 +98,91 @@ class InstallCommand extends Command
         }
     }
 
-    private function askSupport(): void
+    private function installAdminPanel(): bool
+    {
+        if ($this->isAdminPanelInstalled()) {
+            $this->info('✅  Commenter admin panel is already installed');
+            $this->newLine();
+
+            return true;
+        }
+
+        $wantsAdminPanel = $this->confirm(
+            'Would you like to install the Commenter admin panel alongside?',
+            false
+        );
+
+        if (! $wantsAdminPanel) {
+            return false;
+        }
+
+        $this->info('Installing Commenter admin panel...');
+
+        $process = new Process($this->composerRequireCommand(), base_path(), null, null, null);
+        $process->run(function (string $type, string $buffer): void {
+            $this->output->write($buffer);
+        });
+
+        if (! $process->isSuccessful()) {
+            $this->error('❌  Admin panel installation failed. You can install it manually with: composer require ' . self::ADMIN_PANEL_PACKAGE . ' -W');
+            $this->newLine();
+
+            return false;
+        }
+
+        $this->info('✅  Admin panel installed');
+        $this->line('You can complete its setup with: php artisan commenter-admin-panel:install');
+        $this->newLine();
+
+        return true;
+    }
+
+    private function isAdminPanelInstalled(): bool
+    {
+        if (class_exists(\Composer\InstalledVersions::class)) {
+            return \Composer\InstalledVersions::isInstalled(self::ADMIN_PANEL_PACKAGE);
+        }
+
+        return class_exists('LakM\\CommentsAdminPanel\\CommentsAdminPanelServiceProvider');
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function composerRequireCommand(): array
+    {
+        $composerPhar = base_path('composer.phar');
+
+        if (file_exists($composerPhar)) {
+            return [PHP_BINARY, $composerPhar, 'require', self::ADMIN_PANEL_PACKAGE, '-W'];
+        }
+
+        $composer = $this->findComposerExecutable();
+
+        return [$composer, 'require', self::ADMIN_PANEL_PACKAGE, '-W'];
+    }
+
+    private function findComposerExecutable(): string
+    {
+        if (PHP_OS_FAMILY === 'Windows') {
+            return 'composer';
+        }
+
+        $process = new Process(['which', 'composer']);
+        $process->run();
+
+        if ($process->isSuccessful()) {
+            $path = trim($process->getOutput());
+
+            if ($path !== '') {
+                return $path;
+            }
+        }
+
+        return 'composer';
+    }
+
+    private function askSupport(bool $adminPanelInstalled): void
     {
         $this->newLine();
 
@@ -99,13 +190,30 @@ class InstallCommand extends Command
             new ArrayInput([]),
             $this->output,
             new ConfirmationQuestion(
-                ' <options=bold>❤️  Wanna encourage us by starring it on GitHub?</>',
+                ' <options=bold>❤️  Wanna encourage us by starring Commenter on GitHub?</>',
                 true,
             )
         );
 
         if ($wantsToSupport === true) {
-            $this->openLink("https://github.com/Lakshan-Madushanka/laravel-comments");
+            $this->openLink(self::COMMENTER_REPO);
+        }
+
+        if (! $adminPanelInstalled) {
+            return;
+        }
+
+        $wantsToSupportAdminPanel = (new SymfonyQuestionHelper())->ask(
+            new ArrayInput([]),
+            $this->output,
+            new ConfirmationQuestion(
+                ' <options=bold>⭐  Wanna show support by starring the Commenter admin panel on GitHub too?</>',
+                true,
+            )
+        );
+
+        if ($wantsToSupportAdminPanel === true) {
+            $this->openLink(self::ADMIN_PANEL_REPO);
         }
     }
 
