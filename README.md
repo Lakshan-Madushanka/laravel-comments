@@ -39,7 +39,7 @@ Commenter gives your Laravel application a complete commenting system out of the
 Read the [documentation](https://lakm.gitbook.io/commenter/basics/installation) for installation, configuration and theming guides.
 
 <p align="center">
-    <img src="./art/screenshot1.jpeg" alt="Commenter comment list">
+    <img src="./art/combined-image.jpg" alt="screenshot of front">
 </p>
 
 ### Articles
