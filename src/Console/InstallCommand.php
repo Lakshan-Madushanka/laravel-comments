@@ -112,7 +112,7 @@ class InstallCommand extends Command
             false
         );
 
-        if (! $wantsAdminPanel) {
+        if (!$wantsAdminPanel) {
             return false;
         }
 
@@ -123,7 +123,7 @@ class InstallCommand extends Command
             $this->output->write($buffer);
         });
 
-        if (! $process->isSuccessful()) {
+        if (!$process->isSuccessful()) {
             $this->error('❌  Admin panel installation failed. You can install it manually with: composer require ' . self::ADMIN_PANEL_PACKAGE . ' -W');
             $this->newLine();
 
@@ -199,7 +199,7 @@ class InstallCommand extends Command
             $this->openLink(self::COMMENTER_REPO);
         }
 
-        if (! $adminPanelInstalled) {
+        if (!$adminPanelInstalled) {
             return;
         }
 
