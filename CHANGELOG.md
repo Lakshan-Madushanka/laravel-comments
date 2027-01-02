@@ -20,6 +20,25 @@
 * fix: handle missing email in profile photo URL by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/231
 * Apply fixes from StyleCI by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/232
 
+### Breaking Changes
+
+* **New theme system**: Theme styles are moved into dedicated theme definition files and views are rendered through a `$theme` object. Published views and custom themes must be updated or republished.
+* **`AbstractQueries` contract**: `LakM\Commenter\Abstracts\AbstractQueries` now has a new abstract method:
+  ```php
+  public static function participants(Model $relatedModel): Collection;
+  ```
+  Custom query classes extending `AbstractQueries` must implement this method.
+* **Published assets**: The CSS and JavaScript assets have been updated and rely on new CSS variables and the new `x-highlight` Alpine directive. Republish compiled assets (`commenter-assets`) and raw assets (`commenter-raw-assets`).
+* **Confirm modal**: `<x-commenter::confirm-modal>` no longer dispatches the `action-confirmed` and `action-cancelled` events on button clicks. It now calls `confirmAction()` and `cancelAction()` from the parent Alpine scope when available, or simply closes the modal.
+* **User model contract**: `ModelResolver::userModel()` now enforces the `LakM\Commenter\Contracts\CommenterContract` return type. The configured `commenter.user_model` must implement `CommenterContract`.
+* **View composer**: A view composer for `components.*` views injects a `$theme` variable. Custom component views under `resources/views/components` that use `$theme` should rename the variable to avoid it being overwritten.
+
+### Behavior Changes
+
+* **Profile photos**: `ownerPhotoUrl()` no longer throws when the owner has no email address; it falls back to a Gravatar URL generated from an empty email and checks the configured email column first.
+* **HTML sanitization**: The sanitizer now preserves additional Quill elements and attributes (`s`, `code`, `pre`, `blockquote`, headings, `class`, `data-language`). Class attributes are limited to `link`, `ql-*`, `hljs*`, and `language-*` classes; other classes are removed.
+* **Comment scores**: Comment queries now always include the `score` value, regardless of the active theme.
+
 **Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/4.1.5...5.0.0
 
 ## 4.1.5 - 2026-12-27
