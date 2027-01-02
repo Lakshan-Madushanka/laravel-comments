@@ -1,5 +1,27 @@
 # Documentation of the changes
 
+## 5.0.0 - 2027-01-02
+
+### What's Changed
+
+* feat: add fancy theme with participants support by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/216
+* refactor: use CSS variables for configurable colors by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/217
+* refactor: add semantic CSS skins for repeated UI by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/218
+* Refactor themes into dedicated definition files by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/219
+* fix: responsive comment header and reaction hover scrollbars by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/220
+* feat: enhance mention list and reaction modal UI by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/221
+* feat: redesign fancy reaction bar as glass toolbar by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/224
+* fix: show pin option on comments and replies not owned by user by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/225
+* Fix: Fancy reaction popup alignment by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/226
+* Fix: Syntax highlighting not working by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/227
+* Fix: syntax highlighting not working after pinning and unpinnig messages by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/229
+* fix: center pin message dialog, fix screen lock, and redesign confirm modal by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/228
+* Fix share button positioning, copy URL handling, and popup design by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/230
+* fix: handle missing email in profile photo URL by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/231
+* Apply fixes from StyleCI by @Lakshan-Madushanka in https://github.com/Lakshan-Madushanka/laravel-comments/pull/232
+
+**Full Changelog**: https://github.com/Lakshan-Madushanka/laravel-comments/compare/4.1.5...5.0.0
+
 ## 4.1.5 - 2026-12-27
 
 ### What's Changed
