@@ -9,7 +9,8 @@
 **[Demo](#demo)** |
 **[Roadmap](#roadmap)** |
 **[Contributing](#contributing)** |
-**[Sponsor](#sponsor-this-project)**
+**[Sponsor](#sponsor-this-project)** |
+**[Admin Panel](https://github.com/Lakshan-Madushanka/laravel-comments-admin-panel)**
 
 ![Commenter for Laravel](./art/commenter_poster.svg)
 
@@ -163,11 +164,9 @@ See the [theming documentation](https://lakm.gitbook.io/commenter/basics/themes)
 
 ## Demo
 
-### Demo project
+### Live playground
 
-https://github.com/Lakshan-Madushanka/laravel-comments-demo
-
-<!-- LIVE DEMO SLOT: add the hosted playground URL here once deployed (see docs/maintainers/growth-plan.md). -->
+https://commenter-demo.vercel.app
 
 ### Videos
 
