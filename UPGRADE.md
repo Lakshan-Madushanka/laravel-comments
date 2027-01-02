@@ -178,3 +178,113 @@ composer update lakm/laravel-comments:^4.0
 ### Step 2
 
 Run commenter install command to automatically take care of the changes.
+
+## v4 to v5 [⚠️Breaking Changes⚠️]
+
+v5 introduces a new theme system, a new `fancy` theme, participants avatars, and several internal API changes. There are
+no new database migrations or schema changes, but there are breaking changes if you have customized the package or
+extended its classes.
+
+### Step 1: Upgrade to v5
+
+Change the commenter version constraint in `composer.json`
+
+```json
+{
+    "require": {
+        "lakm/laravel-comments": "^5.0"
+    }
+}
+```
+
+Run following command
+
+```bash
+composer update lakm/laravel-comments:^5.0
+```
+
+### Step 2: Update custom query classes
+
+`LakM\Commenter\Abstracts\AbstractQueries` now has a new abstract method:
+
+```php
+public static function participants(Model $relatedModel): Collection;
+```
+
+If you have a custom class extending `AbstractQueries`, implement this method. Otherwise PHP will throw an error saying
+the class contains an abstract method.
+
+### Step 3: Republish assets
+
+The CSS and JavaScript assets have been updated. Republish the compiled assets:
+
+```bash
+php artisan vendor:publish --tag=commenter-assets --force
+```
+
+If you published the raw assets (`resources/css/commenter.css` and `resources/js/commenter.js`), republish them and
+rebuild your assets:
+
+```bash
+php artisan vendor:publish --tag=commenter-raw-assets --force
+```
+
+> [!important]
+> v5 views rely on new CSS variables and the new `x-highlight` Alpine directive. Old published assets will cause styling
+> and syntax highlighting issues. Also update any custom CSS that targets the old inline colors or theme classes.
+
+### Step 4: Update published views and themes
+
+v5 moves theme styles into dedicated theme definition files and renders views through a `$theme` object. If you
+published views, republish them or manually merge the changes into your customized views:
+
+```bash
+php artisan vendor:publish --tag=commenter-views --force
+```
+
+> [!important]
+> Republishing views will overwrite your customizations. Back them up or merge the changes manually.
+
+Theme definitions can be customized by publishing them:
+
+```bash
+# Publish a specific theme
+php artisan commenter:publish-theme modern
+
+# Or publish all bundled themes
+php artisan commenter:publish-theme --all
+```
+
+### Step 5: Update custom confirm modal usage
+
+`<x-commenter::confirm-modal>` no longer dispatches the `action-confirmed` and `action-cancelled` events on button
+clicks. Instead it calls `confirmAction()` and `cancelAction()` functions from the parent Alpine scope when available,
+or simply closes the modal.
+
+If you use the confirm modal in custom views, define these functions in the parent `x-data` or listen for the button
+clicks directly instead of the old events.
+
+### Step 6: Check behavior changes
+
+- **User model contract**: `ModelResolver::userModel()` now enforces the `CommenterContract` return type. Make sure
+  your configured `commenter.user_model` implements `LakM\Commenter\Contracts\CommenterContract`.
+- **Profile photos**: `ownerPhotoUrl()` no longer throws when the owner has no email address; it falls back to a
+  Gravatar URL generated from an empty email and checks the configured email column first.
+- **HTML sanitization**: The sanitizer now preserves additional Quill elements and attributes (`s`, `code`, `pre`,
+  `blockquote`, headings, `class`, `data-language`). Class attributes are limited to `link`, `ql-*`, `hljs*`, and
+  `language-*` classes; other classes are removed.
+- **Comment scores**: Comment queries now always include the `score` value, regardless of the active theme.
+- **View composer**: Commenter registers a view composer for `components.*` views that injects a `$theme` variable. If
+  your application has custom component views under `resources/views/components` that use `$theme`, rename the variable
+  to avoid it being overwritten.
+
+### Step 7: Review the new theme system
+
+You can now select the new `fancy` theme in `config/commenter.php`:
+
+```php
+'theme' => 'fancy',
+```
+
+If you use a custom theme or heavily customized comments UI, review the new theme definitions in
+`resources/themes/*.php` and update your customizations accordingly.
